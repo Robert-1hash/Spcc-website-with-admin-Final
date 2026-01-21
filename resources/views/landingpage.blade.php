@@ -6,6 +6,7 @@
 
 @include('homepage.hero')
 @include('homepage.programsoffered')
+@include('homepage.campusfacilities')
 
 @endsection
 

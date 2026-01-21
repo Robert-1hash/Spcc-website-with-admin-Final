@@ -52,3 +52,13 @@ body, html {
 .btn.solid-yellow{
     background-color: #EFB402;
 }
+
+.text-programoffer{
+    font-family: 'bebas neue', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 73.5954px;
+    color: #FFFFFF;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+}

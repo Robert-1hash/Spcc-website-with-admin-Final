@@ -1,35 +1,77 @@
-<section class="relative w-full min-h-screen flex items-center py-20 bg-red-500">
-    <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto border border-white/30 rounded-[28px] backdrop-blur-md bg-white/10 shadow-xl p-8">
-            <div class="flex items-center gap-6 mb-8">
-                <img src="/images/spcc-logo-1.png" alt="SPCC Logo" class="h-20 w-20 object-contain">
-                <div class="flex flex-col">
-                    <span class="text-3xl text-white font-medium tracking-wide">
-                        SYSTEMS PLUS COMPUTER COLLEGE
-                    </span>
-                    <span class="text-white/90 text-sm tracking-widest">
-                        CALOOCAN CAMPUS
-                    </span>
-                </div>
+<div class="w-full">
+
+    <!-- SECTION TITLE -->
+    <div class="bg-gradient-to-b from-[#2b2b2b] to-[#1f1f1f] py-6 shadow-md">
+        <h1 class="text-center text-white text-2xl md:text-3xl font-semibold tracking-wide">
+            ACADEMIC PROGRAMS
+        </h1>
+    </div>
+
+    <!-- PROGRAMS GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-3">
+
+        <!-- KINDER TO GRADE SCHOOL -->
+        <div class="relative group h-[400px] sm:h-[420px] md:h-[520px] lg:h-[600px] overflow-hidden slideshow">
+            <img src="/images/program-section/kinder-grade-model.png" class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000">
+            <img src="/images/program-section/kinder-grade-model2.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+            <img src="/images/program-section/kinder-grade-model3.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+
+            <div class="absolute inset-0 bg-black/20"></div>
+
+            <div class="absolute bottom-6 left-0 right-0 text-center">
+                <h2 class="text-programoffer tracking-wide leading-[76px]">
+                    KINDER TO <br> GRADE SCHOOL
+                </h2>
             </div>
-            <div class="text-white space-y-4">
-                <h2 class="text-4xl font-bold mb-4">About Our Institution</h2>
-                <p class="text-lg leading-relaxed">
-                    Systems Plus Computer College has been a leader in IT education,
-                    providing quality education and producing competent graduates since 1994.
-                </p>
-                <p class="text-lg leading-relaxed">
-                    Our commitment to excellence drives us to continuously improve our
-                    programs and facilities to meet the demands of the ever-evolving
-                    technology industry.
-                </p>
+        </div>
+
+        <!-- SENIOR HIGH SCHOOL -->
+        <div class="relative group h-[360px] sm:h-[420px] md:h-[520px] lg:h-[600px] overflow-hidden slideshow">
+            <img src="/images/program-section/senior-high-model.png" class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000">
+            <img src="/images/program-section/senior-high-model2.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+            <img src="/images/program-section/senior-high-model3.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+
+            <div class="absolute inset-0 bg-black/20"></div>
+
+            <div class="absolute bottom-6 left-0 right-0 text-center">
+                <h2 class="text-programoffer tracking-wide leading-[76px]">
+                    SENIOR <br> HIGH SCHOOL
+                </h2>
+            </div>
+        </div>
+
+        <!-- COLLEGE LEVEL -->
+        <div class="relative group h-[360px] sm:h-[420px] md:h-[520px] lg:h-[600px] overflow-hidden slideshow">
+            <img src="/images/program-section/college-model.png" class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000">
+            <img src="/images/program-section/college-model2.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+            <img src="/images/program-section/college-model3.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+
+            <div class="absolute inset-0 bg-black/20"></div>
+
+            <div class="absolute bottom-6 left-0 right-0 text-center">
+                <h2 class="text-programoffer tracking-wide leading-[76px]">
+                    COLLEGE LEVEL
+                </h2>
             </div>
         </div>
 
     </div>
+</div>
 
+<!-- SLIDESHOW SCRIPT -->
+<script>
+    document.querySelectorAll('.slideshow').forEach(slideshow => {
+        const slides = slideshow.querySelectorAll('.slide');
+        let index = 0;
 
-</section>
+        setInterval(() => {
+            slides[index].classList.remove('opacity-100');
+            slides[index].classList.add('opacity-0');
 
+            index = (index + 1) % slides.length;
 
-
+            slides[index].classList.remove('opacity-0');
+            slides[index].classList.add('opacity-100');
+        }, 3000); // change slide every 3 seconds
+    });
+</script>

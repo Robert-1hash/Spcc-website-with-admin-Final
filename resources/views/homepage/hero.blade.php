@@ -1,7 +1,7 @@
-<div class="relative w-full min-h-screen flex items-center bg-cover bg-center bg-no-repeat pt-32 lg:pt-28" style="background-image: url('/images/SPCC-bg.png');">
+<div class="relative w-full min-h-screen flex items-center bg-cover bg-center bg-no-repeat pt-32 lg:pt-28" style="background-image: url('/images/hero-section/SPCC-bg.png');">
    <div class="w-full flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 lg:gap-12 mx-4 lg:mx-18">
         <div class="flex justify-center lg:justify-start mt-6">
-            <img src="/images/spcc-logo-2.png" alt="SPCC Logo" class="w-[160px] sm:w-[200px] md:w-[260px] lg:w-[300px]">
+            <img src="/images/hero-section/spcc-logo-2.png" alt="SPCC Logo" class="w-[160px] sm:w-[200px] md:w-[260px] lg:w-[300px]">
         </div>
 
         <div class="text-center lg:text-left max-w-xl lg:mt-10 px-2">
