@@ -1,4 +1,4 @@
-<section class="relative w-full min-h-screen flex items-center py-20 bg-red-500">
+<section class="relative w-full min-h-screen flex items-center py-20 bg-black">
     <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto border border-white/30 rounded-[28px] backdrop-blur-md bg-white/10 shadow-xl p-8">
             <div class="flex items-center gap-6 mb-8">
