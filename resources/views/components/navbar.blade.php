@@ -18,7 +18,8 @@
 
         {{-- Academics Dropdown --}}
         <div class="relative group">
-            <a href="#" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
+            <a href="#" class="group-hover:text-[#EFB402] group-hover:bg-white/20
+           transition flex items-center space-x-1 px-[10px] py-2">
                 <span>Academics</span>
                 <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
@@ -36,7 +37,7 @@
 
         {{-- Admissions Dropdown --}}
         <div class="relative group">
-            <a href="#" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
+            <a href="#" class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
                 <span>Admissions</span>
                 <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
@@ -54,7 +55,7 @@
 
         {{-- About Dropdown --}}
         <div class="relative group">
-            <a href="#" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
+            <a href="#" class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
                 <span>About</span>
                 <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
@@ -81,7 +82,7 @@
 
         {{-- Contact Dropdown --}}
         <div class="relative group">
-            <a href="#" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
+            <a href="#" class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
                 <span>Contact</span>
                 <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
@@ -102,7 +103,7 @@
 
         {{-- Campus Life Dropdown --}}
         <div class="relative group">
-            <a href="#" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
+            <a href="#" class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
                 <span>Campus Life</span>
                 <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
@@ -144,34 +145,41 @@
         const logoImg = document.getElementById('logo-img');
         const logoText = document.getElementById('logo-text');
         const navMenu = document.getElementById('nav-menu');
+        
 
         window.addEventListener('scroll', function() {
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
             if (scrollTop > 50) {
-                navbar.style.backgroundColor = '#071E4F';
-                navbar.classList.add('shadow-lg');
+    navbar.style.backgroundColor = '#071E4F';
+    navbar.classList.add('shadow-lg');
 
-                logoContainer.style.marginTop = '0';
-                logoContainer.style.width = 'auto';
-                logoContainer.style.border = 'none';
-                logoContainer.style.background = 'transparent';
-                logoContainer.style.boxShadow = 'none';
-                logoContainer.style.borderRadius = '0';
+    // SHRINK CONTAINER TO LOGO SIZE
+    logoContainer.style.marginTop = '0';
+    logoContainer.style.width = 'fit-content';
+    logoContainer.style.padding = '0';
+    logoContainer.style.border = 'none';
+    logoContainer.style.background = 'transparent';
+    logoContainer.style.boxShadow = 'none';
+    logoContainer.style.borderRadius = '0';
 
-                logoContent.style.padding = '0.5rem';
-                logoContent.style.justifyContent = 'center';
-                logoContent.style.gap = '0';
+    // CENTER LOGO
+    logoContent.style.padding = '0';
+    logoContent.style.gap = '0';
+    logoContent.style.justifyContent = 'center';
 
-                logoImg.style.height = '3rem';
-                logoImg.style.width = '3rem';
+    // SMALL LOGO
+    logoImg.style.height = '32px';
+    logoImg.style.width = '32px';
+
+    // HIDE TEXT
+    logoText.style.maxWidth = '0';
+    logoText.style.opacity = '0';
+    logoText.style.overflow = 'hidden';
+
+    navMenu.style.marginTop = '0';
 
 
-                logoText.style.maxWidth = '0';
-                logoText.style.opacity = '0';
-                logoText.style.overflow = 'hidden';
-
-                navMenu.style.marginTop = '0';
             } else {
                 navbar.style.backgroundColor = 'transparent';
                 navbar.classList.remove('shadow-lg');
@@ -188,8 +196,8 @@
                 logoContent.style.justifyContent = 'flex-start';
                 logoContent.style.gap = '1rem';
 
-                logoImg.style.height = '3.25rem';
-                logoImg.style.width = '3.25rem';
+                logoImg.style.height = '3rem';
+                logoImg.style.width = '3rem';
 
                 // Show text
                 logoText.style.maxWidth = '500px';

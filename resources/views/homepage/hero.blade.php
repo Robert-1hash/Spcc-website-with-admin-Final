@@ -10,8 +10,8 @@
                 to Excellence
             </h1>
 
-            <p class="text text-base sm:text-lg tracking-[7px] text-black-100">
-                to serve God and Community
+            <p class="text text-base sm:text-lg tracking-[5px] text-black-100">
+                to serve God and the Community
             </p>
 
             <a href="/apply" class="btn inline-block sm:mt-8 leading-5 rounded-base w-[170px] h-[40px] cursor-pointer">
