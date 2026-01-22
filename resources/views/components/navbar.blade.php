@@ -145,7 +145,7 @@
         const logoImg = document.getElementById('logo-img');
         const logoText = document.getElementById('logo-text');
         const navMenu = document.getElementById('nav-menu');
-        
+
 
         window.addEventListener('scroll', function() {
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop;

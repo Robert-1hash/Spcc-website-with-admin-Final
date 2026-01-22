@@ -5,7 +5,7 @@
         </h1>
     </div>
     <div class="flex h-[400px] md:h-[450px] lg:h-[500px]" id="accordion-container">
-        
+
         <!-- KINDER TO GRADE SCHOOL -->
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="kinder"
@@ -23,8 +23,8 @@
             </div>
             <div class="collapsed-view absolute inset-0 flex items-center justify-center transition-opacity duration-500">
                 <div class="absolute bottom-4 left-0 right-0 text-center group-hover:top-1/2 group-hover:-translate-y-1/2 group-hover:bottom-auto transition-all duration-500">
-                    <h2 class="text-white text-2xl md:text-3xl lg:text-4xl font-bold tracking-wide leading-tight px-2">
-                        PRE-SCHOOL TO <br> GRADE SCHOOL
+                    <h2 class="text-programoffer text-white text-[50px] font-bold px-2">
+                        PRE-SCHOOL TO <br> HIGH SCHOOL
                     </h2>
                     <p class="text-white text-xs md:text-sm mt-2 tracking-widest uppercase hidden group-hover:block animate-pulse-slow">
                         Click to expand
@@ -33,12 +33,12 @@
             </div>
             <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#D0D0D0] flex items-center justify-center">
                 <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap">
-                    PRE-SCHOOL TO GRADE SCHOOL
+                    PRE-SCHOOL TO HIGH SCHOOL
                 </h2>
             </div>
             <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#D0D0D0]">
                 <div class="flex justify-between items-start mb-4">
-                    <h2 class="text-xl md:text-2xl font-bold text-black">KINDER TO GRADE SCHOOL</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-black">PRE-SCHOOL TO HIDE SCHOOL</h2>
                     <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-black hover:text-gray-600 text-2xl font-bold leading-none">
                         ×
                     </button>
@@ -85,7 +85,7 @@
 
             <div class="collapsed-view absolute inset-0 flex items-center justify-center transition-opacity duration-500">
                 <div class="absolute bottom-4 left-0 right-0 text-center group-hover:top-1/2 group-hover:-translate-y-1/2 group-hover:bottom-auto transition-all duration-500">
-                    <h2 class="text-white text-2xl md:text-3xl lg:text-4xl font-bold tracking-wide leading-tight px-2">
+                    <h2 class="text-programoffer text-white text-[50px] font-bold tracking-wide leading-tight px-2">
                         SENIOR <br> HIGH SCHOOL
                     </h2>
                     <p class="text-white text-xs md:text-sm mt-2 tracking-widest uppercase hidden group-hover:block animate-pulse-slow">
@@ -165,7 +165,7 @@
             <!-- Collapsed View -->
             <div class="collapsed-view absolute inset-0 flex items-center justify-center transition-opacity duration-500">
                 <div class="absolute bottom-4 left-0 right-0 text-center group-hover:top-1/2 group-hover:-translate-y-1/2 group-hover:bottom-auto transition-all duration-500">
-                    <h2 class="text-white text-2xl md:text-3xl lg:text-4xl font-bold tracking-wide leading-tight px-2">
+                    <h2 class="text-programoffer text-white text-[50px] font-bold tracking-wide leading-tight px-2">
                         COLLEGE LEVEL
                     </h2>
                     <p class="text-white text-xs md:text-sm mt-2 tracking-widest uppercase hidden group-hover:block animate-pulse-slow">
