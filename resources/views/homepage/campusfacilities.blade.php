@@ -31,7 +31,7 @@
         </div>
 
         {{-- Location Icon (CENTER) --}}
-        <button
+        <button id="locationBtn"
             class="justify-self-center border-white/10 border-2 bg-white/2 backdrop-blur-sm w-[50px] h-[50px] rounded-xl border border-gray-700 hover:bg-[#2a2a2a]/80 transition flex items-center justify-center">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -137,6 +137,70 @@
         </div>
     </div>
 
+    {{-- Map Modal Overlay --}}
+    <div id="mapModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div id="mapModalContent" class="relative w-full h-full max-w-7xl mx-auto px-8 py-6 flex flex-col transform scale-95 opacity-0 transition-all duration-500">
+            {{-- Modal Header --}}
+            <div class="grid grid-cols-3 items-center gap-6 mb-6">
+                {{-- Facilities Title (LEFT) --}}
+                <div class="justify-self-start border-2 border-white/10 backdrop-blur-sm bg-white/2 px-15 h-[50px] rounded-xl flex items-center justify-center">
+                    <h1 class="text-white text-xl font-medium tracking-widest">FACILITIES</h1>
+                </div>
+
+                {{-- Location & Close Buttons (CENTER) --}}
+                <div class="justify-self-center flex gap-2 border-white/10 border-2 bg-white/2 rounded-xl backdrop-blur-sm">
+                    <button class="w-[50px] h-[50px] rounded-xl transition flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </button>
+                    <button id="closeMapBtn" class="w-[50px] h-[50px] rounded-xl  flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white rounded-[10px] bg-white/15 backdrop-blur-sm hover:bg-red-500/20 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                {{-- Search Section (RIGHT) --}}
+                <div class="justify-self-end relative flex items-center">
+                    <div class="flex items-center h-[50px] p-2 border-2 border-white/10 backdrop-blur-sm bg-white/2 rounded-xl gap-2">
+                        <div class="bg-transparent backdrop-blur-sm border-gray-400 border-2 rounded-[7px] h-[30px] flex items-center w-[280px] px-4">
+                            <svg class="w-5 h-5 text-gray-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            <input type="text" placeholder="Search a Facility"
+                                class="bg-transparent text-white placeholder-gray-400 outline-none flex-1 text-sm"
+                                autocomplete="off">
+                        </div>
+                        <button class="bg-white/15 backdrop-blur-sm w-[30px] h-[30px] border-white hover:bg-[#2a2a2a]/80 transition flex items-center justify-center rounded-[7px]">
+                            <svg class="w-3 h-3 transition-transform duration-300 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(180deg);">
+                                <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Map Container --}}
+            <div class="flex-1 border-2 border-white/10 backdrop-blur-sm bg-white/5 rounded-xl overflow-hidden">
+                <div class="w-full h-full flex items-center justify-center text-white text-lg">
+                    {{-- Replace this with your actual map implementation --}}
+                    <div class="text-center">
+                        <svg class="w-24 h-24 mx-auto mb-4 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                        </svg>
+                        <p class="text-white/70">Map View - Place your map component here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- Bottom Content Section - Using Flexbox --}}
     <div class="relative flex-1 flex items-end px-8 py-8 max-w-7xl mx-auto w-full">
         <div class="grid grid-cols-2 gap-8 items-end w-full">
@@ -198,11 +262,57 @@ document.addEventListener('DOMContentLoaded', function() {
     const prevSlide = document.getElementById('prevSlide');
     const nextSlide = document.getElementById('nextSlide');
     const dotsContainer = document.getElementById('dotsContainer');
+    const locationBtn = document.getElementById('locationBtn');
+    const mapModal = document.getElementById('mapModal');
+    const closeMapBtn = document.getElementById('closeMapBtn');
+    const mapModalContent = document.getElementById('mapModalContent');
 
     let currentSlide = 0;
     let currentCarouselSlide = 0;
     let currentSelectedImage = 0;
     let currentFacilityIndex = 0;
+
+    // Map Modal Controls
+    function openMapModal() {
+        mapModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        // Trigger animations after a brief delay
+        requestAnimationFrame(() => {
+            mapModal.classList.remove('opacity-0');
+
+            setTimeout(() => {
+                mapModalContent.classList.remove('scale-95', 'opacity-0');
+                mapModalContent.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        });
+    }
+
+    function closeMapModal() {
+        mapModalContent.classList.remove('scale-100', 'opacity-100');
+        mapModalContent.classList.add('scale-95', 'opacity-0');
+        mapModal.classList.add('opacity-0');
+
+        setTimeout(() => {
+            mapModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }, 300);
+    }
+
+    locationBtn.addEventListener('click', openMapModal);
+    closeMapBtn.addEventListener('click', closeMapModal);
+
+    mapModal.addEventListener('click', (e) => {
+        if (e.target === mapModal) {
+            closeMapModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mapModal.classList.contains('hidden')) {
+            closeMapModal();
+        }
+    });
 
     // Facility data with images for each facility
     const facilityData = [
@@ -318,11 +428,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const images = facility.images;
         const totalSlides = Math.ceil(images.length / 3);
 
-        // Clear existing carousel
         carouselTrack.innerHTML = '';
         dotsContainer.innerHTML = '';
 
-        // Generate slides (3 images per slide)
         for (let i = 0; i < totalSlides; i++) {
             const slide = document.createElement('div');
             slide.className = 'carousel-slide min-w-full flex gap-4';
@@ -348,7 +456,6 @@ document.addEventListener('DOMContentLoaded', function() {
             carouselTrack.appendChild(slide);
         }
 
-        // Generate dots
         for (let i = 0; i < totalSlides; i++) {
             const dot = document.createElement('button');
             dot.className = `carousel-dot w-2 h-2 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/30'} transition-all`;
@@ -356,22 +463,18 @@ document.addEventListener('DOMContentLoaded', function() {
             dotsContainer.appendChild(dot);
         }
 
-        // Update background images
         backgrounds.forEach((bg, i) => {
             if (images[i]) {
                 bg.style.backgroundImage = `url('${images[i]}')`;
             }
         });
 
-        // Reset carousel position
         currentCarouselSlide = 0;
         currentSelectedImage = 0;
         carouselTrack.style.transform = 'translateX(0)';
 
-        // Show first image as background
         selectCarouselImage(0);
 
-        // Reattach event listeners
         attachCarouselImageListeners();
         attachDotListeners();
     }
@@ -399,17 +502,14 @@ document.addEventListener('DOMContentLoaded', function() {
     function changeFacility(index) {
         currentFacilityIndex = index;
 
-        // Update title and description
         facilityTitle.textContent = facilityData[index].title;
         facilityDescription.textContent = facilityData[index].description;
 
-        // Update facility items highlight
         facilityItems.forEach((item, i) => {
             item.classList.remove('bg-white/5');
             if (i === index) item.classList.add('bg-white/5');
         });
 
-        // Load new carousel for this facility
         loadFacilityCarousel(index);
 
         currentSlide = index;
@@ -435,20 +535,17 @@ document.addEventListener('DOMContentLoaded', function() {
     function selectCarouselImage(imgIndex) {
         const carouselImages = document.querySelectorAll('.carousel-image-wrapper');
 
-        // Reset all carousel images
         carouselImages.forEach(img => {
             img.classList.remove('border-white', 'opacity-100');
             img.classList.add('border-transparent', 'opacity-50', 'grayscale');
         });
 
-        // Activate selected image
         const selectedImg = document.querySelector(`[data-img-index="${imgIndex}"]`);
         if (selectedImg) {
             selectedImg.classList.remove('border-transparent', 'opacity-50', 'grayscale');
             selectedImg.classList.add('border-white', 'opacity-100');
         }
 
-        // Change background to match the image index
         backgrounds.forEach((bg, i) => {
             if (i === imgIndex) {
                 bg.classList.remove('opacity-0');
@@ -462,10 +559,8 @@ document.addEventListener('DOMContentLoaded', function() {
         currentSelectedImage = imgIndex;
     }
 
-    // Initialize with first facility
     loadFacilityCarousel(0);
 
-    // Carousel navigation
     prevSlide.addEventListener('click', () => {
         const totalSlides = dotsContainer.children.length;
         const newSlide = currentCarouselSlide === 0 ? totalSlides - 1 : currentCarouselSlide - 1;
@@ -478,7 +573,6 @@ document.addEventListener('DOMContentLoaded', function() {
         updateCarousel(newSlide);
     });
 
-    // Toggle dropdown
     dropdownToggle.addEventListener('click', (e) => {
         e.stopPropagation();
         const isHidden = facilityDropdown.classList.contains('hidden');
@@ -492,7 +586,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Close dropdown when clicking outside
     document.addEventListener('click', (e) => {
         const container = searchInput.closest('.relative');
         if (!container.contains(e.target)) {
@@ -501,7 +594,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Facility item click
     facilityItems.forEach((item, index) => {
         item.addEventListener('click', () => {
             changeFacility(index);
@@ -511,7 +603,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Search functionality
     searchInput.addEventListener('input', (e) => {
         const term = e.target.value.toLowerCase();
 
@@ -535,4 +626,30 @@ document.addEventListener('DOMContentLoaded', function() {
 .facility-item { transition: all 200ms ease-in-out; }
 .carousel-dot { transition: all 300ms ease-in-out; }
 .carousel-image-wrapper { transition: all 300ms ease-in-out; }
+
+/* Modal animations */
+#mapModal {
+    transition: opacity 300ms ease-out;
+}
+
+#mapModalContent {
+    transition: transform 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55),
+                opacity 500ms ease-out;
+}
+
+#mapModalContent.scale-100 {
+    transform: scale(1);
+}
+
+#mapModalContent.scale-95 {
+    transform: scale(0.95);
+}
+
+#mapModalContent.opacity-0 {
+    opacity: 0;
+}
+
+#mapModalContent.opacity-100 {
+    opacity: 1;
+}
 </style>
