@@ -7,6 +7,7 @@
 @include('homepage.hero')
 @include('homepage.programsoffered')
 @include('homepage.campusfacilities')
+@include('homepage.spccbugle')
 
 @endsection
 

@@ -70,3 +70,10 @@ body, html {
 }
 
 
+.serif.header{
+    font-family: "judson", serif;
+    font-weight: 600;
+    font-size: 100px;
+    color: #071E4F;
+    
+}
