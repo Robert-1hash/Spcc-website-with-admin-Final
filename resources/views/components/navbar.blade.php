@@ -47,7 +47,7 @@
                     <a href="{{ route('admissionenrollment') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] transition-colors">
                         Enrollment Procedure
                     </a>
-                    <a href="/admissions/requirements" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
+                    <a href="{{ route('admissionrequirements') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
                         Requirements
                     </a>
                 </div>

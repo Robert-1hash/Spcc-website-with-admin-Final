@@ -20,7 +20,7 @@
                             <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
                         </svg>
                         <span class="text-sm text-gray-900 font-medium">
-                            College
+                            Enrollment Procedure
                         </span>
                     </div>
                 </li>
@@ -30,7 +30,10 @@
 </div>
 
 {{-- Background with Pattern --}}
-<div class="min-h-screen bg-gray-100 py-12" style="background-image: url('{{ asset('images/pattern-bg.png') }}'); background-size: cover; background-attachment: fixed;">
+<div class="min-h-screen bg-gray-100 py-12 relative">
+    <img src="{{ asset('images/pattern-bg.png') }}" 
+         alt="Background Pattern" 
+         class="fixed inset-0 w-full h-full object-cover -z-10">
     {{-- White Container --}}
     <div class="container mx-auto px-4">
         <div class="bg-white rounded-lg shadow-lg p-8 md:p-12">
@@ -98,11 +101,7 @@
 
                         {{-- Form Preview Image --}}
                         <div class="mb-4 border-2 border-gray-400 rounded-lg overflow-hidden bg-white shadow-md">
-                            <img
-                                src="{{ asset('images/enrollment-form-preview.jpg') }}"
-                                alt="Enrollment Form Preview"
-                                class="w-full h-auto"
-                            >
+                            <img src="/images/academics/form.png" alt="Enrollment Form Preview"class="w-full h-auto">
                         </div>
 
                         {{-- Register Button --}}
@@ -151,9 +150,9 @@ $enrollmentFaqs = [
 ];
 @endphp
 
-<x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
-    Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
-</x-faq-section>
+            <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
+                Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
+            </x-faq-section>
             </div>
         </div>
     </div>

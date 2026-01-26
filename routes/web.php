@@ -25,6 +25,8 @@ Route::get('/academics', [NavBarController::class, 'academicsbasic'])->name('aca
 
 Route::get('/admission/enrollment-procedure', [NavBarController::class, 'admissionenrollment'])->name('admissionenrollment');
 
+Route::get('/admission/requirements', [NavBarController::class, 'admissionrequirements'])->name('admissionrequirements');
+
 
 Route::get('/navbar-dropdown/admissions/requirements', function () {
     // Dots represent the folders inside resources/views

@@ -13,4 +13,8 @@ class NavBarController extends Controller
     public function admissionenrollment() {
         return view('navbar-dropdown.admission.enrollment-procedure');
     }
+
+    public function admissionrequirements(){
+        return view('navbar-dropdown.admission.requirements');
+    }
 }
