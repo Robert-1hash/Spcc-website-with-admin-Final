@@ -32,8 +32,8 @@
                 </div>
             </div>
             <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#D0D0D0] flex items-center justify-center">
-                <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap">
-                    PRE-SCHOOL TO  JUNIOR HIGH SCHOOL
+                <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap text-center">
+                    PRE-SCHOOL TO <br>  JUNIOR HIGH SCHOOL
                 </h2>
             </div>
             <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#D0D0D0]">

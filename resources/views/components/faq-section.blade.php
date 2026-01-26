@@ -6,7 +6,7 @@
 
     <div class="flex flex-col lg:flex-row justify-between items-start gap-8">
         {{-- FAQ Questions Column --}}
-        <div class="flex-1 max-w-3xl space-y-3">
+        <div class="flex-1 space-y-3" style="max-width: 500px;">
             @forelse($questions as $index => $question)
                 <div class="faq-item border-2 border-gray-800 rounded-xl bg-white transition-all duration-300 ease-in-out">
                     <button class="faq-toggle w-full flex items-center justify-between p-4 text-left transition-colors">
@@ -26,27 +26,26 @@
 
         {{-- Help Card Column --}}
         @if($showHelpCard)
-            <div class="flex-shrink-0 w-full lg:w-80">
-                <div class="bg-white rounded-2xl border-2 border-gray-900 p-8 text-center">
-                    <div class="flex justify-center mb-5">
-                        <svg class="w-24 h-24 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <div class="flex-shrink-0 w-full lg:w-72">
+                <div class="bg-white rounded-2xl border-2 border-gray-900 p-6 text-center" style="height: fit-content;">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-[85px] h-[85px] text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
                             <circle cx="12" cy="17" r="0.5" fill="currentColor" stroke-width="3"/>
                         </svg>
                     </div>
 
-                    <h3 class="text-lg font-bold text-gray-900 mb-5">Do you have more questions?</h3>
+                    <h3 class="text-base font-bold text-gray-900 mb-4">Do you have more questions?</h3>
 
                     @if($slot->isNotEmpty())
-                        <p class="text-gray-700 text-sm leading-relaxed mb-6">
+                        <p class="text-gray-700 text-sm leading-relaxed mb-5">
                             {{ $slot }}
                         </p>
                     @endif
-
-                    <a
+                        <a
                         href="{{ $helpLink }}"
-                        class="inline-block bg-white border-2 border-gray-900 text-gray-900 font-semibold text-base py-3 px-12 rounded-xl hover:bg-gray-900 hover:text-white transition-colors"
+                        class="inline-block bg-white border-2 border-gray-900 text-gray-900 font-semibold text-sm py-2.5 px-10 rounded-lg hover:bg-gray-900 hover:text-white transition-colors"
                     >
                         {{ $helpButtonText }}
                     </a>

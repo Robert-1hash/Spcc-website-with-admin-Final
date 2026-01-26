@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 class NavBarController extends Controller
 {
     public function academicsbasic() {
-        return view('layouts.inner');
+        return view('navbar-dropdown.academics.basiceducation');
     }
 
     public function admissionenrollment() {

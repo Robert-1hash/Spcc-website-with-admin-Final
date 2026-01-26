@@ -15,9 +15,16 @@
 
 
     {{-- Main Container with padding-top to account for fixed navbar --}}
-    <main class="flex-1">
-        @yield('content')
-    </main>
+
+    <div class="flex min-h-screen px-20">
+        {{-- Sidebar Component --}}
+        @include('components.sidebaracademics.sidebar')
+
+        {{-- Main Content Area --}}
+        <main class="flex-1 bg-white">
+            @yield('content')
+        </main>
+    </div>
 
 
     {{-- Footer --}}
