@@ -15,6 +15,9 @@
 
 
     {{-- Main Container with padding-top to account for fixed navbar --}}
+    <main class="flex-1">
+        @yield('content')
+    </main>
 
 
     {{-- Footer --}}

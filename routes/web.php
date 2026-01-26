@@ -23,4 +23,12 @@ Route::get('/', [HomePageController::class, 'index'])->name('homepage');
 
 Route::get('/academics', [NavBarController::class, 'academicsbasic'])->name('academicsbasic');
 
+Route::get('/admission/enrollment-procedure', [NavBarController::class, 'admissionenrollment'])->name('admissionenrollment');
+
+
+Route::get('/navbar-dropdown/admissions/requirements', function () {
+    // Dots represent the folders inside resources/views
+    return view('navbar-dropdown.admissions.requirements');
+});
+
 
