@@ -13,7 +13,7 @@
         </div>
     </div>
 
-    <nav class="border-t border-b border-white text-white w-full mt-2 transition-all duration-300 ease-in-out" id="nav-menu">
+    <nav class="border-t border-b border-white text-white w-full mt-2 transition-all duration-300 ease-in-out " id="nav-menu">
     <div class="container mx-auto py-1 flex justify-center space-x-6 gap-[42px] transition-all duration-300 ease-in-out">
 
         {{-- Academics Dropdown --}}

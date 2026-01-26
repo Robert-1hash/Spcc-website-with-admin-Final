@@ -14,7 +14,7 @@
                 to serve God and the Community
             </p>
 
-            <a href="/apply" class="btn inline-block sm:mt-8 leading-5 rounded-base w-[170px] h-[40px] cursor-pointer">
+            <a href="https://registration.spcc.edu.ph/" target="_blank" rel="noopener noreferrer" class="btn inline-block sm:mt-8 leading-5 rounded-base w-[170px] h-[40px] cursor-pointer">
                 <span class="inline-block transform transition-all duration-200 hover:scale-110">Apply Now</span>
             </a>
         </div>
