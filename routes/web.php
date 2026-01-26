@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomePageController;
+use App\Http\Controllers\NavBarController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,3 +20,7 @@ use Illuminate\Support\Facades\Route;
 // });
 
 Route::get('/', [HomePageController::class, 'index'])->name('homepage');
+
+Route::get('/academics', [NavBarController::class, 'academicsbasic'])->name('academicsbasic');
+
+
