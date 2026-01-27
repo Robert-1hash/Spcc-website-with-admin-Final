@@ -1,5 +1,14 @@
-{{-- resources/views/about/history.blade.php --}}
-@extends('layouts.inner')
+@extends('layouts.breadcrumbs')
+@section('title', 'Profile')
+
+@section('breadcrumbs')
+<a href="/" class="hover:text-blue-600">🏠 Home</a>
+    <span class="px-[1px]">></span>
+    <span class="text-gray-800">About</span>
+    <span class="px-[1px]">></span>
+    <span class="text-gray-800 font-semibold">History</span>
+@endsection
+
 
 @section('content')
     <div class="bg-white min-h-screen">

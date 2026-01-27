@@ -11,8 +11,7 @@
 @endsection
 
 @section('content')
-<<<<<<< HEAD
-=======
+
 {{-- Enrollment Requirements Section --}}
 <div class="bg-white px-15 py-10">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
@@ -24,7 +23,6 @@
                 <p class="text-gray-600 mb-6">
                     A Regular/Student application at the Registrar Education Department (RED) must accomplish the following requirements for admission:
                 </p>
->>>>>>> 48cd02227d1d40ef8a2091e0afda0d52c1ce78a9
 
                 <ol class="space-y-3 text-gray-700">
                     <li class="flex items-start">

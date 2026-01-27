@@ -1,10 +1,19 @@
-@extends('layouts.inner')
+@extends('layouts.breadcrumbs')
+@section('title', 'Profile')
+
+@section('breadcrumbs')
+<a href="/" class="hover:text-blue-600">🏠 Home</a>
+    <span class="px-[1px]">></span>
+    <span class="text-gray-800">About</span>
+    <span class="px-[1px]">></span>
+    <span class="text-gray-800 font-semibold">MVP</span>
+@endsection
 
 
 @section('content')
 <div class="bg-white min-h-screen pb-32">
     <x-sub-page-header title="MISSION & VISION"/>
-    <div class="max-w-4xl mx-auto px-6 py-12">
+    <div class="max-w-5xl mx-auto px-6 py-12">
         {{-- Mission & Vision Section --}}
         <div class="mb-16">
             {{-- Vision --}}

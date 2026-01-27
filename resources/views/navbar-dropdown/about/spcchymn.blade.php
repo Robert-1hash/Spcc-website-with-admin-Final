@@ -1,13 +1,24 @@
-@extends('layouts.inner')
+@extends('layouts.breadcrumbs')
+@section('title', 'Profile')
+
+@section('breadcrumbs')
+<a href="/" class="hover:text-blue-600">🏠 Home</a>
+    <span class="px-[1px]">></span>
+    <span class="text-gray-800">About</span>
+    <span class="px-[1px]">></span>
+    <span class="text-gray-800 font-semibold">SPCC HYMN</span>
+@endsection
+
+
 
 @section('content')
     <div class="bg-white min-h-screen pb-32">
         {{-- Header --}}
 <x-sub-page-header title="SPCC HYMN" />
 
-        <div class="max-w-3xl mx-auto px-6 py-4">
+        <div class="max-w-5xl mx-auto px-4 py-6">
             {{-- Video/Image Placeholder - Clickable --}}
-            <div id="videoContainer" class="relative bg-gray-300 w-full aspect-video flex items-center justify-center mb-8 rounded overflow-hidden cursor-pointer group hover:bg-gray-400 transition">
+            <div id="videoContainer" class="relative bg-gray-300 w-full aspect-video flex items-center justify-center mb-6 rounded overflow-hidden cursor-pointer group hover:bg-gray-400 transition">
                 {{-- Video Element (hidden initially, shows when playing) --}}
                 <video id="hymnVideo" 
                        class="absolute inset-0 w-full h-full object-cover"
@@ -26,8 +37,8 @@
                 
                 {{-- Play Button Overlay (hides when playing) --}}
                 <div id="playOverlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 group-hover:bg-opacity-40 transition-opacity duration-300">
-                    <div class="bg-white bg-opacity-90 rounded-full p-6 group-hover:scale-110 transition-transform">
-                        <svg class="w-16 h-16 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                    <div class="bg-white bg-opacity-90 rounded-full p-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-12 h-12 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M8 5v14l11-7z"/>
                         </svg>
                     </div>
@@ -35,10 +46,10 @@
             </div>
 
             {{-- Hymn Title with Composer Dropdown --}}
-            <div class="text-center mb-8">
-                <h2 id="hymnTitle" class="text-2xl font-bold text-gray-800 mb-3">SPCC Hymn</h2>
+            <div class="text-center mb-6">
+                <h2 id="hymnTitle" class="font-judson text-4xl font-bold text-gray-800 mb-2">SPCC Hymn</h2>
                 <div class="inline-block">
-                    <select id="composerSelect" onchange="changeComposer()" class="bg-gray-100 border border-gray-300 text-gray-700 py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 cursor-pointer">
+                    <select id="composerSelect" onchange="changeComposer()" class="bg-gray-100 border border-gray-300 text-gray-700 text-sm py-1.5 px-3 pr-7 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 cursor-pointer">
                         <option value="jane-doe">Composed by: Jane Doe</option>
                         <option value="john-smith">Composed by: John Smith</option>
                     </select>
@@ -46,25 +57,25 @@
             </div>
 
             {{-- Hymn Lyrics (Dynamic) --}}
-            <div id="lyricsContainer" class="space-y-4 text-center mb-12 text-xl">
+            <div id="lyricsContainer" class="space-y-3 text-center mb-10 text-lg font-poppins">
                 {{-- Default lyrics (Jane Doe) will be shown --}}
             </div>
 
             {{-- Download Button --}}
-            <div class="mb-16">
-                <div class="border-t border-gray-300 mb-8"></div>
+            <div class="mb-12">
+                <div class="border-t border-gray-300 mb-6"></div>
                 
                 <div class="flex justify-center">
-                    <a href="#" id="downloadLink" download class="flex items-center gap-2 bg-white border border-gray-300 px-6 py-2 rounded shadow-sm hover:bg-gray-50 transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="#" id="downloadLink" download class="flex items-center gap-2 bg-white border border-gray-300 px-6 py-3 rounded shadow-sm hover:bg-gray-50 transition text-sm">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
-                        <span class="text-sm font-medium">Download as</span>
+                        <span class="font-medium">Download as</span>
                         <span class="text-gray-500 text-xs">MP3</span>
                     </a>
                 </div>
                 
-                <div class="border-t border-gray-300 mt-8"></div>
+                <div class="border-t border-gray-300 mt-6"></div>
             </div>
 
   {{-- FAQ Section - Separate Container --}}
@@ -324,7 +335,7 @@ $enrollmentFaqs = [
             
             const lyricsContainer = document.getElementById('lyricsContainer');
             lyricsContainer.innerHTML = selectedHymn.lyrics.map(verse => 
-                `<div><p class="text-gray-800 leading-relaxed">${verse}</p></div>`
+                `<div><p class="text-gray-700 leading-relaxed">${verse}</p></div>`
             ).join('');
             
             const wasPlaying = !audio.paused;
