@@ -1,0 +1,636 @@
+@extends('layouts.inner')
+
+@section('content')
+    <div class="bg-white min-h-screen pb-32">
+        {{-- Header --}}
+<x-sub-page-header title="SPCC HYMN" />
+
+        <div class="max-w-3xl mx-auto px-6 py-4">
+            {{-- Video/Image Placeholder - Clickable --}}
+            <div id="videoContainer" class="relative bg-gray-300 w-full aspect-video flex items-center justify-center mb-8 rounded overflow-hidden cursor-pointer group hover:bg-gray-400 transition">
+                {{-- Video Element (hidden initially, shows when playing) --}}
+                <video id="hymnVideo" 
+                       class="absolute inset-0 w-full h-full object-cover"
+                       muted
+                       loop>
+                    <source src="/videos/spcc-hymn.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                {{-- Fallback Image (shows when video is not playing) --}}
+                <img id="hymnThumbnail"
+                     src="/images/about/hymn/music-video.png" 
+                     alt="SPCC Hymn Music Video" 
+                     class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+                     onerror="this.style.display='none'">
+                
+                {{-- Play Button Overlay (hides when playing) --}}
+                <div id="playOverlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 group-hover:bg-opacity-40 transition-opacity duration-300">
+                    <div class="bg-white bg-opacity-90 rounded-full p-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-16 h-16 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Hymn Title with Composer Dropdown --}}
+            <div class="text-center mb-8">
+                <h2 id="hymnTitle" class="text-2xl font-bold text-gray-800 mb-3">SPCC Hymn</h2>
+                <div class="inline-block">
+                    <select id="composerSelect" onchange="changeComposer()" class="bg-gray-100 border border-gray-300 text-gray-700 py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 cursor-pointer">
+                        <option value="jane-doe">Composed by: Jane Doe</option>
+                        <option value="john-smith">Composed by: John Smith</option>
+                    </select>
+                </div>
+            </div>
+
+            {{-- Hymn Lyrics (Dynamic) --}}
+            <div id="lyricsContainer" class="space-y-4 text-center mb-12 text-xl">
+                {{-- Default lyrics (Jane Doe) will be shown --}}
+            </div>
+
+            {{-- Download Button --}}
+            <div class="mb-16">
+                <div class="border-t border-gray-300 mb-8"></div>
+                
+                <div class="flex justify-center">
+                    <a href="#" id="downloadLink" download class="flex items-center gap-2 bg-white border border-gray-300 px-6 py-2 rounded shadow-sm hover:bg-gray-50 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span class="text-sm font-medium">Download as</span>
+                        <span class="text-gray-500 text-xs">MP3</span>
+                    </a>
+                </div>
+                
+                <div class="border-t border-gray-300 mt-8"></div>
+            </div>
+
+  {{-- FAQ Section - Separate Container --}}
+@php
+$enrollmentFaqs = [
+    [
+        'title' => 'What documents do I need for enrollment?',
+        'answer' => 'You need a filled-up application form, report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'
+    ],
+    [
+        'title' => 'When is the enrollment period?',
+        'answer' => 'Enrollment period typically runs from March to June for the upcoming school year. Please check our announcements for specific dates.'
+    ],
+    [
+        'title' => 'Can I enroll online?',
+        'answer' => 'Yes! You can register online through our enrollment portal. After registration, you will need to submit the required documents.'
+    ],
+    [
+        'title' => 'What are the payment options?',
+        'answer' => 'We accept cash, check, and online payments. Installment plans are also available for qualified students.'
+    ],
+    [
+        'title' => 'How do I know if I am accepted?',
+        'answer' => 'You will receive an email confirmation and acceptance letter within 3-5 business days after submitting your complete requirements.'
+    ]
+];
+@endphp
+
+            <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
+                Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
+            </x-faq-section>
+            </div>
+        </div>
+    </div>
+</div>
+
+    {{-- Sticky Audio Player at Bottom (Hidden by default) --}}
+    <div id="stickyPlayer" class="fixed bottom-0 left-0 right-0 bg-gray-800 shadow-lg z-50 transition-transform duration-300" style="transform: translateY(100%);">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex items-center gap-4">
+                {{-- Close Button --}}
+                <button onclick="hidePlayer()" class="flex-shrink-0 text-gray-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                {{-- Song Info --}}
+                <div class="flex-shrink-0 min-w-0 flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gray-700 rounded flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p id="stickyTitle" class="text-white text-sm font-medium truncate">SPCC Hymn - Caloocan</p>
+                        <p id="stickyComposer" class="text-gray-400 text-xs truncate">Jane Doe</p>
+                    </div>
+                </div>
+
+                {{-- Play/Pause Button --}}
+                <button type="button" onclick="toggleAudio()" class="flex-shrink-0 bg-white hover:bg-gray-100 rounded-full p-2 transition">
+                    <svg id="stickyPlayIcon" class="w-5 h-5 text-gray-800" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg id="stickyPauseIcon" class="w-5 h-5 text-gray-800 hidden" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                </button>
+
+                {{-- Progress Bar --}}
+                <div class="flex-1 flex items-center gap-3">
+                    <span id="stickyCurrentTime" class="text-white text-xs min-w-[40px] select-none">0:00</span>
+                    <div class="flex-1 bg-gray-600 rounded-full h-1 cursor-pointer relative group hover:h-2 transition-all" id="stickyProgressContainer">
+                        <div id="stickyProgressBar" class="bg-blue-500 h-full rounded-full relative pointer-events-none" style="width: 0%;">
+                            {{-- Draggable handle --}}
+                            <div id="progressHandle" class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                        </div>
+                    </div>
+                    <span id="stickyDuration" class="text-white text-xs min-w-[40px] select-none">0:00</span>
+                </div>
+
+                {{-- Volume Control --}}
+                <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+                    <button onclick="toggleMute()" class="text-white hover:text-gray-300">
+                        <svg id="volumeIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                        </svg>
+                        <svg id="muteIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                        </svg>
+                    </button>
+                    <input type="range" id="stickyVolume" min="0" max="100" value="70" oninput="changeVolume(this.value)" class="w-20 h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                {{-- Loop & Repeat --}}
+                <button onclick="toggleRepeat()" id="repeatBtn" class="hidden md:block flex-shrink-0 text-gray-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        {{-- Hidden Audio Element --}}
+        <audio id="hymnAudio" preload="metadata">
+            <source src="" type="audio/mpeg" id="audioSource">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    {{-- Floating Mini Player Button --}}
+    <button id="miniPlayerBtn" onclick="showPlayer()" class="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-2xl z-40 transition-all duration-300 hidden group">
+        <svg id="miniPlayIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg id="miniPauseIcon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+        </svg>
+        <div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+        <span class="absolute bottom-full right-0 mb-2 px-3 py-1 bg-gray-900 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+            Now Playing
+        </span>
+    </button>
+
+    <script>
+        // Hymn data with different composers
+        const hymns = {
+            'jane-doe': {
+                title: 'SPCC Hymn',
+                composer: 'Jane Doe',
+                audio: '/audio/spcc-hymn.mp3',
+                video: '/videos/spcc-hymn.mp4',
+                lyrics: [
+                    "Your vision in our hearts<br>Will shine forevermore<br>We'll walk the halls of Systems Plus<br>Until we give our all",
+                    "The value of your guidance<br>The wisdom of your light<br>And we will be the children<br>Who will live in loyalty",
+                    "Commitment to excellence<br>That has turned the key<br>The promises we made<br>Are the dreams we'll (ever make 2x)",
+                    "Your vision in our hearts<br>Will shine forevermore<br>We'll walk in strength and character<br>And love will be at sight",
+                    "The value of your guidance<br>The wisdom of your light<br>And we will be the children<br>We will be the children (2x)<br>Who will teach loyalty"
+                ]
+            },
+            'john-smith': {
+                title: 'SPCF Hymn',
+                composer: 'John Smith',
+                audio: '/audio/spcc-hymn.mp3',
+                video: '/videos/spcc-hymn-alt.mp4',
+                lyrics: [
+                    "In halls of learning we will stand<br>United heart and hand<br>With Systems Plus as our guide<br>We walk with honor and with pride",
+                    "Knowledge, wisdom, strength combined<br>These values shape our mind<br>We pledge our hearts to serve with love<br>Guided by the stars above",
+                    "Excellence in all we do<br>To SPCC we'll be true<br>Forever walking in the light<br>Our future burning ever bright"
+                ]
+            }
+        };
+
+        // Audio player elements
+        const audio = document.getElementById('hymnAudio');
+        const audioSource = document.getElementById('audioSource');
+        const video = document.getElementById('hymnVideo');
+        const thumbnail = document.getElementById('hymnThumbnail');
+        const playOverlay = document.getElementById('playOverlay');
+        const stickyPlayer = document.getElementById('stickyPlayer');
+        const stickyPlayIcon = document.getElementById('stickyPlayIcon');
+        const stickyPauseIcon = document.getElementById('stickyPauseIcon');
+        const stickyProgressBar = document.getElementById('stickyProgressBar');
+        const stickyCurrentTime = document.getElementById('stickyCurrentTime');
+        const stickyDuration = document.getElementById('stickyDuration');
+        const miniPlayerBtn = document.getElementById('miniPlayerBtn');
+        const miniPlayIcon = document.getElementById('miniPlayIcon');
+        const miniPauseIcon = document.getElementById('miniPauseIcon');
+        const progressContainer = document.getElementById('stickyProgressContainer');
+        const progressHandle = document.getElementById('progressHandle');
+        const videoContainer = document.getElementById('videoContainer');
+        
+        let isRepeat = false;
+        let isPlayerVisible = false;
+        let isSeeking = false;
+
+        // Initialize with default hymn
+        changeComposer();
+
+        // Video container click handler
+        videoContainer.addEventListener('click', function(e) {
+            if (e.target === videoContainer || e.target === thumbnail || e.target === video || 
+                e.target.closest('#playOverlay')) {
+                toggleVideoPlayback();
+            }
+        });
+
+        function toggleVideoPlayback() {
+            if (audio.paused) {
+                playFromVideo();
+            } else {
+                audio.pause();
+                video.pause();
+                stickyPlayIcon.classList.remove('hidden');
+                stickyPauseIcon.classList.add('hidden');
+                thumbnail.style.display = 'block';
+                thumbnail.style.opacity = '1';
+                playOverlay.style.display = 'flex';
+                playOverlay.style.opacity = '1';
+                updateMiniPlayer();
+            }
+        }
+
+        function playFromVideo() {
+            if (!isPlayerVisible) {
+                stickyPlayer.style.transform = 'translateY(0)';
+                isPlayerVisible = true;
+            }
+            
+            const audioPromise = audio.play();
+            const videoPromise = video.play();
+            
+            Promise.all([audioPromise, videoPromise])
+                .then(() => {
+                    stickyPlayIcon.classList.add('hidden');
+                    stickyPauseIcon.classList.remove('hidden');
+                    thumbnail.style.opacity = '0';
+                    playOverlay.style.opacity = '0';
+                    setTimeout(() => {
+                        thumbnail.style.display = 'none';
+                        playOverlay.style.display = 'none';
+                    }, 300);
+                    updateMiniPlayer();
+                })
+                .catch(error => console.error('Play error:', error));
+        }
+
+        function hidePlayer() {
+            stickyPlayer.style.transform = 'translateY(100%)';
+            isPlayerVisible = false;
+            updateMiniPlayer();
+        }
+
+        function showPlayer() {
+            stickyPlayer.style.transform = 'translateY(0)';
+            isPlayerVisible = true;
+            updateMiniPlayer();
+        }
+
+        function updateMiniPlayer() {
+            if (!isPlayerVisible && !audio.paused) {
+                miniPlayerBtn.classList.remove('hidden');
+                miniPlayIcon.classList.add('hidden');
+                miniPauseIcon.classList.remove('hidden');
+            } else {
+                miniPlayerBtn.classList.add('hidden');
+            }
+        }
+
+        function changeComposer() {
+            const select = document.getElementById('composerSelect');
+            const selectedHymn = hymns[select.value];
+            
+            document.getElementById('hymnTitle').textContent = selectedHymn.title;
+            document.getElementById('stickyTitle').textContent = selectedHymn.title;
+            document.getElementById('stickyComposer').textContent = selectedHymn.composer;
+            
+            const lyricsContainer = document.getElementById('lyricsContainer');
+            lyricsContainer.innerHTML = selectedHymn.lyrics.map(verse => 
+                `<div><p class="text-gray-800 leading-relaxed">${verse}</p></div>`
+            ).join('');
+            
+            const wasPlaying = !audio.paused;
+            audioSource.src = selectedHymn.audio;
+            audio.load();
+            
+            video.src = selectedHymn.video;
+            video.load();
+            
+            thumbnail.style.display = 'block';
+            thumbnail.style.opacity = '1';
+            playOverlay.style.display = 'flex';
+            playOverlay.style.opacity = '1';
+            
+            document.getElementById('downloadLink').href = selectedHymn.audio;
+            document.getElementById('downloadLink').download = `${selectedHymn.title.replace(/ /g, '-')}.mp3`;
+            
+            if (isPlayerVisible && wasPlaying) {
+                audio.play();
+                video.play();
+                thumbnail.style.opacity = '0';
+                playOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    thumbnail.style.display = 'none';
+                    playOverlay.style.display = 'none';
+                }, 300);
+            } else {
+                stickyPlayIcon.classList.remove('hidden');
+                stickyPauseIcon.classList.add('hidden');
+            }
+            stickyProgressBar.style.width = '0%';
+        }
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                video.play();
+                stickyPlayIcon.classList.add('hidden');
+                stickyPauseIcon.classList.remove('hidden');
+                thumbnail.style.opacity = '0';
+                playOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    thumbnail.style.display = 'none';
+                    playOverlay.style.display = 'none';
+                }, 300);
+            } else {
+                audio.pause();
+                video.pause();
+                stickyPlayIcon.classList.remove('hidden');
+                stickyPauseIcon.classList.add('hidden');
+            }
+            updateMiniPlayer();
+        }
+
+ function seekToPosition(clientX) {
+    // FIX: Check if audio is loaded FIRST
+    if (!audio.duration || isNaN(audio.duration) || !isFinite(audio.duration)) {
+        return; // Exit if audio not ready
+    }
+    
+    const rect = progressContainer.getBoundingClientRect();
+    const percent = Math.max(0, Math.min((clientX - rect.left) / rect.width, 1));
+    const newTime = percent * audio.duration;
+    
+    audio.currentTime = newTime;
+    video.currentTime = newTime;
+    updateProgressDisplay();
+}
+
+        function updateProgressDisplay() {
+            if (!isNaN(audio.duration) && isFinite(audio.duration)) {
+                const progress = (audio.currentTime / audio.duration) * 100;
+                stickyProgressBar.style.width = progress + '%';
+                stickyCurrentTime.textContent = formatTime(audio.currentTime);
+            }
+        }
+
+        // FINAL FIX - Progress bar with proper event handling
+        progressContainer.addEventListener('mousedown', function(e) {
+            isSeeking = true;
+            progressHandle.style.opacity = '1';
+            
+            // Seek immediately
+            seekToPosition(e.clientX);
+            
+            const handleMouseMove = (moveEvent) => {
+                if (isSeeking) {
+                    seekToPosition(moveEvent.clientX);
+                    updateProgressDisplay();
+                }
+            };
+            
+            const handleMouseUp = () => {
+                isSeeking = false;
+                progressHandle.style.opacity = '0';
+                document.removeEventListener('mousemove', handleMouseMove);
+                document.removeEventListener('mouseup', handleMouseUp);
+            };
+            
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp);
+            
+            e.preventDefault();
+            e.stopPropagation();
+        });
+
+        progressContainer.addEventListener('mouseenter', () => {
+            if (!isSeeking) progressHandle.style.opacity = '1';
+        });
+        
+        progressContainer.addEventListener('mouseleave', () => {
+            if (!isSeeking) progressHandle.style.opacity = '0';
+        });
+
+        // Touch support
+        progressContainer.addEventListener('touchstart', function(e) {
+            isSeeking = true;
+            progressHandle.style.opacity = '1';
+            
+            const touch = e.touches[0];
+            seekToPosition(touch.clientX);
+            
+            const handleTouchMove = (moveEvent) => {
+                if (isSeeking && moveEvent.touches[0]) {
+                    seekToPosition(moveEvent.touches[0].clientX);
+                    updateProgressDisplay();
+                }
+            };
+            
+            const handleTouchEnd = () => {
+                isSeeking = false;
+                progressHandle.style.opacity = '0';
+                document.removeEventListener('touchmove', handleTouchMove);
+                document.removeEventListener('touchend', handleTouchEnd);
+            };
+            
+            document.addEventListener('touchmove', handleTouchMove, { passive: false });
+            document.addEventListener('touchend', handleTouchEnd);
+            
+            e.preventDefault();
+        });
+
+        function changeVolume(value) {
+            audio.volume = value / 100;
+            updateVolumeIcon(value);
+        }
+
+        function toggleMute() {
+            const volumeSlider = document.getElementById('stickyVolume');
+            if (audio.volume > 0) {
+                audio.dataset.previousVolume = audio.volume;
+                audio.volume = 0;
+                volumeSlider.value = 0;
+            } else {
+                const previousVolume = audio.dataset.previousVolume || 0.7;
+                audio.volume = previousVolume;
+                volumeSlider.value = previousVolume * 100;
+            }
+            updateVolumeIcon(audio.volume * 100);
+        }
+
+        function updateVolumeIcon(value) {
+            const volumeIcon = document.getElementById('volumeIcon');
+            const muteIcon = document.getElementById('muteIcon');
+            if (value == 0) {
+                volumeIcon.classList.add('hidden');
+                muteIcon.classList.remove('hidden');
+            } else {
+                volumeIcon.classList.remove('hidden');
+                muteIcon.classList.add('hidden');
+            }
+        }
+
+        function toggleRepeat() {
+            isRepeat = !isRepeat;
+            const repeatBtn = document.getElementById('repeatBtn');
+            if (isRepeat) {
+                repeatBtn.classList.remove('text-gray-400');
+                repeatBtn.classList.add('text-blue-500');
+                audio.loop = true;
+            } else {
+                repeatBtn.classList.remove('text-blue-500');
+                repeatBtn.classList.add('text-gray-400');
+                audio.loop = false;
+            }
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + (secs < 10 ? '0' : '') + secs;
+        }
+
+        audio.volume = 0.7;
+
+        audio.addEventListener('play', () => video.play());
+        audio.addEventListener('pause', () => video.pause());
+
+        audio.addEventListener('timeupdate', function() {
+            if (!isSeeking) {
+                updateProgressDisplay();
+                if (Math.abs(video.currentTime - audio.currentTime) > 0.3) {
+                    video.currentTime = audio.currentTime;
+                }
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', function() {
+            stickyDuration.textContent = formatTime(audio.duration);
+        });
+
+        audio.addEventListener('ended', function() {
+            if (!isRepeat) {
+                stickyPlayIcon.classList.remove('hidden');
+                stickyPauseIcon.classList.add('hidden');
+                stickyProgressBar.style.width = '0%';
+                audio.currentTime = 0;
+                video.currentTime = 0;
+                video.pause();
+                thumbnail.style.display = 'block';
+                thumbnail.style.opacity = '1';
+                playOverlay.style.display = 'flex';
+                playOverlay.style.opacity = '1';
+                updateMiniPlayer();
+            }
+        });
+    </script>
+
+    <script>
+(function() {
+    'use strict';
+
+    function initFAQ() {
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        console.log('FAQ Script loaded. Found ' + faqItems.length + ' items');
+
+        faqItems.forEach((item, index) => {
+            const toggle = item.querySelector('.faq-toggle');
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+
+            // Click to toggle
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const isOpen = content.style.display === 'block';
+
+                // Close all other FAQs
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        const otherContent = otherItem.querySelector('.faq-content');
+                        const otherIcon = otherItem.querySelector('.faq-icon');
+                        otherContent.style.display = 'none';
+                        otherIcon.style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                // Toggle current FAQ
+                if (isOpen) {
+                    content.style.display = 'none';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.display = 'block';
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+
+            // Hover effects
+            item.addEventListener('mouseenter', function() {
+                // Make hovered item more visible
+                item.style.backgroundColor = '#f9fafb';
+                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+
+                // Fade other items
+                faqItems.forEach((otherItem, otherIndex) => {
+                    if (otherIndex !== index) {
+                        otherItem.style.opacity = '0.5';
+                    }
+                });
+            });
+
+            item.addEventListener('mouseleave', function() {
+                // Reset all items
+                faqItems.forEach(otherItem => {
+                    otherItem.style.backgroundColor = 'white';
+                    otherItem.style.boxShadow = '';
+                    otherItem.style.opacity = '1';
+                });
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFAQ);
+    } else {
+        initFAQ();
+    }
+})();
+</script>
+
+
+@endsection
+
+@push('scripts')
+
+@endpush

@@ -62,13 +62,13 @@
                     </svg>
                 </a>
                 <div class="absolute left-0 top-full mt-1 w-64 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <a href="/about/history" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] transition-colors">
+                    <a href="{{ route('abouthistory') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] transition-colors">
                         History
                     </a>
-                    <a href="/about/philosophy-mission-vision" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
+                    <a href="{{ route('aboutmvp') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         Philosophy Mission Vision
                     </a>
-                    <a href="/about/spcc-hymn" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
+                    <a href="{{ route('aboutspcchymn') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         SPCC Hymn
                     </a>
                     <a href="/about/school-administrators" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">

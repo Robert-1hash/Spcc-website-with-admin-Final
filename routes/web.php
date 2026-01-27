@@ -27,6 +27,12 @@ Route::get('/admission/enrollment-procedure', [NavBarController::class, 'admissi
 
 Route::get('/admission/requirements', [NavBarController::class, 'admissionrequirements'])->name('admissionrequirements');
 
+Route::get('/about/history', [NavBarController::class, 'abouthistory'])->name('abouthistory');
+
+Route::get('/about/mvp', [NavBarController::class, 'aboutmvp'])->name('aboutmvp');
+
+Route::get('/about/spcchymn', [NavBarController::class, 'aboutspcchymn'])->name('aboutspcchymn');
+
 
 Route::get('/navbar-dropdown/admissions/requirements', function () {
     // Dots represent the folders inside resources/views

@@ -77,3 +77,24 @@ body, html {
     color: #071E4F;
 
 }
+
+
+
+
+.header.header{
+    font-family: "judson", serif;
+    font-weight: 500;
+    font-size: 60px;
+    color: white;
+    letter-spacing: -0.025em;
+
+}
+
+
+.font-judson {
+    font-family: 'Judson', serif;
+}
+
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
