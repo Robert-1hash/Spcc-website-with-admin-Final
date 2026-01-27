@@ -21,16 +21,26 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomePageController::class, 'index'])->name('homepage');
 
-Route::get('/academics', [NavBarController::class, 'academicsbasic'])->name('academicsbasic');
+Route::get('/academic-pre-school', [NavBarController::class, 'academicpreschool'])->name('preschool');
+Route::get('/academic-elementary', [NavBarController::class, 'academicelementary'])->name('elementary');
+Route::get('/academic-highschool', [NavBarController::class, 'academichighschool'])->name('highschool');
+Route::get('/academic-ICT', [NavBarController::class, 'academicICT'])->name('ICT');
+Route::get('/academic-ABM', [NavBarController::class, 'academicABM'])->name('ABM');
+Route::get('/academic-HUMSS', [NavBarController::class, 'academicHUMSS'])->name('HUMSS');
+Route::get('/academic-GAS', [NavBarController::class, 'academicGAS'])->name('GAS');
+Route::get('/academic-HE', [NavBarController::class, 'academicHE'])->name('HE');
+Route::get('/academic-STEM', [NavBarController::class, 'academicSTEM'])->name('STEM');
+Route::get('/academic-BSIT', [NavBarController::class, 'academicBSIT'])->name('BSIT');
+Route::get('/academic-BSBA', [NavBarController::class, 'academicBSBA'])->name('BSBA');
+Route::get('/academic-BSHM', [NavBarController::class, 'academicBSHM'])->name('BSHM');
+Route::get('/academic-BSTM', [NavBarController::class, 'academicBSTM'])->name('BSTM');
 
+//ADMISSION
 Route::get('/admission/enrollment-procedure', [NavBarController::class, 'admissionenrollment'])->name('admissionenrollment');
 
 Route::get('/admission/requirements', [NavBarController::class, 'admissionrequirements'])->name('admissionrequirements');
 
 
-Route::get('/navbar-dropdown/admissions/requirements', function () {
-    // Dots represent the folders inside resources/views
-    return view('navbar-dropdown.admissions.requirements');
-});
+
 
 

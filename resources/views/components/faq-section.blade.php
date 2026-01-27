@@ -1,7 +1,8 @@
 {{-- resources/views/components/faq-section.blade.php --}}
 @props(['questions' => [], 'showHelpCard' => true, 'helpLink' => '#', 'helpButtonText' => 'Apply now'])
 
-<div class="border-t border-gray-200 pt-8">
+<div class="pt-8">
+    <div class="w-full h-[2px] bg-gray-300 mb-8"></div>
     <h2 class="text-3xl font-bold text-gray-800 mb-6">FREQUENTLY ASKED QUESTIONS</h2>
 
     <div class="flex flex-col lg:flex-row justify-between items-start gap-8">
