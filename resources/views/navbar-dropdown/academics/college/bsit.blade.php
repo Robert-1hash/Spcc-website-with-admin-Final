@@ -12,7 +12,7 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 Bachelor of Science in Information Technology (BSIT)
             </h1>
 
@@ -20,50 +20,84 @@
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                The BSIT program (Bachelor of Science in Information Technology) makes advanced, industry-aligned technology degrees available to those seeking to master digital infrastructure. It aspires to create the future group of IT directors, network architects, and cybersecurity experts. The foundational concepts of systems integration, database administration, and web development are covered.
             </p>
 
             <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
+                <h2 class="text-lg font-bold text-black mb-2">Specific Profession:</h2>
+                <ul class="text-sm text-black space-y-1">
+                    <li>• Web and Mobile Application Developer</li>
+                    <li>• Internet of Things Developer</li>
+                    <li>• Database Administrator</li>
+                    <li>• Systems Administrator</li>
+                    <li>• Network Administrator</li>
+                    <li>• Information Security Administrator</li>
+                    <li>• System Analyst</li>
+                    <li>• IT Project Manager</li>
+                    <li>• IT Researcher</li>
+                    <li>• IT Consultant</li>
+                    <li>• Technical Support Specialist</li>
+                    <li>• Quality Assurance Specialist</li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
-
                 <div class="grid grid-cols-1 gap-6 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
+                        <h2 class="text-base font-bold text-black mb-3">
                             Specialized Subjects:
                         </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
-                            <li>• Work Immersion</li>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 tracking-wide">
+                             1st Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Introduction to Computing</li>
+                            <li>• Fundamentals of Programming</li>
+                            <li>• Intermediate Programming</li>
+                            <li>• Data Structure and Algorithm</li>
+                        </ul>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
+                             2nd Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Event-Driven Programming</li>
+                            <li>• Fundamentals of Networking</li>
+                            <li>• Fundamentals of Database System</li>
+                            <li>• Fundamentals of Electronics</li>
+                            <li>• Application Development and Emerging Technologies</li>
+                            <li>• Object-Oriented Programming</li>
+                            <li>• Advance Networking</li>
+                            <li>• Advance Database Systems</li>
+                            <li>• Computer Aided Drafting</li>
+                        </ul>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
+                             3rd Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Fundamentals of Information Assurance and Security</li>
+                            <li>• Platforms Technology</li>
+                            <li>• Multimedia Technology</li>
+                            <li>• Microcontroller</li>
+                            <li>• System Administration and Maintenance</li>
+                            <li>• Advance Information Assurance and Security</li>
+                            <li>• Fundamentals of System Integration and Architecture</li>
+                            <li>• System Analysis Design</li>
+                            <li>• Web System and Technologies</li>
+                        </ul>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
+                             4th Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Capstone 1</li>
+                            <li>• Internship</li>
+                            <li>• Capstone 2</li>
+                            <li>• Internet of Things</li>
+                            <li>• Project Management</li>
                         </ul>
                     </div>
                 </div>

@@ -30,6 +30,17 @@ body, html {
     line-height: 12px;
 }
 
+/* Hide scrollbar but keep scrolling */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+
+
 .text{
     color:white;
     font-family: "poppins", sans-serif;
@@ -94,4 +105,8 @@ body, html {
 
 .font-poppins {
     font-family: 'Poppins', sans-serif;
+}
+
+.font-bebas {
+    font-family: 'bebas neue', sans-serif;
 }

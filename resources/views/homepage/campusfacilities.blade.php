@@ -1,3 +1,10 @@
+{{-- Facilities Title Section --}}
+<div class="bg-[#1D1D1D] py-2 shadow-md">
+    <h1 class="font-bebas text-center text-white text-4xl font-400 tracking-[2px] py-4 border-t border-b border-white">
+        FACILITIES
+    </h1>
+</div>
+
 <div class="relative w-full h-[500px] overflow-hidden flex flex-col">
     {{-- Background Image Slider --}}
     <div class="absolute inset-0 z-0">
@@ -22,17 +29,11 @@
             style="background-image: url('/images/facilities/gym-9.jpg')" data-bg-index="8"></div>
     </div>
 
-    {{-- Top Navigation (GRID instead of justify-between) --}}
-    <div class="relative z-10 grid grid-cols-3 items-center gap-6 px-8 py-6 max-w-7xl mx-auto w-full">
-        {{-- Facilities Title (LEFT) --}}
-        <div
-            class="justify-self-start border-2 border-white/10 backdrop-blur-sm bg-white/2 px-15 h-[50px] rounded-xl flex items-center justify-center">
-            <h1 class="text-white text-xl font-medium tracking-widest">FACILITIES</h1>
-        </div>
-
-        {{-- Location Icon (CENTER) --}}
+    {{-- Top Navigation --}}
+    <div class="relative z-10 grid grid-cols-2 items-center gap-6 px-8 py-6 max-w-7xl mx-auto w-full">
+        {{-- Location Icon (LEFT) --}}
         <button id="locationBtn"
-            class="justify-self-center border-white/10 border-2 bg-white/2 backdrop-blur-sm w-[50px] h-[50px] rounded-xl border border-gray-700 hover:bg-[#2a2a2a]/80 transition flex items-center justify-center">
+            class="justify-self-start border-white/10 border-2 bg-white/2 backdrop-blur-sm w-[50px] h-[50px] rounded-xl border border-gray-700 hover:bg-[#2a2a2a]/80 transition flex items-center justify-center">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -40,6 +41,7 @@
                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
         </button>
+
         {{-- Search Section (RIGHT) --}}
         <div class="justify-self-end relative flex items-center">
             {{-- NEW: Wrapper inside that has border red + padding --}}

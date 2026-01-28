@@ -12,7 +12,7 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 Accountancy, Business and Management (ABM)
             </h1>
 
@@ -20,13 +20,13 @@
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
+            <p class="text-sm text-black leading-relaxed mb-6">
                 ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
             </p>
 
             <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
+                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
+                <ul class="text-sm text-black space-y-1">
                     <li>• Corporate Leadership</li>
                     <li>• Financial management</li>
                     <li>• Business administration</li>
@@ -34,13 +34,13 @@
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
+                <h2 class="text-base font-bold text-black mb-3">
                     Faculties this strand required for asking forward learning:
                 </h2>
 
                 <div class="grid grid-cols-1 gap-6 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
+                        <ul class="space-y-1 text-black">
                             <li>• Bona Manager</li>
                             <li>• Applied Finance</li>
                             <li>• Content Awareness</li>
@@ -52,10 +52,10 @@
                     </div>
 
                     <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
+                        <h2 class="text-base font-bold text-black mb-3">
                             Specialized Subjects:
                         </h2>
-                        <ul class="space-y-1 text-gray-700">
+                        <ul class="space-y-1 text-black">
                             <li>• Fundamentals of Accountancy, Business, and Management</li>
                             <li>• Business Mathematics</li>
                             <li>• Oral Communication</li>

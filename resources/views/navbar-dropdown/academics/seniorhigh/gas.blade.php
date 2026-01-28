@@ -12,7 +12,7 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 General Academic Strand (GAS)
             </h1>
 
@@ -20,27 +20,30 @@
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                Unlike other strands that are designed for specific disciplines, the General Academic Strand is an academic tract for students who are still undecided about which track to take or what degree they want to pursue in college. A student who can finish this strand can pursue any college program
             </p>
 
             <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
+                {{-- <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
                 <ul class="text-sm text-gray-700 space-y-1">
                     <li>• Corporate Leadership</li>
                     <li>• Financial management</li>
                     <li>• Business administration</li>
-                </ul>
+                    <li>• Corporate Leadership</li>
+                    <li>• Financial management</li>
+                    <li>• Business administration</li>
+                </ul> --}}
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
+                {{-- <h2 class="text-base font-bold text-gray-900 mb-3">
                     Faculties this strand required for asking forward learning:
-                </h2>
+                </h2> --}}
 
                 <div class="grid grid-cols-1 gap-6 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
+                        {{-- <ul class="space-y-1 text-gray-700">
                             <li>• Bona Manager</li>
                             <li>• Applied Finance</li>
                             <li>• Content Awareness</li>
@@ -48,21 +51,20 @@
                             <li>• Accounting Principles</li>
                             <li>• Accounting clerk</li>
                             <li>• Finance Auditor</li>
-                        </ul>
+                        </ul> --}}
                     </div>
 
                     <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
+                        <h2 class="text-base font-bold text-black mb-3">
                             Specialized Subjects:
                         </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
+                        <ul class="space-y-1 text-black">
+                            <li>• Creative Writing</li>
+                            <li>• Philippine Politics and Governance </li>
+                            <li>• Organization and Management</li>
+                            <li>• Introduction to World Religion and Belief Systems</li>
                             <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
+                            <li>• Disaster Readiness and Risk Reduction</li>
                             <li>• Work Immersion</li>
                         </ul>
                     </div>

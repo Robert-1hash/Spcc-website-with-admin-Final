@@ -12,7 +12,7 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 Humanities and Social Sciences (HUMSS)
             </h1>
 
@@ -20,49 +20,50 @@
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                HUMSS strand serves as the foundation for liberal arts and social science college degrees. It aspires to shape the future generation of empathetic leaders, communicators, and social change-makers. The foundational concepts of psychology, creative writing, and political science are covered.
             </p>
-
             <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
+                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
                 <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
+                    <li>• Liberal Arts</li>
+                    <li>• Communication Arts</li>
+                    <li>• Journalism</li>
+                    <li>• Education</li>
+                    <li>• Psychology and other societal-related courses in tertiary</li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
+                <h2 class="text-base font-bold text-black mb-3">
                     Faculties this strand required for asking forward learning:
                 </h2>
 
                 <div class="grid grid-cols-1 gap-6 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
+                        <ul class="space-y-1 text-black">
+                            <li>• Teacher</li>
+                            <li>• Psychologist</li>
+                            <li>• Lawyer</li>
+                            <li>• Writer</li>
+                            <li>• Social Worker</li>
+                            <li>• Reporter</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
+                        <h2 class="text-base font-bold text-black mb-3">
                             Specialized Subjects:
                         </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
+                        <ul class="space-y-1 text-black">
+                            <li>• Philippine Politics and Governance</li>
+                            <li>• Disciplines and Ideas in Social Sciences</li>
+                            <li>• Creative Writing</li>
+                            <li>• Discipline and Ideas in the Applied Social Sciences</li>
+                            <li>• Introduction to World Religion and Belief Systems</li>
+                            <li>• Trends Network and Critical Thinking in the 21st Century Culture</li>
+                            <li>• Community Engagement, Solidarity, and Citizenship</li>
+                            <li>• Creative Non-Fiction</li>
                             <li>• Work Immersion</li>
                         </ul>
                     </div>

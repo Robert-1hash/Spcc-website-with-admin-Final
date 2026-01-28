@@ -12,7 +12,7 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 Science, Technology, Engineering, and Mathematics (STEM)
             </h1>
 
@@ -20,49 +20,48 @@
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                STEM strand serves as the gateway to innovation-driven college degrees. It aspires to cultivate the next generation of scientists, tech pioneers, and engineers. The foundational concepts of advanced mathematics, scientific inquiry, and technological application are covered.
             </p>
 
             <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
+                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
+                <ul class="text-sm text-black space-y-1">
+                    <li>• Skills in scientific research</li>
+                    <li>• Mathematical analysis and computation</li>
+                    <li>• Laboratory techniques and experimentation</li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
+                <h2 class="text-base font-bold text-black mb-3">
                     Faculties this strand required for asking forward learning:
                 </h2>
 
                 <div class="grid grid-cols-1 gap-6 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
+                        <ul class="space-y-1 text-black">
+                            <li>• Doctor</li>
+                            <li>• Engineer</li>
+                            <li>• Scientist</li>
+                            <li>• Architect</li>
+                            <li>• Pharmacist</li>
+                            <li>• Veterinarian</li>
+                            <li>• Mathematician</li>
+                            <li>• Research Analyst</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
+                        <h2 class="text-base font-bold text-black mb-3">
                             Specialized Subjects:
                         </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
+                        <ul class="space-y-1 text-black">
+                            <li>• Pre-Calculus</li>
+                            <li>• Basic Calculus</li>
+                            <li>• General Biology 1 & 2</li>
+                            <li>• General Physics 1 & 2</li>
+                            <li>• General Chemistry 1 & 2</li>
                             <li>• Work Immersion</li>
                         </ul>
                     </div>

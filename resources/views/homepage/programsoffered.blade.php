@@ -1,21 +1,19 @@
 <div class="w-full">
-    <div class="bg-gradient-to-b from-[#2b2b2b] to-[#1f1f1f] py-4 shadow-md">
-        <h1 class="text-center text-white text-xl md:text-2xl font-semibold tracking-wide">
+    <div class="bg-[#D1D1D1] py-2 shadow-md">
+        <h1 class="font-bebas text-center text-black text-4xl font-400 tracking-[2px] py-4 border-t border-b border-black">
             ACADEMIC PROGRAMS
         </h1>
     </div>
     <div class="flex h-[400px] md:h-[450px] lg:h-[500px]" id="accordion-container">
-
-        <!-- KINDER TO GRADE SCHOOL -->
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="kinder"
              onclick="toggleCard(this)">
             <div class="slideshow h-full w-full">
-                <img src="/images/program-section/kinder-grade-model.png"
+                <img src="/images/program-section/preschool-model1.png"
                      class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000 group-hover:brightness-75">
-                <img src="/images/program-section/kinder-grade-model2.png"
+                <img src="/images/program-section/preschool-model2.png"
                      class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
-                <img src="/images/program-section/kinder-grade-model3.png"
+                <img src="/images/program-section/preschool-model3.png"
                      class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
             </div>
 
@@ -70,15 +68,14 @@
             </div>
         </div>
 
-        <!-- SENIOR HIGH SCHOOL -->
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="senior"
              onclick="toggleCard(this)">
 
             <div class="slideshow h-full w-full">
-                <img src="/images/program-section/senior-high-model.png" class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000 group-hover:brightness-75">
-                <img src="/images/program-section/senior-high-model2.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
-                <img src="/images/program-section/senior-high-model3.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
+                <img src="/images/program-section/seniorhigh-model1.png" class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000 group-hover:brightness-75">
+                <img src="/images/program-section/seniorhigh-model2.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
+                <img src="/images/program-section/seniorhigh-model3.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
             </div>
 
             <div class="absolute inset-0 bg-black/20 group-hover:bg-gradient-to-t group-hover:from-black/80 group-hover:via-black/40 group-hover:to-transparent transition-all duration-500"></div>
@@ -146,13 +143,12 @@
             </div>
         </div>
 
-        <!-- COLLEGE LEVEL -->
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="college"
              onclick="toggleCard(this)">
 
             <div class="slideshow h-full w-full">
-                <img src="/images/program-section/college-model.png"
+                <img src="/images/program-section/college-model1.png"
                      class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000 group-hover:brightness-75">
                 <img src="/images/program-section/college-model2.png"
                      class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">

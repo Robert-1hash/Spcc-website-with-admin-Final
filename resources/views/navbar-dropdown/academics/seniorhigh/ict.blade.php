@@ -12,7 +12,7 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 Information and Communications Technology (ICT)
             </h1>
 
@@ -20,49 +20,44 @@
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                ICT strand (Information and Communication Technology) makes specialized tech-driven college degrees and technical certifications available. It aspires to create the future group of software developers, system administrators, and digital innovators. The foundational concepts of computer programming, network security, and digital systems management are covered.
             </p>
 
             <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
+                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
+                <ul class="text-sm text-black space-y-1">
+                    <li>• Skills in Computer Programming</li>
+                    <li>• Web Designing and Multimedia Arts</li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
+                <h2 class="text-base font-bold text-black mb-3">
                     Faculties this strand required for asking forward learning:
                 </h2>
 
                 <div class="grid grid-cols-1 gap-6 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
+                        <ul class="space-y-1 text-black">
+                            <li>• Data Encoder</li>
+                            <li>• Programmer</li>
+                            <li>• System Analyst</li>
+                            <li>• Web Designer</li>
+                            <li>• Game Designer</li>
+                            <li>• 3D Animator</li>
                         </ul>
                     </div>
 
                     <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
+                        <h2 class="text-base font-bold text-black mb-3">
                             Specialized Subjects:
                         </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
+                        <ul class="space-y-1 text-black">
+                            <li>• Computer Programming 1, 2 & 3</li>
+                            <li>• Introduction to Robotics 1 & 2</li>
+                            <li>• Organization Management</li>
+                            <li>• Prototyping</li>
                             <li>• Work Immersion</li>
                         </ul>
                     </div>

@@ -12,7 +12,7 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 Bachelor of Science in Hospitality Management (BSHM)
             </h1>
 
@@ -20,54 +20,90 @@
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                The BSHM program (Bachelor of Science in Hospitality Management) makes globally recognized service and leadership degrees available to those seeking to master the art of guest relations. It aspires to create the future group of hotel executives, restaurateurs, and luxury service managers. The foundational concepts of front-office operations, food and beverage service, and global tourism trends are covered.
             </p>
 
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
+                        <div class="mb-6">
+                <h2 class="text-lg font-bold text-black mb-2">Specific Profession:</h2>
+                <ul class="text-sm text-black space-y-1">
+                    <li>• Hotel Manager</li>
+                    <li>• Front Office Manager</li>
+                    <li>• Housekeeping Manager</li>
+                    <li>• Food and Beverage Manager</li>
+                    <li>• Guest Relations Manager</li>
+                    <li>• Rooms Division Manager</li>
+                    <li>• Resort Manager</li>
+                    <li>• Event Coordinator</li>
+                    <li>• Hospitality Consultant</li>
+                    <li>• Restaurant Manager</li>
+                    <li>• Catering Manager</li>
+                    <li>• Hotel Operations Supervisor</li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
-
                 <div class="grid grid-cols-1 gap-6 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
+                        <h2 class="text-base font-bold text-black mb-3">
                             Specialized Subjects:
                         </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
-                            <li>• Work Immersion</li>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 tracking-wide">
+                            1st Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Introduction to Hospitality Management</li>
+                            <li>• Basic Food Production</li>
+                            <li>• Basic Food and Beverage Service</li>
+                            <li>• Fundamentals of Accounting</li>
+                            <li>• Housekeeping Operations</li>
+                            <li>• Front Office Operations</li>
+                            <li>• Kitchen Essentials and Basic Food Preparation</li>
+                        </ul>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
+                            2nd Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Accommodation Management</li>
+                            <li>• Food and Beverage Management</li>
+                            <li>• Culinary Arts and Menu Planning</li>
+                            <li>• Restaurant Management</li>
+                            <li>• Hospitality Marketing</li>
+                            <li>• Cost Control in Hospitality</li>
+                            <li>• Bar and Beverage Management</li>
+                            <li>• Events Management</li>
+                        </ul>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
+                            3rd Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Hotel and Restaurant Laws</li>
+                            <li>• Facilities Planning and Management</li>
+                            <li>• Hospitality Financial Management</li>
+                            <li>• Quality Service Management in Tourism and Hospitality</li>
+                            <li>• Entrepreneurship in Tourism and Hospitality</li>
+                            <li>• Strategic Management in Tourism and Hospitality</li>
+                            <li>• Risk Management and Travel Insurance</li>
+                            <li>• Practicum (480 hours)</li>
+                        </ul>
+
+                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
+                            4th Year
+                        </h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Rooms Division Management</li>
+                            <li>• Global Perspective in Hospitality Management</li>
+                            <li>• Research in Hospitality</li>
+                            <li>• Foreign Language 1 & 2</li>
+                            <li>• Internship/On-the-Job Training</li>
                         </ul>
                     </div>
                 </div>
             </div>
+
 
         @php
         $enrollmentFaqs = [
