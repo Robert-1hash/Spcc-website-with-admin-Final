@@ -71,7 +71,7 @@
                     <a href="{{ route('aboutspcchymn') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         SPCC Hymn
                     </a>
-                    <a href="/about/school-administrators" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
+                    <a href="/" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         School Administrators
                     </a>
                     <a href="/about/campus-tour" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
@@ -92,10 +92,10 @@
                     <a href="/contact/faqs" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         FAQs
                     </a>
-                    <a href="/contact/spcc" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
+                    <a href="{{ route('contactSPCC') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         Contact SPCC
                     </a>
-                    <a href="/contact/feedback" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
+                    <a href="{{route('contactINQUIRIES')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
                         Feedback/Inquiries
                     </a>
                 </div>

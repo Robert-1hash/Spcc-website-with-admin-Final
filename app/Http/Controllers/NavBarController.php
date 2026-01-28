@@ -67,6 +67,10 @@ class NavBarController extends Controller
         return view('navbar-dropdown.admission.requirements');
     }
 
+
+
+
+    //ABOUT
         public function abouthistory(){
         return view('navbar-dropdown.about.history');
     }
@@ -77,5 +81,19 @@ class NavBarController extends Controller
 
         public function aboutspcchymn(){
         return view('navbar-dropdown.about.spcchymn');
+    }
+
+    //     public function aboutadministrator(){
+    //     return view('navbar-dropdown.about.administrator');
+    // }
+
+
+    //CONTACT
+
+        public function contactSPCC(){
+        return view('navbar-dropdown.contact.contactspcc');
+    }
+        public function contactINQUIRIES(){
+        return view('navbar-dropdown.contact.inquiries');
     }
 }

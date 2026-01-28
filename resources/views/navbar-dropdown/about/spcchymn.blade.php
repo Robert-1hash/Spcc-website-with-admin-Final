@@ -14,11 +14,11 @@
 @section('content')
     <div class="bg-white min-h-screen pb-32">
         {{-- Header --}}
-<x-sub-page-header title="SPCC HYMN" />
+        <x-sub-page-header title="SPCC HYMN" />
 
-        <div class="max-w-5xl mx-auto px-4 py-6">
+        <div class="max-w-4xl mx-auto px-4 py-8">
             {{-- Video/Image Placeholder - Clickable --}}
-            <div id="videoContainer" class="relative bg-gray-300 w-full aspect-video flex items-center justify-center mb-6 rounded overflow-hidden cursor-pointer group hover:bg-gray-400 transition">
+            <div id="videoContainer" class="relative bg-gray-300 w-full aspect-video flex items-center justify-center mb-8 overflow-hidden cursor-pointer group hover:bg-gray-400 transition">
                 {{-- Video Element (hidden initially, shows when playing) --}}
                 <video id="hymnVideo" 
                        class="absolute inset-0 w-full h-full object-cover"
@@ -37,80 +37,80 @@
                 
                 {{-- Play Button Overlay (hides when playing) --}}
                 <div id="playOverlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 group-hover:bg-opacity-40 transition-opacity duration-300">
-                    <div class="bg-white bg-opacity-90 rounded-full p-4 group-hover:scale-110 transition-transform">
-                        <svg class="w-12 h-12 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                    <div class="bg-white bg-opacity-90 rounded-full p-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-14 h-14 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M8 5v14l11-7z"/>
                         </svg>
                     </div>
                 </div>
             </div>
 
-            {{-- Hymn Title with Composer Dropdown --}}
-            <div class="text-center mb-6">
-                <h2 id="hymnTitle" class="font-judson text-4xl font-bold text-gray-800 mb-2">SPCC Hymn</h2>
+            {{-- Hymn Title with Composer and Version --}}
+            <div class="text-center mb-8">
+                <h2 id="hymnTitle" class="font-judson text-3xl font-bold text-gray-800 mb-3">SPCC Hymn</h2>
+                <p class="font-poppins text-sm text-gray-700 mb-3">Composer: <span id="composerName">Jane Doe</span></p>
+                
                 <div class="inline-block">
-                    <select id="composerSelect" onchange="changeComposer()" class="bg-gray-100 border border-gray-300 text-gray-700 text-sm py-1.5 px-3 pr-7 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 cursor-pointer">
-                        <option value="jane-doe">Composed by: Jane Doe</option>
-                        <option value="john-smith">Composed by: John Smith</option>
+                    <select id="versionSelect" onchange="changeVersion()" class="bg-gray-100 border border-gray-300 text-gray-700 text-sm py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 cursor-pointer">
+                        <option value="spcf">Version: SPCC</option>
+                        <option value="caloocan">Version: SPCF</option>
                     </select>
                 </div>
             </div>
 
             {{-- Hymn Lyrics (Dynamic) --}}
-            <div id="lyricsContainer" class="space-y-3 text-center mb-10 text-lg font-poppins">
-                {{-- Default lyrics (Jane Doe) will be shown --}}
+            <div id="lyricsContainer" class="space-y-4 text-center mb-12 text-lg font-poppins">
+                {{-- Default lyrics will be shown --}}
             </div>
 
             {{-- Download Button --}}
-            <div class="mb-12">
-                <div class="border-t border-gray-300 mb-6"></div>
+            <div class="mb-16">
+                <div class="border-t border-gray-300 mb-8"></div>
                 
                 <div class="flex justify-center">
-                    <a href="#" id="downloadLink" download class="flex items-center gap-2 bg-white border border-gray-300 px-6 py-3 rounded shadow-sm hover:bg-gray-50 transition text-sm">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="#" id="downloadLink" download class="inline-flex items-center gap-2 bg-gray-100 border border-gray-300 px-6 py-3 rounded hover:bg-gray-200 transition">
+                        <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
-                        <span class="font-medium">Download as</span>
-                        <span class="text-gray-500 text-xs">MP3</span>
+                        <span class="font-poppins font-medium text-sm text-gray-800">Download as</span>
+                        <span class="font-poppins text-xs text-gray-500">MP3</span>
                     </a>
                 </div>
                 
-                <div class="border-t border-gray-300 mt-6"></div>
+                <div class="border-t border-gray-300 mt-8"></div>
             </div>
 
-  {{-- FAQ Section - Separate Container --}}
-@php
-$enrollmentFaqs = [
-    [
-        'title' => 'What documents do I need for enrollment?',
-        'answer' => 'You need a filled-up application form, report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'
-    ],
-    [
-        'title' => 'When is the enrollment period?',
-        'answer' => 'Enrollment period typically runs from March to June for the upcoming school year. Please check our announcements for specific dates.'
-    ],
-    [
-        'title' => 'Can I enroll online?',
-        'answer' => 'Yes! You can register online through our enrollment portal. After registration, you will need to submit the required documents.'
-    ],
-    [
-        'title' => 'What are the payment options?',
-        'answer' => 'We accept cash, check, and online payments. Installment plans are also available for qualified students.'
-    ],
-    [
-        'title' => 'How do I know if I am accepted?',
-        'answer' => 'You will receive an email confirmation and acceptance letter within 3-5 business days after submitting your complete requirements.'
-    ]
-];
-@endphp
+            {{-- FAQ Section --}}
+            @php
+            $enrollmentFaqs = [
+                [
+                    'title' => 'Question 1',
+                    'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.'
+                ],
+                [
+                    'title' => 'Question 2',
+                    'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+                ],
+                [
+                    'title' => 'Question 3',
+                    'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+                ],
+                [
+                    'title' => 'Question 4',
+                    'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+                ],
+                [
+                    'title' => 'Question 5',
+                    'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+                ]
+            ];
+            @endphp
 
             <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
                 Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
             </x-faq-section>
-            </div>
         </div>
     </div>
-</div>
 
     {{-- Sticky Audio Player at Bottom (Hidden by default) --}}
     <div id="stickyPlayer" class="fixed bottom-0 left-0 right-0 bg-gray-800 shadow-lg z-50 transition-transform duration-300" style="transform: translateY(100%);">
@@ -130,7 +130,7 @@ $enrollmentFaqs = [
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p id="stickyTitle" class="text-white text-sm font-medium truncate">SPCC Hymn - Caloocan</p>
+                        <p id="stickyTitle" class="text-white text-sm font-medium truncate">SPCC Hymn</p>
                         <p id="stickyComposer" class="text-gray-400 text-xs truncate">Jane Doe</p>
                     </div>
                 </div>
@@ -150,7 +150,6 @@ $enrollmentFaqs = [
                     <span id="stickyCurrentTime" class="text-white text-xs min-w-[40px] select-none">0:00</span>
                     <div class="flex-1 bg-gray-600 rounded-full h-1 cursor-pointer relative group hover:h-2 transition-all" id="stickyProgressContainer">
                         <div id="stickyProgressBar" class="bg-blue-500 h-full rounded-full relative pointer-events-none" style="width: 0%;">
-                            {{-- Draggable handle --}}
                             <div id="progressHandle" class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
                         </div>
                     </div>
@@ -201,30 +200,72 @@ $enrollmentFaqs = [
     </button>
 
     <script>
-        // Hymn data with different composers
+        // ====================================
+        // HYMN DATA - Edit lyrics here!
+        // Each verse is on separate lines for easy editing
+        // ====================================
         const hymns = {
-            'jane-doe': {
+            'spcf': {
                 title: 'SPCC Hymn',
                 composer: 'Jane Doe',
                 audio: '/audio/spcc-hymn.mp3',
                 video: '/videos/spcc-hymn.mp4',
                 lyrics: [
-                    "Your vision in our hearts<br>Will shine forevermore<br>We'll walk the halls of Systems Plus<br>Until we give our all",
-                    "The value of your guidance<br>The wisdom of your light<br>And we will be the children<br>Who will live in loyalty",
-                    "Commitment to excellence<br>That has turned the key<br>The promises we made<br>Are the dreams we'll (ever make 2x)",
-                    "Your vision in our hearts<br>Will shine forevermore<br>We'll walk in strength and character<br>And love will be at sight",
-                    "The value of your guidance<br>The wisdom of your light<br>And we will be the children<br>We will be the children (2x)<br>Who will teach loyalty"
+                    // Verse 1
+                    `Your vision in our hearts
+                    Will shine forevermore
+                    We'll walk the halls of Systems Plus
+                    Until we give our all`,
+                    
+                    // Verse 2
+                    `The value of your guidance
+                    The wisdom of your light
+                    And we will be the children
+                    Who will live in loyalty`,
+                    
+                    // Verse 3
+                    `Commitment to excellence
+                    That has turned the key
+                    The promises we made
+                    Are the dreams we'll (ever make 2x)`,
+                    
+                    // Verse 4
+                    `Your vision in our hearts
+                    Will shine forevermore
+                    We'll walk in strength and character
+                    And love will be at sight`,
+                    
+                    // Verse 5
+                    `The value of your guidance
+                    The wisdom of your light
+                    And we will be the children
+                    We will be the children (2x)
+                    Who will teach loyalty`
                 ]
             },
-            'john-smith': {
+            'caloocan': {
                 title: 'SPCF Hymn',
                 composer: 'John Smith',
-                audio: '/audio/spcc-hymn.mp3',
-                video: '/videos/spcc-hymn-alt.mp4',
+                audio: '/audio/spcc-hymn-caloocan.mp3',
+                video: '/videos/spcc-hymn-caloocan.mp4',
                 lyrics: [
-                    "In halls of learning we will stand<br>United heart and hand<br>With Systems Plus as our guide<br>We walk with honor and with pride",
-                    "Knowledge, wisdom, strength combined<br>These values shape our mind<br>We pledge our hearts to serve with love<br>Guided by the stars above",
-                    "Excellence in all we do<br>To SPCC we'll be true<br>Forever walking in the light<br>Our future burning ever bright"
+                    // Verse 1
+                    `In Caloocan's halls we stand
+                    United heart and hand
+                    With Systems Plus as our guide
+                    We walk with honor and with pride`,
+                    
+                    // Verse 2
+                    `Knowledge, wisdom, strength combined
+                    These values shape our mind
+                    We pledge our hearts to serve with love
+                    Guided by the stars above`,
+                    
+                    // Verse 3
+                    `Excellence in all we do
+                    To SPCC we'll be true
+                    Forever walking in the light
+                    Our future burning ever bright`
                 ]
             }
         };
@@ -253,7 +294,7 @@ $enrollmentFaqs = [
         let isSeeking = false;
 
         // Initialize with default hymn
-        changeComposer();
+        changeVersion();
 
         // Video container click handler
         videoContainer.addEventListener('click', function(e) {
@@ -325,17 +366,19 @@ $enrollmentFaqs = [
             }
         }
 
-        function changeComposer() {
-            const select = document.getElementById('composerSelect');
+        function changeVersion() {
+            const select = document.getElementById('versionSelect');
             const selectedHymn = hymns[select.value];
             
             document.getElementById('hymnTitle').textContent = selectedHymn.title;
+            document.getElementById('composerName').textContent = selectedHymn.composer;
             document.getElementById('stickyTitle').textContent = selectedHymn.title;
             document.getElementById('stickyComposer').textContent = selectedHymn.composer;
             
+            // Convert line breaks to <br> tags for HTML display
             const lyricsContainer = document.getElementById('lyricsContainer');
             lyricsContainer.innerHTML = selectedHymn.lyrics.map(verse => 
-                `<div><p class="text-gray-700 leading-relaxed">${verse}</p></div>`
+                `<div><p class="text-gray-700 leading-relaxed whitespace-pre-line">${verse}</p></div>`
             ).join('');
             
             const wasPlaying = !audio.paused;
@@ -390,20 +433,19 @@ $enrollmentFaqs = [
             updateMiniPlayer();
         }
 
- function seekToPosition(clientX) {
-    // FIX: Check if audio is loaded FIRST
-    if (!audio.duration || isNaN(audio.duration) || !isFinite(audio.duration)) {
-        return; // Exit if audio not ready
-    }
-    
-    const rect = progressContainer.getBoundingClientRect();
-    const percent = Math.max(0, Math.min((clientX - rect.left) / rect.width, 1));
-    const newTime = percent * audio.duration;
-    
-    audio.currentTime = newTime;
-    video.currentTime = newTime;
-    updateProgressDisplay();
-}
+        function seekToPosition(clientX) {
+            if (!audio.duration || isNaN(audio.duration) || !isFinite(audio.duration)) {
+                return;
+            }
+            
+            const rect = progressContainer.getBoundingClientRect();
+            const percent = Math.max(0, Math.min((clientX - rect.left) / rect.width, 1));
+            const newTime = percent * audio.duration;
+            
+            audio.currentTime = newTime;
+            video.currentTime = newTime;
+            updateProgressDisplay();
+        }
 
         function updateProgressDisplay() {
             if (!isNaN(audio.duration) && isFinite(audio.duration)) {
@@ -413,12 +455,9 @@ $enrollmentFaqs = [
             }
         }
 
-        // FINAL FIX - Progress bar with proper event handling
         progressContainer.addEventListener('mousedown', function(e) {
             isSeeking = true;
             progressHandle.style.opacity = '1';
-            
-            // Seek immediately
             seekToPosition(e.clientX);
             
             const handleMouseMove = (moveEvent) => {
@@ -450,7 +489,6 @@ $enrollmentFaqs = [
             if (!isSeeking) progressHandle.style.opacity = '0';
         });
 
-        // Touch support
         progressContainer.addEventListener('touchstart', function(e) {
             isSeeking = true;
             progressHandle.style.opacity = '1';
@@ -572,21 +610,17 @@ $enrollmentFaqs = [
     function initFAQ() {
         const faqItems = document.querySelectorAll('.faq-item');
 
-        console.log('FAQ Script loaded. Found ' + faqItems.length + ' items');
-
         faqItems.forEach((item, index) => {
             const toggle = item.querySelector('.faq-toggle');
             const content = item.querySelector('.faq-content');
             const icon = item.querySelector('.faq-icon');
 
-            // Click to toggle
             toggle.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
 
                 const isOpen = content.style.display === 'block';
 
-                // Close all other FAQs
                 faqItems.forEach(otherItem => {
                     if (otherItem !== item) {
                         const otherContent = otherItem.querySelector('.faq-content');
@@ -596,7 +630,6 @@ $enrollmentFaqs = [
                     }
                 });
 
-                // Toggle current FAQ
                 if (isOpen) {
                     content.style.display = 'none';
                     icon.style.transform = 'rotate(0deg)';
@@ -606,13 +639,10 @@ $enrollmentFaqs = [
                 }
             });
 
-            // Hover effects
             item.addEventListener('mouseenter', function() {
-                // Make hovered item more visible
                 item.style.backgroundColor = '#f9fafb';
                 item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                // Fade other items
                 faqItems.forEach((otherItem, otherIndex) => {
                     if (otherIndex !== index) {
                         otherItem.style.opacity = '0.5';
@@ -621,7 +651,6 @@ $enrollmentFaqs = [
             });
 
             item.addEventListener('mouseleave', function() {
-                // Reset all items
                 faqItems.forEach(otherItem => {
                     otherItem.style.backgroundColor = 'white';
                     otherItem.style.boxShadow = '';
@@ -643,5 +672,4 @@ $enrollmentFaqs = [
 @endsection
 
 @push('scripts')
-
 @endpush

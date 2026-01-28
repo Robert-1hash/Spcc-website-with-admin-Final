@@ -19,7 +19,7 @@
     </div>
 
     <!-- Page Content -->
-    <main class="px-24">
+    <main class="px-24 bg-gray-300">
         @yield('content')
     </main>
 
