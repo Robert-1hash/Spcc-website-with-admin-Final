@@ -18,33 +18,29 @@
 
 
 <div class="">
-    {{-- Basic Education Header --}}
+
     <div class="">
         <span class="block px-4 py-2 bg-[#2C2C2C] border-b border-black text-center text-sm font-medium text-white">Basic Education</span>
     </div>
 
-    {{-- Pre-school --}}
     <div class="">
         <a href="{{ route('preschool') }}" class="block px-4 py-2 transition {{ request()->routeIs('preschool') ? 'bg-[#B5B3B3] font-bold' : 'bg-[#F4F4F4] text-gray-800 hover:bg-gray-200' }} border-b border-black">
             <span class="text-sm text-gray-800">Pre-school</span>
         </a>
     </div>
 
-    {{-- Elementary --}}
     <div class="">
         <a href="{{ route('elementary') }}" class="block px-4 py-2 transition {{ request()->routeIs('elementary') ? 'bg-[#B5B3B3] font-bold' : 'bg-[#F4F4F4] text-gray-800 hover:bg-gray-200' }} border-b border-black">
             <span class="text-sm text-gray-800">Elementary</span>
         </a>
     </div>
 
-    {{-- Junior High School --}}
     <div class="">
         <a href="{{ route('highschool') }}" class="block px-4 py-2 transition {{ request()->routeIs('highschool') ? 'bg-[#B5B3B3] font-bold' : 'bg-[#F4F4F4] text-gray-800 hover:bg-gray-200' }} border-b border-black">
             <span class="text-sm text-gray-800">Junior High School</span>
         </a>
     </div>
 
-    {{-- Senior High School --}}
     <div>
         <button
             class="w-full px-4 py-2 bg-[#F4F4F4] hover:bg-gray-200 transition border-b border-black flex items-center justify-between"
@@ -80,14 +76,12 @@
         </div>
     </div>
 
-    {{-- College Header --}}
     <div class="">
         <div class="block px-4 py-2 bg-[#2C2C2C] border-b border-black text-center">
             <span class="text-sm font-medium text-white">College</span>
         </div>
     </div>
 
-    {{-- College Programs --}}
     <div class="">
         @foreach ($collegePrograms as $route => $label)
             <a href="{{ route($route) }}"

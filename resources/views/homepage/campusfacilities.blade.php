@@ -6,9 +6,7 @@
 </div>
 
 <div class="relative w-full h-[500px] overflow-hidden flex flex-col">
-    {{-- Background Image Slider --}}
     <div class="absolute inset-0 z-0">
-        {{-- Background for each carousel image --}}
         <div class="facility-bg active absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000"
             style="background-image: url('/images/facilities-section/new-gym.png')" data-bg-index="0"></div>
         <div class="facility-bg absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0 transition-opacity duration-1000"
@@ -274,7 +272,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentSelectedImage = 0;
     let currentFacilityIndex = 0;
 
-    // Map Modal Controls
     function openMapModal() {
         mapModal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -316,7 +313,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Facility data with images for each facility
     const facilityData = [
         {
             title: 'NEW GYMNASIUM',

@@ -29,7 +29,7 @@
                     <a href="{{ route('preschool') }}" class="block px-4 py-3 hover:bg-[#d5d5d5] hover:text-black transition-colors active:bg-[#848484]">
                         Basic Education
                     </a>
-                    <a href="{{ route('BSIT') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black transition-colors active:bg-[#848484] border-t-1 border-b-1 border-black">
+                    <a href="" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black transition-colors active:bg-[#848484] border-t-1 border-b-1 border-black">
                         College
                     </a>
                 </div>
@@ -129,7 +129,7 @@
             </div>
 
             {{-- Student Portal --}}
-            <a href="/student-portal" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
+            <a href="https://student.spcc.edu.ph/sign-in"    target="_blank" rel="noopener noreferrer" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
                 <span>Student Portal</span>
             </a>
 

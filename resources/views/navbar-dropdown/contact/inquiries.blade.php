@@ -13,7 +13,7 @@
 @section('content')
     <div class="bg-white min-h-screen pb-32">
         <x-sub-page-header title="INQUIRIES" />
-        
+
         <div class="max-w-6xl mx-auto py-12 px-0">
             {{-- Contact Form & Image Section --}}
             <div class="bg-gray-200 p-4 md:p-20 mb-16">
@@ -22,13 +22,13 @@
                     <div>
                         <form action="#" method="POST" class="space-y-6">
                             @csrf
-                            
+
                             {{-- Name Field --}}
                             <div>
                                 <label for="name" class="block font-poppins font-semibold text-lg text-gray-800 mb-2">NAME</label>
-                                <input type="text" 
-                                       id="name" 
-                                       name="name" 
+                                <input type="text"
+                                       id="name"
+                                       name="name"
                                        placeholder="Your name"
                                        class="w-full px-4 py-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-poppins text-base"
                                        required>
@@ -37,9 +37,9 @@
                             {{-- Email Field --}}
                             <div>
                                 <label for="email" class="block font-poppins font-semibold text-lg text-gray-800 mb-2">EMAIL</label>
-                                <input type="email" 
-                                       id="email" 
-                                       name="email" 
+                                <input type="email"
+                                       id="email"
+                                       name="email"
                                        placeholder="Your email"
                                        class="w-full px-4 py-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-poppins text-base"
                                        required>
@@ -48,9 +48,9 @@
                             {{-- Message Field --}}
                             <div>
                                 <label for="message" class="block font-poppins font-semibold text-lg text-gray-800 mb-2">MESSAGE</label>
-                                <textarea id="message" 
-                                          name="message" 
-                                          rows="6" 
+                                <textarea id="message"
+                                          name="message"
+                                          rows="6"
                                           placeholder="Your Message"
                                           class="w-full px-4 py-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-poppins text-base resize-none"
                                           required></textarea>
@@ -58,7 +58,7 @@
 
                             {{-- Submit Button --}}
                             <div>
-                                <button type="submit" 
+                                <button type="submit"
                                         class="w-full bg-white text-gray-800 font-poppins font-semibold py-3 px-6 rounded-md hover:bg-gray-800 hover:text-white transition-colors">
                                     Send
                                 </button>
@@ -69,12 +69,12 @@
                     {{-- Right Side - Image & Text --}}
                     <div class="flex flex-col justify-center">
                         <div class="mb-6">
-                           <img src="/images/contact/contact1.png" 
-                                alt="Customer Service Representative" 
+                           <img src="/images/contact/contact1.png"
+                                alt="Customer Service Representative"
                                 class="w-150 h-80 rounded-lg"
                                 onerror="this.style.display='none'">
                         </div>
-                        
+
                         <div>
                             <h2 class="font-poppins text-3xl font-bold text-gray-900 mb-4">Let's talk about everything!</h2>
                             <p class="font-poppins text-sm text-gray-700 leading-relaxed">
@@ -189,5 +189,5 @@
     }
 })();
 </script>
-    
+
 @endsection

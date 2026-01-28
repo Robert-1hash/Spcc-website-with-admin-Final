@@ -16,7 +16,6 @@
                 <img src="/images/program-section/preschool-model3.png"
                      class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
             </div>
-
             <div class="absolute inset-0 bg-black/20 group-hover:bg-gradient-to-t group-hover:from-black/80 group-hover:via-black/40 group-hover:to-transparent transition-all duration-500">
             </div>
             <div class="collapsed-view absolute inset-0 flex items-center justify-center transition-opacity duration-500">
