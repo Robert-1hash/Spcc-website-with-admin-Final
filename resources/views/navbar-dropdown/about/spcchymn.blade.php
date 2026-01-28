@@ -1,5 +1,5 @@
 @extends('layouts.breadcrumbs')
-@section('title', 'Profile')
+@section('title', 'SPCC HYMN')
 
 @section('breadcrumbs')
 <a href="/" class="hover:text-blue-600">🏠 Home</a>
@@ -37,7 +37,7 @@
                 
                 {{-- Play Button Overlay (hides when playing) --}}
                 <div id="playOverlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 group-hover:bg-opacity-40 transition-opacity duration-300">
-                    <div class="bg-white bg-opacity-90 rounded-full p-5 group-hover:scale-110 transition-transform">
+                    <div class="bg-white bg-opacity-90 rounded-full p-5 group-hover:scale-80 transition-transform">
                         <svg class="w-14 h-14 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M8 5v14l11-7z"/>
                         </svg>
@@ -52,8 +52,8 @@
                 
                 <div class="inline-block">
                     <select id="versionSelect" onchange="changeVersion()" class="bg-gray-100 border border-gray-300 text-gray-700 text-sm py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 cursor-pointer">
-                        <option value="spcf">Version: SPCC</option>
-                        <option value="caloocan">Version: SPCF</option>
+                        <option value="caloocan">Version: SPCC</option>
+                        <option value="spcf">Version: SPCF</option>
                     </select>
                 </div>
             </div>
@@ -205,7 +205,7 @@
         // Each verse is on separate lines for easy editing
         // ====================================
         const hymns = {
-            'spcf': {
+            'caloocan': {
                 title: 'SPCC Hymn',
                 composer: 'Jane Doe',
                 audio: '/audio/spcc-hymn.mp3',
@@ -243,29 +243,42 @@
                     Who will teach loyalty`
                 ]
             },
-            'caloocan': {
+            'spcf': {
                 title: 'SPCF Hymn',
                 composer: 'John Smith',
-                audio: '/audio/spcc-hymn-caloocan.mp3',
-                video: '/videos/spcc-hymn-caloocan.mp4',
+                audio: '/audio/spcf-hymn.mp3',
+                video: '/videos/spcf-hymn.mp4',
                 lyrics: [
                     // Verse 1
-                    `In Caloocan's halls we stand
-                    United heart and hand
-                    With Systems Plus as our guide
-                    We walk with honor and with pride`,
+                    `Your vision in our hearts
+                    Will shine forevermore
+                    We'll walk the halls of Systems Plus
+                    Until we give our all`,
                     
                     // Verse 2
-                    `Knowledge, wisdom, strength combined
-                    These values shape our mind
-                    We pledge our hearts to serve with love
-                    Guided by the stars above`,
+                    `The value of your guidance
+                    The wisdom of your light
+                    And we will be the children
+                    Who will live in loyalty`,
                     
                     // Verse 3
-                    `Excellence in all we do
-                    To SPCC we'll be true
-                    Forever walking in the light
-                    Our future burning ever bright`
+                    `Commitment to excellence
+                    That has turned the key
+                    The promises we made
+                    Are the dreams we'll (ever make 2x)`,
+                    
+                    // Verse 4
+                    `Your vision in our hearts
+                    Will shine forevermore
+                    We'll walk in strength and character
+                    And love will be at sight`,
+                    
+                    // Verse 5
+                    `The value of your guidance
+                    The wisdom of your light
+                    And we will be the children
+                    We will be the children (2x)
+                    Who will teach loyalty`
                 ]
             }
         };

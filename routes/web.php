@@ -51,9 +51,11 @@ Route::get('/about/spcchymn', [NavBarController::class, 'aboutspcchymn'])->name(
 
 // Route::get('/about/administrator', [NavBarController::class, 'aboutadministrator'])->name('aboutadministrator');
 
+
+// contact
 Route::get('/contact/contactspcc', [NavBarController::class, 'contactSPCC'])->name('contactSPCC');
 
 Route::get('/contact/inquiries', [NavBarController::class, 'contactINQUIRIES'])->name('contactINQUIRIES');
 
-
-
+//campuslife
+Route::get('/campuslife/campuscalendar', [NavBarController::class, 'campusCalendar'])->name('campusCalendar');

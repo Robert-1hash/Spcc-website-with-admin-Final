@@ -1,12 +1,12 @@
 @extends('layouts.breadcrumbs')
-@section('title', 'Profile')
+@section('title', 'Mission & Vision')
 
 @section('breadcrumbs')
 <a href="/" class="hover:text-blue-600">🏠 Home</a>
     <span class="px-[1px]">></span>
     <span class="text-gray-800">About</span>
     <span class="px-[1px]">></span>
-    <span class="text-gray-800 font-semibold">MVP</span>
+    <span class="text-gray-800 font-semibold">Mission & Vision</span>
 @endsection
 
 

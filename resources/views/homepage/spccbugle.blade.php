@@ -10,7 +10,7 @@
             </div>
             
             <!-- Title -->
-            <h1 class="serif header">
+            <h1 class="serif-header title">
                 SPCNIAN BUGLE
             </h1>
             

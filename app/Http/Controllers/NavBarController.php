@@ -96,4 +96,11 @@ class NavBarController extends Controller
         public function contactINQUIRIES(){
         return view('navbar-dropdown.contact.inquiries');
     }
+
+
+    //Campus Life
+        public function campusCalendar(){
+        return view('navbar-dropdown.campuslife.campuscalendar');
+    }
+
 }

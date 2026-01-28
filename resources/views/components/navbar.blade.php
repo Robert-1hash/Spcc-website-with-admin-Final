@@ -74,9 +74,6 @@
                     <a href="/" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         School Administrators
                     </a>
-                    <a href="/about/campus-tour" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
-                        Campus Tour (Virtual)
-                    </a>
                 </div>
             </div>
 
@@ -89,15 +86,13 @@
                     </svg>
                 </button>
                 <div class="absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <a href="/contact/faqs" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        FAQs
+                    <a href="{{route('contactINQUIRIES')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
+                        Inquiries
                     </a>
                     <a href="{{ route('contactSPCC') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         Contact SPCC
                     </a>
-                    <a href="{{route('contactINQUIRIES')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
-                        Feedback/Inquiries
-                    </a>
+
                 </div>
             </div>
 
@@ -119,7 +114,7 @@
                     <a href="/campus-life/events-news" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         Events & News
                     </a>
-                    <a href="/campus-life/campus-calendar" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
+                    <a href="{{ route('campusCalendar') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         Campus Calendar
                     </a>
                     <a href="/campus-life/spcc-stories" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">

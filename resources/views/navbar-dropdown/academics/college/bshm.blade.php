@@ -1,6 +1,6 @@
 @extends('layouts.sidebar-breadcrumbs')
 
-@section('title', 'Dashboard')
+@section('title', 'BSHM')
 
 @section('breadcrumbs')
 <a href="/" class="hover:text-blue-600">🏠 Home</a>
