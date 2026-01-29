@@ -29,7 +29,7 @@
                     <a href="{{ route('preschool') }}" class="block px-4 py-3 hover:bg-[#d5d5d5] hover:text-black transition-colors active:bg-[#848484]">
                         Basic Education
                     </a>
-                    <a href="" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black transition-colors active:bg-[#848484] border-t-1 border-b-1 border-black">
+                    <a href="{{route('BSIT')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black transition-colors active:bg-[#848484] border-t-1 border-b-1 border-black">
                         College
                     </a>
                 </div>
@@ -109,16 +109,16 @@
                         Facilities
                     </a>
                     <a href="/campus-life/student-organizations" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        Student Organizations
+                        SPCC Stories
                     </a>
                     <a href="/campus-life/events-news" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
                         Events & News
                     </a>
-                    <a href="{{ route('campusCalendar') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        Campus Calendar
+                    <a href="{{ route('campusOrg') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
+                        Student Organizations
                     </a>
-                    <a href="/campus-life/spcc-stories" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
-                        SPCC Stories
+                    <a href="{{route ('campusCalendar')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
+                        Campus Calendar
                     </a>
                 </div>
             </div>

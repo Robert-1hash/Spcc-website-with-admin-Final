@@ -102,5 +102,14 @@ class NavBarController extends Controller
         public function campusCalendar(){
         return view('navbar-dropdown.campuslife.campuscalendar');
     }
+    
+    public function campusOrg(){
+        return view('navbar-dropdown.campuslife.studentorg');
+    }
 
+
+    //orginfo
+        public function infoitsa(){
+        return view('navbar-dropdown.campuslife.studentorginfo.orginfo');
+    }
 }

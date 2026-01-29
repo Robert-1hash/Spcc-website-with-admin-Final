@@ -21,7 +21,7 @@
             <div>
                 <h2 class="text-2xl font-bold text-gray-800 mb-4">Enrollment Requirements</h2>
                 <p class="text-gray-600 mb-6">
-                    A Regular/Student application at the Registrar Education Department (RED) must accomplish the following requirements for admission:
+                A Pupil/Student application of the Basic Education Department (BED) must meet the following requirements for Admission:
                 </p>
 
 
@@ -64,7 +64,7 @@
                     </li>
                     <li class="flex items-start">
                         <span class="font-semibold mr-2">2.</span>
-                        <span>ESC Certificate (either from previous school (ESC grantee))</span>
+                        <span>ESC Certificate either from previous school (ESC grantee)</span>
                     </li>
                 </ol>
             </div>

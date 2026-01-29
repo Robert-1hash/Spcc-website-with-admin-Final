@@ -59,3 +59,11 @@ Route::get('/contact/inquiries', [NavBarController::class, 'contactINQUIRIES'])-
 
 //campuslife
 Route::get('/campuslife/campuscalendar', [NavBarController::class, 'campusCalendar'])->name('campusCalendar');
+
+Route::get('/campuslife/studentorg', [NavBarController::class, 'campusOrg'])->name('campusOrg');
+
+//orginfo
+Route::get('/campuslife/studentorginfo/orginfo', [NavBarController::class, 'infoitsa'])->name('infoitsa');
+
+
+
