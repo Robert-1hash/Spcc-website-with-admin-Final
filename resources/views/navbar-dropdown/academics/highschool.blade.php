@@ -11,77 +11,84 @@
 @endsection
 
 @section('content')
-
-        {{-- Header Section --}}
-
-            {{-- Title --}}
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <h1 class="text-2xl font-bold text-black mb-4">
                 Junior High School
             </h1>
 
-            {{-- Students Image --}}
             <div class="mb-6">
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            {{-- Description --}}
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                Formal introduction to structured academic learning with focus on foundational literacy and numeracy. Students transition from play-based to curriculum-based education while developing study habits and classroom behavior.
             </p>
 
-            {{-- Career Path --}}
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
-                </ul>
-            </div>
-
-            {{-- Subjects Section --}}
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
 
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    {{-- Career Options --}}
+                <div class="grid grid-cols-1 gap-8 text-sm">
                     <div>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 7</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• English 7 – World literature, essay writing, grammar refinement, research fundamentals</li>
+                            <li>• Mathematics 7 – Algebra I, integers, equations, inequalities, rational numbers</li>
+                            <li>• Science 7 – Integrated science (Biology focus), scientific investigation, experimental design</li>
+                            <li>• Filipino 7 – Panitikan ng Pilipinas, advanced grammar, sanaysay writing</li>
+                            <li>• Araling Panlipunan 7 – Asian studies, Philippine geography and culture</li>
+                            <li>• MAPEH 7 – Music theory, Philippine arts, team sports, health and nutrition</li>
+                            <li>• TLE 7 – Exploratory courses (Home Economics, Agri-Fishery Arts, Industrial Arts, ICT)</li>
+                            <li>• Edukasyon sa Pagpapakatao (EsP) – Values and character formation</li>
                         </ul>
                     </div>
 
-                    {{-- Specialized Subjects --}}
                     <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
-                            Specialized Subjects:
-                        </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
-                            <li>• Work Immersion</li>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 8</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• English 8 – American and British literature, persuasive writing, speech delivery</li>
+                            <li>• Mathematics 8 – Algebra and geometry, functions, logical reasoning, problem-solving</li>
+                            <li>• Science 8 – Integrated science (Chemistry and Physics focus), matter, forces, energy</li>
+                            <li>• Filipino 8 – Modern Filipino literature, media studies, critical analysis</li>
+                            <li>• Araling Panlipunan 8 – Philippine history and government, citizenship education</li>
+                            <li>• MAPEH 8 – World music, global arts, individual and dual sports, adolescent health</li>
+                            <li>• TLE 8 – Continued exploratory with deeper focus, entrepreneurship basics</li>
+                            <li>• Edukasyon sa Pagpapakatao (EsP) – Ethical decision-making, social awareness</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 9</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• English 9 – World literature, academic writing, literary criticism, debate</li>
+                            <li>• Mathematics 9 – Advanced algebra, trigonometry, statistics, analytical geometry</li>
+                            <li>• Science 9 – Integrated science (Earth science and Biology), research methodology</li>
+                            <li>• Filipino 9 – Contemporary literature, investigative journalism, documentary analysis</li>
+                            <li>• Araling Panlipunan 9 – Economics, global studies, international relations</li>
+                            <li>• MAPEH 9 – Contemporary arts, lifestyle sports, community health, wellness</li>
+                            <li>• TLE 9 – Specialization in chosen strand (Computer Programming, Cookery, Caregiving, etc.)</li>
+                            <li>• Edukasyon sa Pagpapakatao (EsP) – Leadership, global citizenship, career readiness</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 10</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• English 10 – Anglo-American literature, research paper writing, formal presentations, media literacy</li>
+                            <li>• Mathematics 10 – Advanced algebra, trigonometry, consumer mathematics, data analysis</li>
+                            <li>• Science 10 – Integrated science (comprehensive review), research defense, scientific communication</li>
+                            <li>• Filipino 10 – 21st-century Filipino literature, thesis writing, cultural criticism</li>
+                            <li>• Araling Panlipunan 10 – Philippine issues and challenges, civic engagement, contemporary history</li>
+                            <li>• MAPEH 10 – Festival arts, recreational activities, community health programs, fitness planning</li>
+                            <li>• TLE 10 – Advanced specialization with National Certification (NC) level preparation</li>
+                            <li>• Edukasyon sa Pagpapakatao (EsP) – Life planning, professional ethics, Filipino identity</li>
                         </ul>
                     </div>
                 </div>
             </div>
 
-
-
-        {{-- FAQ Section --}}
         @php
         $enrollmentFaqs = [
             [

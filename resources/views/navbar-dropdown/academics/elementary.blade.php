@@ -12,61 +12,115 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-gray-900 mb-4">
-                Elementary
+                <h1 class="text-2xl font-bold text-black mb-4">
+                Grade School
             </h1>
 
             <div class="mb-6">
                 <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
             </div>
 
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
+            <p class="text-sm text-black leading-relaxed mb-6">
+                Formal introduction to structured academic learning with focus on foundational literacy and numeracy. Students transition from play-based to curriculum-based education while developing study habits and classroom behavior.
             </p>
 
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
-                </ul>
-            </div>
-
             <div>
-                <h2 class="text-base font-bold text-gray-900 mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
 
-                <div class="grid grid-cols-1 gap-6 text-sm">
+                <div class="grid grid-cols-1 gap-8 text-sm">
+
+    {{-- GRADE 1 --}}
                     <div>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 1</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Emergent Literacy – Letter-sound correspondence, simple word recognition, writing name</li>
+                            <li>• Early Numeracy – Number recognition 1-20, basic addition/subtraction concepts, measurement</li>
+                            <li>• Science Exploration – Nature observation, basic experiments, five senses</li>
+                            <li>• Creative Expression – Arts and crafts, dramatic play, music appreciation</li>
+                            <li>• Physical Education – Organized games, basic sports skills, dance</li>
+                            <li>• Social Studies Basics – Family, community helpers, cultural awareness</li>
+                            <li>• Technology Introduction – Basic computer navigation, educational apps</li>
                         </ul>
                     </div>
 
+                    {{-- GRADE 2 --}}
                     <div>
-                        <h2 class="text-base font-bold text-gray-900 mb-3">
-                            Specialized Subjects:
-                        </h2>
-                        <ul class="space-y-1 text-gray-700">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
-                            <li>• Work Immersion</li>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 2</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Reading Comprehension – Story elements, main idea, predictions, fluency building</li>
+                            <li>• Composition – Paragraph writing, descriptive sentences, journaling</li>
+                            <li>• Mathematics – Addition/subtraction to 100, introduction to multiplication, time and money</li>
+                            <li>• Science – Plant and animal life cycles, matter, forces and motion</li>
+                            <li>• Filipino/Mother Tongue – Reading and writing in native language</li>
+                            <li>• MAPEH (Music, Arts, Physical Education, Health) – Integrated approach</li>
+                            <li>• Araling Panlipunan – Philippine symbols, national heroes, community</li>
                         </ul>
                     </div>
+
+                    {{-- GRADE 3 --}}
+                    <div>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 3</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Literature – Chapter books, genres, character analysis, inference</li>
+                            <li>• Grammar and Composition – Parts of speech, essay writing, creative writing</li>
+                            <li>• Mathematics – Multiplication and division, fractions, measurement, data interpretation</li>
+                            <li>• Science – Ecosystems, states of matter, simple circuits, human body systems</li>
+                            <li>• Technology and Livelihood Education (TLE) – Basic computer skills, practical life skills</li>
+                            <li>• Social Studies – Philippine geography, provinces, local history</li>
+                            <li>• Christian Living/Values Education – Moral development, ethical decision-making</li>
+                        </ul>
+                    </div>
+
+                    {{-- GRADE 4 --}}
+                    <div>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 4</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Advanced Reading – Literary analysis, non-fiction texts, research skills</li>
+                            <li>• Essay Writing – Multi-paragraph compositions, reports, summaries</li>
+                            <li>• Mathematics – Multi-digit operations, decimals, geometry, word problems</li>
+                            <li>• Science – Earth science, energy, simple chemistry, scientific method</li>
+                            <li>• Filipino – Advanced grammar, Filipino literature, oral communication</li>
+                            <li>• Social Studies – Philippine history, government structure, cultural diversity</li>
+                            <li>• Computer Education – Word processing, presentations, internet safety</li>
+                        </ul>
+                    </div>
+
+                    {{-- GRADE 5 --}}
+                    <div>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 5</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Literature and Criticism – Novel studies, poetry analysis, literary devices</li>
+                            <li>• Advanced Composition – Persuasive writing, research papers, editing skills</li>
+                            <li>• Mathematics – Advanced fractions, percentages, ratios, algebraic thinking</li>
+                            <li>• Science – Cell biology, chemical reactions, solar system, electricity</li>
+                            <li>• Filipino/English – Comparative literature, advanced grammar, public speaking</li>
+                            <li>• History – Philippine revolutionary period, Asian history</li>
+                            <li>• EPP/TLE – Entrepreneurship basics, home economics, agricultural awareness</li>
+                        </ul>
+                    </div>
+
+                    {{-- GRADE 6 --}}
+                    <div>
+                        <h2 class="text-base font-bold text-black mb-1">Grade 6</h2>
+                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
+                        <ul class="space-y-1 text-black">
+                            <li>• Critical Reading – Complex texts, media literacy, analytical essays</li>
+                            <li>• Research Writing – Thesis development, citations, formal reports</li>
+                            <li>• Pre-Algebra Mathematics – Integers, equations, coordinate plane, statistics</li>
+                            <li>• Integrated Science – Life science, earth science, physical science review</li>
+                            <li>• Advanced Filipino – Literary criticism, formal writing, debate</li>
+                            <li>• Philippine Studies – Comprehensive history, government, current events</li>
+                            <li>• Career Awareness – Introduction to various professions and fields of study</li>
+                        </ul>
+                    </div>
+
                 </div>
+
+
             </div>
 
         @php

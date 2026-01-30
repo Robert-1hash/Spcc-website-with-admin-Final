@@ -13,17 +13,17 @@
 @section('content')
     <div class="bg-white min-h-screen pb-32">
         <x-sub-page-header title="Campus Calendar" />
-        
+
         <div class="max-w-6xl mx-auto py-12 px-4">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {{-- Left Sidebar - Today's Date and Events (NOW INTERACTIVE!) --}}
                 <div class="lg:col-span-3">
                     {{-- Today Section --}}
-                    <div class="bg-black text-white p-4 transition-all duration-300 hover:bg-gray-900">
+                    <div class="bg-black text-white p-4 transition-all duration-300 hover:bg-gray-900 text-center">
                         <div class="text-xs font-poppins text-gray-400 mb-1">Today</div>
                         <div id="todayDayName" class="text-base font-poppins">Wednesday</div>
                     </div>
-                    
+
                     {{-- Large Date Display - Clickable to jump to today --}}
                     <div id="todayDateDisplay" class="bg-[#9C9C9C] text-white py-10 px-8 text-center cursor-pointer transition-all duration-300 hover:bg-[#8C8C8C] hover:shadow-lg group relative overflow-hidden" onclick="jumpToToday()">
                         <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -35,7 +35,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     {{-- Events List - Shows today's events dynamically --}}
                     <div class="bg-[#D8D8D8] p-3 min-h-[375px]">
                         <h3 class="font-poppins font-normal text-black text-base mb-3">Events</h3>
@@ -47,7 +47,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 {{-- Right Section - Calendar --}}
                 <div class="lg:col-span-9">
                     {{-- Calendar Header --}}
@@ -60,12 +60,9 @@
                             <button id="nextMonth" class="hover:opacity-70 transition-opacity text-3xl font-light">
                                 &#62;
                             </button>
-                            <button id="todayButton" class="ml-auto bg-white/20 hover:bg-white/30 text-white font-poppins text-sm px-4 py-2 rounded transition-all duration-300">
-                                Today
-                            </button>
                         </div>
                     </div>
-                    
+
                     {{-- Calendar Grid --}}
                     <div class="bg-white border-2 border-[#5C5C5C] overflow-hidden">
                         {{-- Day Headers --}}
@@ -78,7 +75,7 @@
                             <div class="p-3 text-center font-poppins text-sm font-normal border-r border-gray-500">Friday</div>
                             <div class="p-3 text-center font-poppins text-sm font-normal">Saturday</div>
                         </div>
-                        
+
                         {{-- Calendar Days Container --}}
                         <div id="calendarDays" class="grid grid-cols-7">
                             {{-- Days will be generated dynamically by JavaScript --}}
@@ -98,7 +95,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
-            
+
             {{-- Modal Content --}}
             <div id="modalContent" class="p-6">
                 {{-- Content will be dynamically inserted here --}}
@@ -155,14 +152,14 @@
             const today = new Date();
             const todayKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
             const todayEvents = events[todayKey] || [];
-            
+
             // Update day name
             document.getElementById('todayDayName').textContent = dayNames[today.getDay()];
-            
+
             // Update date
             document.getElementById('todayDate').textContent = today.getDate();
             document.getElementById('todayMonthYear').textContent = `${monthNames[today.getMonth()]} ${today.getFullYear()}`;
-            
+
             // Update events list
             const eventsList = document.getElementById('todayEventsList');
             if (todayEvents.length === 0) {
@@ -177,7 +174,7 @@
             } else {
                 eventsList.innerHTML = todayEvents.map((event, index) => {
                     return `
-                        <div class="flex items-start space-x-3 cursor-pointer group hover:bg-gray-50 p-3 rounded transition-all duration-200" 
+                        <div class="flex items-start space-x-3 cursor-pointer group hover:bg-gray-50 p-3 rounded transition-all duration-200"
                              onclick="showEventDetails('${todayKey}', ${index}, event)">
                             <div class="w-12 h-12 bg-gray-200 rounded-full flex-shrink-0 flex items-center justify-center group-hover:bg-gray-300 transition-colors duration-200">
                             </div>
@@ -197,7 +194,7 @@
             currentMonth = today.getMonth();
             currentYear = today.getFullYear();
             generateCalendar(currentMonth, currentYear);
-            
+
             // Add pulse animation to today's date
             setTimeout(() => {
                 const todayDateKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
@@ -223,39 +220,39 @@
             const firstDay = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
             const today = new Date();
-            
+
             // Update month/year display
             document.getElementById('monthYear').textContent = `${monthNames[month].toUpperCase()} ${year}`;
-            
+
             const calendarDays = document.getElementById('calendarDays');
             calendarDays.innerHTML = '';
-            
+
             // Calculate total cells needed (must be multiple of 7)
             const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
-            
+
             // Create calendar cells
             for (let i = 0; i < totalCells; i++) {
                 const dayNumber = i - firstDay + 1;
                 const isValidDay = dayNumber > 0 && dayNumber <= daysInMonth;
-                
+
                 const dayCell = document.createElement('div');
-                
+
                 if (isValidDay) {
                     const dateKey = `${year}-${month + 1}-${dayNumber}`;
                     const dayEvents = events[dateKey] || [];
-                    const isToday = today.getDate() === dayNumber && 
-                                   today.getMonth() === month && 
+                    const isToday = today.getDate() === dayNumber &&
+                                   today.getMonth() === month &&
                                    today.getFullYear() === year;
-                    
+
                     // Determine background color
                     let bgColor = 'bg-white';
                     if (isToday) {
                         bgColor = 'bg-green-300';
                     }
-                    
+
                     dayCell.className = `min-h-[110px] border-gray-400 p-3 ${bgColor} cursor-pointer hover:bg-gray-50 transition-all duration-300 ${i % 7 !== 6 ? 'border-r' : ''}`;
                     dayCell.setAttribute('data-date', dateKey);
-                    
+
                     dayCell.innerHTML = `
                         <div class="relative">
                             <div class="font-poppins font-normal text-xl text-gray-900 mb-2 text-center transition-transform duration-300 hover:scale-110">${dayNumber}</div>
@@ -273,7 +270,7 @@
                             }).join('')}
                         </div>
                     `;
-                    
+
                     // Add click event
                     if (dayEvents.length > 0) {
                         dayCell.addEventListener('click', function(event) {
@@ -285,12 +282,12 @@
                     // Empty cell
                     dayCell.className = `min-h-[110px] border-gray-400 p-3 bg-white ${i % 7 !== 6 ? 'border-r' : ''}`;
                 }
-                
+
                 // Add bottom border to all rows except the last
                 if (i < totalCells - 7) {
                     dayCell.classList.add('border-b');
                 }
-                
+
                 calendarDays.appendChild(dayCell);
             }
         }
@@ -300,15 +297,15 @@
             const modal = document.getElementById('eventModal');
             const modalCard = document.getElementById('modalCard');
             const modalContent = document.getElementById('modalContent');
-            
+
             let contentHTML = `<div class="mb-4">
                 <div class="text-4xl font-bold font-poppins text-gray-800 mb-1">${day}</div>
             </div>`;
-            
+
             events.forEach(event => {
                 const badgeColor = event.type === 'holiday' ? 'bg-red-500' : 'bg-green-500';
                 const badgeText = event.type === 'holiday' ? 'Holiday' : 'Event';
-                
+
                 contentHTML += `
                     <div class="mb-4 pb-4 border-b border-gray-200 last:border-b-0 last:pb-0 last:mb-0">
                         <div class="flex items-start justify-between mb-2">
@@ -341,7 +338,7 @@
                     </div>
                 `;
             });
-            
+
             // Add Google Calendar button
             contentHTML += `
                 <div class="mt-4">
@@ -353,36 +350,36 @@
                     </button>
                 </div>
             `;
-            
+
             modalContent.innerHTML = contentHTML;
-            
+
             // Position the modal near the clicked element
             const rect = clickEvent.currentTarget.getBoundingClientRect();
             const modalWidth = 384; // max-w-sm = 384px
             const modalHeight = modalCard.offsetHeight || 400;
-            
+
             let left = rect.right + 10; // 10px to the right of the day
             let top = rect.top;
-            
+
             // Check if modal would go off screen to the right
             if (left + modalWidth > window.innerWidth - 20) {
                 left = rect.left - modalWidth - 10; // Position to the left instead
             }
-            
+
             // Check if modal would go off screen at the bottom
             if (top + modalHeight > window.innerHeight - 20) {
                 top = window.innerHeight - modalHeight - 20;
             }
-            
+
             // Ensure modal doesn't go off screen at the top
             if (top < 20) {
                 top = 20;
             }
-            
+
             modal.style.left = left + 'px';
             modal.style.top = top + 'px';
             modal.classList.remove('hidden');
-            
+
             // Trigger animation
             setTimeout(() => {
                 modalCard.classList.remove('scale-95', 'opacity-0');
@@ -394,10 +391,10 @@
         function closeEventModal() {
             const modal = document.getElementById('eventModal');
             const modalCard = document.getElementById('modalCard');
-            
+
             modalCard.classList.remove('scale-100', 'opacity-100');
             modalCard.classList.add('scale-95', 'opacity-0');
-            
+
             setTimeout(() => {
                 modal.classList.add('hidden');
             }, 300);
@@ -407,9 +404,9 @@
         document.addEventListener('click', function(event) {
             const modal = document.getElementById('eventModal');
             const modalContent = modal.querySelector('#modalCard');
-            
-            if (!modal.classList.contains('hidden') && 
-                !modalContent.contains(event.target) && 
+
+            if (!modal.classList.contains('hidden') &&
+                !modalContent.contains(event.target) &&
                 !event.target.closest('[data-date]')) {
                 closeEventModal();
             }
@@ -419,10 +416,10 @@
         document.addEventListener('DOMContentLoaded', function() {
             // Initialize sidebar
             updateSidebar();
-            
+
             // Generate initial calendar
             generateCalendar(currentMonth, currentYear);
-            
+
             // Previous month button
             document.getElementById('prevMonth').addEventListener('click', function() {
                 currentMonth--;
@@ -432,7 +429,7 @@
                 }
                 generateCalendar(currentMonth, currentYear);
             });
-            
+
             // Next month button
             document.getElementById('nextMonth').addEventListener('click', function() {
                 currentMonth++;
@@ -442,7 +439,7 @@
                 }
                 generateCalendar(currentMonth, currentYear);
             });
-            
+
             // Today button
             document.getElementById('todayButton').addEventListener('click', jumpToToday);
         });
@@ -459,7 +456,7 @@
                 transform: translateY(0);
             }
         }
-        
+
         .animate-fadeIn {
             animation: fadeIn 0.5s ease-out forwards;
             opacity: 0;
