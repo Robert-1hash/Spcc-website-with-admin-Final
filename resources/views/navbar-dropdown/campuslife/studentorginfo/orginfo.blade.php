@@ -77,53 +77,16 @@
             </div>
 
 
-                            <div class="border-t-1 border-[#000000] mt-10"></div>
+            <div class="border-t-1 border-[#000000] mt-10"></div>
 
-<!-- Events & Achievements Section -->
-<div class="my-16">
-    <h3 class="font-judson text-5xl font-bold text-center mb-16">Events & Achievements</h3>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        @php
-        $events = [
-            ['title' => 'Intramurals 2026', 'subtitle' => 'Nunc ullamcorper facilisis eros, sed pharetra libero facilisis in. Phasellus tincidunt lorem sed tortor auctor mattis.', 'image' => '/images/events/intramurals1.png'],
-            ['title' => 'Intramurals 2026', 'subtitle' => 'Nunc ullamcorper facilisis eros, sed pharetra libero facilisis in. Phasellus tincidunt lorem sed tortor auctor mattis.', 'image' => '/images/events/intramurals2.png'],
-            ['title' => 'Intramurals 2026', 'subtitle' => 'Nunc ullamcorper facilisis eros, sed pharetra libero facilisis in. Phasellus tincidunt lorem sed tortor auctor mattis.', 'image' => '/images/events/intramurals3.png'],
-            ['title' => 'Intramurals 2026', 'subtitle' => 'Nunc ullamcorper facilisis eros, sed pharetra libero facilisis in. Phasellus tincidunt lorem sed tortor auctor mattis.', 'image' => '/images/events/intramurals4.png'],
-            ['title' => 'Intramurals 2026', 'subtitle' => 'Nunc ullamcorper facilisis eros, sed pharetra libero facilisis in. Phasellus tincidunt lorem sed tortor auctor mattis.', 'image' => '/images/events/intramurals5.png'],
-            ['title' => 'Intramurals 2026', 'subtitle' => 'Nunc ullamcorper facilisis eros, sed pharetra libero facilisis in. Phasellus tincidunt lorem sed tortor auctor mattis.', 'image' => '/images/events/intramurals6.png']
-        ];
-        @endphp
-        
-        @foreach($events as $event)
-        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all duration-200 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
-            <div class="relative h-48 overflow-hidden group flex-shrink-0">
-                <img src="{{ $event['image'] }}" alt="{{ $event['title'] }}" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-all duration-200"></div>
-            </div>
-            <div class="flex-1 flex flex-col">
-                <div class="gap-3 mb-2 bg-gray-300">
-                    <div class="source-container flex flex-row items-center p-2">
-                        <img src="/images/spccbugle-section/facebook.svg" alt="" class="icon w-5 h-5 mr-2">
-                        <span class="text-xs text-gray-500">SPCC Collection</span>
-                    </div>
-                </div>
-                <div class="content-container h-full p-3 flex flex-col flex-1">
-                    <div class="content-container text flex-grow">
-                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">{{ $event['title'] }}</h3>
-                        <p class="text-gray-600 text-sm mb-4">
-                            {{ $event['subtitle'] }}
-                        </p>
-                    </div>
-                    <a href="#" class="block w-full text-center px-6 py-2.5 border-2 border-[#071E4F] text-[#071E4F] rounded-lg font-semibold text-sm hover:bg-[#071E4F] hover:text-white transition-all duration-300 transform hover:scale-105 mt-auto">
-                        Read More
-                    </a>
+            <!-- Events & Achievements Section -->
+            <div class="my-16">
+                <h3 class="font-judson text-5xl font-bold text-center mb-16">Events & Achievements</h3>
+                
+                <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-500">
+                    <!-- Events will be dynamically inserted here -->
                 </div>
             </div>
-        </div>
-        @endforeach
-    </div>
-</div>
 
             {{-- FAQ Section - Separate Container --}}
             <div class="faq-container">
@@ -165,7 +128,79 @@
 (function() {
     'use strict';
 
-    // Image Carousel with Year Display and Smooth Transitions
+    // Events data organized by year
+    const eventsData = {
+        '2025-2026': [
+            {title: 'Tech Summit 2025', subtitle: 'Annual technology conference featuring industry leaders and cutting-edge innovations in IT and software development.', image: '/images/events/techsummit2025.png'},
+            {title: 'Hackathon 2025', subtitle: 'A 48-hour coding competition where students build innovative solutions to real-world problems.', image: '/images/events/hackathon2025.png'},
+            {title: 'AI Workshop Series', subtitle: 'Comprehensive workshop series covering machine learning, neural networks, and AI implementation.', image: '/images/events/aiworkshop2025.png'},
+            {title: 'Career Fair 2025', subtitle: 'Connect with top tech companies and explore internship and job opportunities in the IT industry.', image: '/images/events/careerfair2025.png'},
+            {title: 'Web Dev Bootcamp', subtitle: 'Intensive training program covering modern web development frameworks and best practices.', image: '/images/events/webdev2025.png'},
+            {title: 'Cybersecurity Seminar', subtitle: 'Learn about the latest security threats and defense strategies in the digital landscape.', image: '/images/events/cybersec2025.png'}
+        ],
+        '2024-2025': [
+            {title: 'Intramurals 2024', subtitle: 'Annual sports competition bringing together IT students for friendly athletic competitions and team building.', image: '/images/events/intramurals1.png'},
+            {title: 'Code Challenge 2024', subtitle: 'Programming competition testing students algorithmic thinking and problem-solving abilities.', image: '/images/events/intramurals2.png'},
+            {title: 'Tech Talk Series', subtitle: 'Monthly seminars featuring guest speakers from leading technology companies and startups.', image: '/images/events/intramurals3.png'},
+            {title: 'Innovation Showcase', subtitle: 'Exhibition of student projects showcasing creative solutions and technological innovations.', image: '/images/events/intramurals4.png'},
+            {title: 'Database Workshop', subtitle: 'Hands-on training covering SQL, NoSQL databases, and data management best practices.', image: '/images/events/intramurals5.png'},
+            {title: 'Mobile Dev Summit', subtitle: 'Conference focused on mobile application development for iOS and Android platforms.', image: '/images/events/intramurals6.png'}
+        ],
+        '2023-2024': [
+            {title: 'ITSA Foundation Day', subtitle: 'Celebrating the anniversary of ITSA with various activities, competitions, and recognition ceremonies.', image: '/images/events/foundation2023.png'},
+            {title: 'Cloud Computing Workshop', subtitle: 'Introduction to cloud platforms including AWS, Azure, and Google Cloud services.', image: '/images/events/cloud2023.png'},
+            {title: 'Game Dev Jam', subtitle: 'Weekend-long game development competition where teams create original games from scratch.', image: '/images/events/gamedev2023.png'},
+            {title: 'Networking Night', subtitle: 'Professional networking event connecting students with IT alumni and industry professionals.', image: '/images/events/networking2023.png'},
+            {title: 'Python Programming Workshop', subtitle: 'Comprehensive Python training covering fundamentals to advanced programming concepts.', image: '/images/events/python2023.png'},
+            {title: 'IT Leadership Summit', subtitle: 'Conference on leadership development and professional growth in the technology sector.', image: '/images/events/leadership2023.png'}
+        ]
+    };
+
+    // Function to render events based on year
+    function renderEvents(year) {
+        const eventsGrid = document.getElementById('events-grid');
+        const events = eventsData[year] || eventsData['2025-2026']; // Default to current year
+        
+        // Add fade out effect
+        eventsGrid.style.opacity = '0';
+        
+        setTimeout(() => {
+            eventsGrid.innerHTML = events.map(event => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all duration-200 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
+                    <div class="relative h-48 overflow-hidden group flex-shrink-0">
+                        <img src="${event.image}" alt="${event.title}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-all duration-200"></div>
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <div class="gap-3 mb-2 bg-gray-300">
+                            <div class="source-container flex flex-row items-center p-2">
+                                <img src="/images/spccbugle-section/facebook.svg" alt="" class="icon w-5 h-5 mr-2">
+                                <span class="text-xs text-gray-500">SPCC Collection</span>
+                            </div>
+                        </div>
+                        <div class="content-container h-full p-3 flex flex-col flex-1">
+                            <div class="content-container text flex-grow">
+                                <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">${event.title}</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    ${event.subtitle}
+                                </p>
+                            </div>
+                            <a href="#" class="block w-full text-center px-6 py-2.5 border-2 border-[#071E4F] text-[#071E4F] rounded-lg font-semibold text-sm hover:bg-[#071E4F] hover:text-white transition-all duration-300 transform hover:scale-105 mt-auto">
+                                Read More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Fade in effect
+            setTimeout(() => {
+                eventsGrid.style.opacity = '1';
+            }, 50);
+        }, 300);
+    }
+
+    // Image Carousel with Year Display and Event Updates
     function initCarousel() {
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
@@ -181,6 +216,9 @@
                     // Update year badge with the current image's year
                     const year = item.getAttribute('data-year');
                     yearBadge.textContent = year;
+                    
+                    // Update events based on year
+                    renderEvents(year);
                 } else {
                     item.classList.add('opacity-0');
                     item.classList.remove('opacity-100', 'active');
@@ -197,6 +235,10 @@
             currentIndex = (currentIndex + 1) % items.length;
             showSlide(currentIndex);
         });
+
+        // Initialize with current year events
+        const initialYear = items[0].getAttribute('data-year');
+        renderEvents(initialYear);
     }
 
     // FAQ

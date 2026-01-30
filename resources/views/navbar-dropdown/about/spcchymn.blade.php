@@ -45,10 +45,10 @@
                 </div>
             </div>
 
-            {{-- Hymn Title with Composer and Version --}}
+            {{-- Hymn Title with Lyrics Label and Version --}}
             <div class="text-center mb-8">
                 <h2 id="hymnTitle" class="font-judson text-3xl font-bold text-gray-800 mb-3">SPCC Hymn</h2>
-                <p class="font-poppins text-sm text-gray-700 mb-3">Composer: <span id="composerName">Jane Doe</span></p>
+                <p class="font-poppins text-xl text-gray-700 mb-3">Lyrics</p>
                 
                 <div class="inline-block">
                     <select id="versionSelect" onchange="changeVersion()" class="bg-gray-100 border border-gray-300 text-gray-700 text-sm py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 cursor-pointer">
@@ -131,7 +131,7 @@
                     </div>
                     <div class="min-w-0">
                         <p id="stickyTitle" class="text-white text-sm font-medium truncate">SPCC Hymn</p>
-                        <p id="stickyComposer" class="text-gray-400 text-xs truncate">Jane Doe</p>
+                        <p class="text-gray-400 text-xs">Lyrics</p>
                     </div>
                 </div>
 
@@ -207,7 +207,6 @@
         const hymns = {
             'caloocan': {
                 title: 'SPCC Hymn',
-                composer: 'Jane Doe',
                 audio: '/audio/spcc-hymn.mp3',
                 video: '/videos/spcc-hymn.mp4',
                 lyrics: [
@@ -245,7 +244,6 @@
             },
             'spcf': {
                 title: 'SPCF Hymn',
-                composer: 'John Smith',
                 audio: '/audio/spcf-hymn.mp3',
                 video: '/videos/spcf-hymn.mp4',
                 lyrics: [
@@ -384,9 +382,7 @@
             const selectedHymn = hymns[select.value];
             
             document.getElementById('hymnTitle').textContent = selectedHymn.title;
-            document.getElementById('composerName').textContent = selectedHymn.composer;
             document.getElementById('stickyTitle').textContent = selectedHymn.title;
-            document.getElementById('stickyComposer').textContent = selectedHymn.composer;
             
             // Convert line breaks to <br> tags for HTML display
             const lyricsContainer = document.getElementById('lyricsContainer');
