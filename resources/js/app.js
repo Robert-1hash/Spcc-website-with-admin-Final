@@ -2,6 +2,7 @@ import './bootstrap';
 
 
 //CAMPUS FACILITIES
+
 document.addEventListener('DOMContentLoaded', function() {
     const backgrounds = document.querySelectorAll('.facility-bg');
     const facilityItems = document.querySelectorAll('.facility-item');
@@ -19,52 +20,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const mapModal = document.getElementById('mapModal');
     const closeMapBtn = document.getElementById('closeMapBtn');
     const mapModalContent = document.getElementById('mapModalContent');
+    const mapSearch = document.getElementById('mapSearch');
 
     let currentSlide = 0;
     let currentCarouselSlide = 0;
     let currentSelectedImage = 0;
     let currentFacilityIndex = 0;
-
-    function openMapModal() {
-        mapModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-
-        // Trigger animations after a brief delay
-        requestAnimationFrame(() => {
-            mapModal.classList.remove('opacity-0');
-
-            setTimeout(() => {
-                mapModalContent.classList.remove('scale-95', 'opacity-0');
-                mapModalContent.classList.add('scale-100', 'opacity-100');
-            }, 50);
-        });
-    }
-
-    function closeMapModal() {
-        mapModalContent.classList.remove('scale-100', 'opacity-100');
-        mapModalContent.classList.add('scale-95', 'opacity-0');
-        mapModal.classList.add('opacity-0');
-
-        setTimeout(() => {
-            mapModal.classList.add('hidden');
-            document.body.style.overflow = '';
-        }, 300);
-    }
-
-    locationBtn.addEventListener('click', openMapModal);
-    closeMapBtn.addEventListener('click', closeMapModal);
-
-    mapModal.addEventListener('click', (e) => {
-        if (e.target === mapModal) {
-            closeMapModal();
-        }
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !mapModal.classList.contains('hidden')) {
-            closeMapModal();
-        }
-    });
 
     const facilityData = [
         {
@@ -174,6 +135,46 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     ];
 
+    function openMapModal() {
+        mapModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+            mapModal.classList.remove('opacity-0');
+            setTimeout(() => {
+                mapModalContent.classList.remove('scale-95', 'opacity-0');
+                mapModalContent.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        });
+    }
+
+    function closeMapModal() {
+        mapModalContent.classList.remove('scale-100', 'opacity-100');
+        mapModalContent.classList.add('scale-95', 'opacity-0');
+        mapModal.classList.add('opacity-0');
+        setTimeout(() => {
+            mapModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }, 300);
+    }
+
+    // Make closeMapModal available globally for SVG map
+    window.closeMapModal = closeMapModal;
+
+    locationBtn.addEventListener('click', openMapModal);
+    closeMapBtn.addEventListener('click', closeMapModal);
+
+    mapModal.addEventListener('click', (e) => {
+        if (e.target === mapModal) {
+            closeMapModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mapModal.classList.contains('hidden')) {
+            closeMapModal();
+        }
+    });
+
     function loadFacilityCarousel(facilityIndex) {
         const facility = facilityData[facilityIndex];
         const images = facility.images;
@@ -203,7 +204,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     slide.appendChild(wrapper);
                 }
             }
-
             carouselTrack.appendChild(slide);
         }
 
@@ -225,7 +225,6 @@ document.addEventListener('DOMContentLoaded', function() {
         carouselTrack.style.transform = 'translateX(0)';
 
         selectCarouselImage(0);
-
         attachCarouselImageListeners();
         attachDotListeners();
     }
@@ -252,7 +251,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function changeFacility(index) {
         currentFacilityIndex = index;
-
         facilityTitle.textContent = facilityData[index].title;
         facilityDescription.textContent = facilityData[index].description;
 
@@ -262,14 +260,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         loadFacilityCarousel(index);
-
         currentSlide = index;
     }
 
-    function updateCarousel(slideIndex) {
-        const totalSlides = dotsContainer.children.length;
-        carouselTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+    // Make changeFacility available globally for SVG map
+    window.changeFacility = changeFacility;
 
+    function updateCarousel(slideIndex) {
+        carouselTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
         const carouselDots = document.querySelectorAll('.carousel-dot');
         carouselDots.forEach((dot, i) => {
             if (i === slideIndex) {
@@ -327,7 +325,6 @@ document.addEventListener('DOMContentLoaded', function() {
     dropdownToggle.addEventListener('click', (e) => {
         e.stopPropagation();
         const isHidden = facilityDropdown.classList.contains('hidden');
-
         if (isHidden) {
             facilityDropdown.classList.remove('hidden');
             dropdownIcon.style.transform = 'rotate(180deg)';
@@ -356,7 +353,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     searchInput.addEventListener('input', (e) => {
         const term = e.target.value.toLowerCase();
-
         if (!facilityDropdown.classList.contains('hidden')) {
             facilityItems.forEach(item => {
                 const text = item.querySelector('span').textContent.toLowerCase();
@@ -364,6 +360,28 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     });
+
+    // Map search functionality
+    if (mapSearch) {
+        mapSearch.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const facilityAreas = document.querySelectorAll('.facility-area');
+
+            facilityAreas.forEach(area => {
+                const facilityIndex = parseInt(area.getAttribute('data-facility'));
+                const facilityName = facilityData[facilityIndex].title.toLowerCase();
+
+                if (term && facilityName.includes(term)) {
+                    area.style.filter = 'drop-shadow(0 0 30px rgba(74, 222, 128, 0.8))';
+                } else if (term) {
+                    area.style.opacity = '0.3';
+                } else {
+                    area.style.filter = '';
+                    area.style.opacity = '1';
+                }
+            });
+        });
+    }
 });
 
 //END CAMPUS FACILITIES
