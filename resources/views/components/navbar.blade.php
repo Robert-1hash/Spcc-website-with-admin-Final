@@ -1,14 +1,26 @@
 {{-- components/navbar.blade.php --}}
 <div id="navbar" class="transition-all duration-300 ease-in-out {{ Request::is('/') || Request::is('home') ? 'relative' : 'sticky top-0 z-50' }}">
-    {{-- Mobile Hamburger Button --}}
-    <button id="mobile-menu-toggle" class="lg:hidden fixed left-4 z-[60] p-2 text-white hover:bg-white/20 rounded transition-colors">
-        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-    </button>
+    {{-- Mobile Header Container --}}
+    <div class="lg:hidden flex items-center justify-between px-4 py-2">
+        {{-- Logo and Text (Left) --}}
+        <a href="{{ route('homepage') }}" class="flex items-center gap-2">
+            <img src="/images/spcc-logo-1.png" alt="SPCC Logo" class="h-8 w-8 object-contain">
+            <div class="flex flex-col">
+                <span class="font-judson text-white text-[10px] leading-tight">SYSTEMS PLUS COMPUTER COLLEGE</span>
+                <span class="text-white text-[7px] tracking-wider ml-8">CALOOCAN CAMPUS</span>
+            </div>
+        </a>
+
+        {{-- Hamburger Button (Right) --}}
+        <button id="mobile-menu-toggle" class="p-2 text-white hover:bg-white/20 rounded transition-colors">
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
 
     {{-- Mobile Sidebar Overlay --}}
     <div id="mobile-overlay" class="lg:hidden fixed inset-0 bg-black/50 z-[45] opacity-0 invisible transition-all duration-300"></div>
@@ -287,6 +299,11 @@
 
     /* Mobile styles */
     @media (max-width: 1024px) {
+        /* Hide the desktop logo container on mobile */
+        #logo-container {
+            display: none !important;
+        }
+
         #logo-content {
             flex-direction: row !important;
             align-items: center !important;

@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 // });
 
 Route::get('/', [HomePageController::class, 'index'])->name('homepage');
+Route::get('/try', [HomePageController::class, 'try'])->name('try');
 
 Route::get('/academic-pre-school', [NavBarController::class, 'academicpreschool'])->name('preschool');
 Route::get('/academic-elementary', [NavBarController::class, 'academicelementary'])->name('elementary');

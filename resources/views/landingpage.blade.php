@@ -6,7 +6,7 @@
 
 @include('homepage.hero')
 @include('homepage.programsoffered')
-{{-- @include('homepage.campusfacilities') --}}
+@include('homepage.campusfacilities')
 @include('homepage.whychoosespcc')
 {{-- @include('homepage.spccbugle') --}}
 

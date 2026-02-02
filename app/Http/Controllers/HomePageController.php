@@ -9,7 +9,13 @@ class HomePageController extends Controller
     public function index(){
         return view('landingpage');
     }
-    
+
+    public function try(){
+        return view('homepage.try');
+    }
+
+
+
 
 
 }

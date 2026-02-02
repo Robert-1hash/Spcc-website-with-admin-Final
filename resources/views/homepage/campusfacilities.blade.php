@@ -76,7 +76,7 @@
                         <path
                             d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
                     </svg>
-                    <span class="text-sm">New Gymnasium</span>
+                    <span class="text-sm">Cultural and Sports Center</span>
                 </button>
 
                 <button
@@ -206,7 +206,7 @@
         <div class="grid grid-cols-2 gap-8 items-end w-full">
             {{-- Left: Title and Description --}}
             <div class="text-white">
-                <h2 id="facilityTitle" class="text-facility text-[70px] font-bold tracking-[3px] leading-none mb-3">NEW GYMNASIUM</h2>
+                <h2 id="facilityTitle" class="text-facility text-[50px] font-bold tracking-[3px] leading-none mb-3">CULTURAL AND SPORTS CENTER</h2>
                 <p id="facilityDescription" class="text-gray-300 text-base leading-relaxed">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
                     ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const facilityData = [
         {
-            title: 'NEW GYMNASIUM',
+            title: 'CULTURAL AND SPORTS CENTER',
             description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat',
             images: [
                 '/images/facilities-section/new-gym.png',
