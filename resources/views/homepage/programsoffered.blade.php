@@ -1,9 +1,15 @@
 <div class="w-full">
     <div class="bg-[#D1D1D1] py-2 shadow-md">
-        <h1 class="font-bebas text-center text-black text-4xl font-400 tracking-[2px] py-4 border-t border-b border-black">
-            ACADEMIC PROGRAMS
-        </h1>
-    </div>
+    <h1
+        class="font-bebas text-center text-black
+               text-2xl sm:text-2xl md:text-4xl
+               font-400 tracking-[1.5px] md:tracking-[2px]
+               py-1 sm:py-2
+               border-t border-b border-black">
+        ACADEMIC PROGRAMS
+    </h1>
+</div>
+
     <div class="flex h-[400px] md:h-[450px] lg:h-[500px]" id="accordion-container">
         <!-- PRE-SCHOOL TO JUNIOR HIGH -->
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
@@ -40,7 +46,7 @@
             <div class="collapsed-view absolute inset-0 flex items-center justify-center transition-opacity duration-500">
                 <div class="absolute bottom-4 left-0 right-0 text-center group-hover:top-1/2 group-hover:-translate-y-1/2 group-hover:bottom-auto transition-all duration-500">
                     <h2 class="text-programoffer text-white text-[50px] font-bold px-2">
-                        PRE-SCHOOL TO <br> JUNIOR HIGH SCHOOL
+                        PRE-SCHOOL TO <br> GRADE SCHOOL
                     </h2>
                     <p class="text-white text-xs md:text-sm mt-2 tracking-widest uppercase hidden md:group-hover:block animate-pulse-slow">
                         Click to expand
@@ -49,12 +55,12 @@
             </div>
             <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#D0D0D0] flex items-center justify-center">
                 <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap text-center">
-                    PRE-SCHOOL TO <br>  JUNIOR HIGH SCHOOL
+                    PRE-SCHOOL TO <br>  GRADE SCHOOL
                 </h2>
             </div>
             <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#D0D0D0]">
                 <div class="flex justify-between items-start mb-4">
-                    <h2 class="text-xl md:text-2xl font-bold text-black">PRE-SCHOOL TO  JUNIOR HIGH SCHOOL</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-black">PRE-SCHOOL TO GRADE SCHOOL</h2>
                     <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-black hover:text-gray-600 text-2xl font-bold leading-none">
                         ×
                     </button>
@@ -117,8 +123,8 @@
 
             <div class="collapsed-view absolute inset-0 flex items-center justify-center transition-opacity duration-500">
                 <div class="absolute bottom-4 left-0 right-0 text-center group-hover:top-1/2 group-hover:-translate-y-1/2 group-hover:bottom-auto transition-all duration-500">
-                    <h2 class="text-programoffer text-white text-[50px] font-bold tracking-wide leading-tight px-2">
-                        SENIOR <br> HIGH SCHOOL
+                    <h2 class="text-programoffer text-white text-[48px] font-bold tracking-wide leading-tight px-2">
+                        JUNIOR TO <br> SENIOR HIGH SCHOOL
                     </h2>
                     <p class="text-white text-xs md:text-sm mt-2 tracking-widest uppercase hidden md:group-hover:block animate-pulse-slow">
                         Click to expand
@@ -127,14 +133,14 @@
             </div>
 
             <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#59A7FF] flex items-center justify-center">
-                <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap">
-                    SENIOR HIGH SCHOOL
+                <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap text-center">
+                     JUNIOR TO <br> SENIOR HIGH SCHOOL
                 </h2>
             </div>
 
             <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#59A7FF]">
                 <div class="flex justify-between items-start mb-4">
-                    <h2 class="text-xl md:text-2xl font-bold text-black">SENIOR HIGH SCHOOL</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-black">JUNIOR TO SENIOR HIGH SCHOOL</h2>
                     <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-black hover:text-gray-600 text-2xl font-bold leading-none">
                         ×
                     </button>
@@ -272,7 +278,7 @@
 <div id="mobileModal" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
         <!-- Modal Header with dynamic background -->
-        <div id="modalHeader" class="modal-header flex justify-between items-center px-6 py-4">
+        <div id="modalHeader" class="modal-header flex justify-between items-center px-6 py-2">
             <h2 id="modalTitle" class="text-xl font-bold text-white"></h2>
             <button onclick="closeModal()" class="text-white hover:text-gray-300 text-3xl font-bold leading-none">
                 ×
@@ -282,7 +288,7 @@
         <!-- Modal Body -->
         <div class="px-6 pb-6 pt-6 bg-white">
             <!-- Modal Image - Placeholder only -->
-            <div class="bg-gray-300 rounded-lg mb-4 overflow-hidden relative" style="height: 180px;" id="modalImageContainer">
+            <div class="bg-gray-300 rounded-lg mb-4 overflow-hidden relative" style="height: 100px;" id="modalImageContainer">
                 <!-- Placeholder will show by default -->
                 <div id="modalPlaceholder" class="w-full h-full flex items-center justify-center text-gray-500 bg-gray-300">
                     <span class="text-sm">Image Preview</span>
@@ -292,7 +298,7 @@
             </div>
 
             <!-- Description Section -->
-            <div class="bg-gray-100 rounded-lg p-5 mb-4">
+            <div class="bg-gray-100 rounded-lg p-4 mb-2">
                 <h3 class="text-lg font-bold mb-3 text-black">Description</h3>
                 <p id="modalDescription" class="text-gray-900 text-sm leading-relaxed"></p>
             </div>

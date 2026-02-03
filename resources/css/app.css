@@ -128,3 +128,52 @@ body, html {
 /* END CAMPUS FAILITIES */
 
 
+
+/* VICINITY MAP */
+.facility-area:hover .facility-fill {
+    fill: #4ade80 !important;
+    opacity: 0.8 !important;
+}
+
+.facility-area:hover .facility-stroke {
+    stroke: #22c55e !important;
+    stroke-width: 15px !important;
+}
+
+.facility-area {
+    transition: all 0.3s ease;
+}
+
+.facility-area:hover {
+    filter: drop-shadow(0 0 20px rgba(74, 222, 128, 0.6));
+}
+
+/* Smooth tooltip animation */
+#facilityTooltip {
+    animation: tooltipFadeIn 0.2s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SVG Pan/Zoom cursor */
+#svgMapContainer.panning {
+    cursor: grabbing;
+}
+
+#svgMapContainer.pannable {
+    cursor: grab;
+}
+
+/* END VICINITY MAP */
+
+
+

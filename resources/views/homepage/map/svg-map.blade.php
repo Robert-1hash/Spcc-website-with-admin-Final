@@ -24,89 +24,124 @@
 <rect opacity="0.45" x="2100.08" y="4893.51" width="666.06" height="460.187" fill="#D9D9D9"/>
 <rect opacity="0.45" x="1571.3" y="3511.95" width="528.811" height="2004.23" fill="#D9D9D9"/>
 <rect x="2951.81" y="3931.76" width="648.904" height="1421.94" fill="#D9D9D9"/>
-<rect class="facility-area facility-fill" data-facility="0" x="1160.05" y="2311.54" width="937.571" height="992.187" fill="#ff0000" style="cursor: pointer;"/>
+<rect class="facility-area facility-fill" data-facility="16" x="1160.05" y="2311.54" width="937.571" height="992.187" fill="white" style="cursor: pointer;"/>
 <rect x="1160.05" y="2311.54" width="937.571" height="992.187" stroke="black" stroke-width="9.10263"/>
-<rect x="4088.67" y="1335.66" width="531.998" height="774.735" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="0" style="cursor: pointer;"
+ x="4088.67" y="1335.66" width="531.998" height="774.735" fill="#F7F184"/>
 <rect x="4088.67" y="1335.66" width="531.998" height="774.735" stroke="black" stroke-width="9.10263"/>
-<rect x="4628.59" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="1" style="cursor: pointer;"
+ x="4628.59" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
 <rect x="4628.59" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-<rect x="5183.65" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="2" style="cursor: pointer;"
+ x="5183.65" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
 <rect x="5183.65" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-<rect x="5738.71" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="3" style="cursor: pointer;"
+ x="5738.71" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
 <rect x="5738.71" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-<rect x="6293.74" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="4" style="cursor: pointer;"
+ x="6293.74" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
 <rect x="6293.74" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-<rect x="6848.79" y="1335.66" width="584.591" height="611.899" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="15" style="cursor: pointer;"
+ x="6848.79" y="1335.66" width="584.591" height="611.899" fill="white"/>
 <rect x="6848.79" y="1335.66" width="584.591" height="611.899" stroke="black" stroke-width="9.10263"/>
-<rect x="6258.44" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="7  " style="cursor: pointer;"
+ x="6258.44" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
 <rect x="6258.44" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect x="5664.02" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="6" style="cursor: pointer;"
+ x="5664.02" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
 <rect x="5664.02" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect x="5069.62" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
+<rect class="facility-area facility-fill" data-facility="5" style="cursor: pointer;"
+ x="5069.62" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
 <rect x="5069.62" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect x="2104.63" y="3516.5" width="658.424" height="452.098" fill="#FFCEEF"/>
+<rect class="facility-area facility-fill" data-facility="8" style="cursor: pointer;"
+ x="2104.63" y="3516.5" width="658.424" height="452.098" fill="#FFCEEF"/>
 <rect x="2104.63" y="3516.5" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-<rect x="4015.04" y="3341.91" width="836.431" height="551.215" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="22" style="cursor: pointer;"
+ x="4015.04" y="3341.91" width="836.431" height="551.215" fill="white"/>
 <rect x="4015.04" y="3341.91" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
-<rect x="4015.04" y="3900.99" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="27" style="cursor: pointer;"
+ x="4015.04" y="3900.99" width="836.431" height="584.591" fill="white"/>
 <rect x="4015.04" y="3900.99" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="4015.04" y="4460.08" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="30" style="cursor: pointer;"
+ x="4015.04" y="4460.08" width="836.431" height="584.591" fill="white"/>
 <rect x="4015.04" y="4460.08" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="4015.04" y="5019.17" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="33" style="cursor: pointer;"
+ x="4015.04" y="5019.17" width="836.431" height="584.591" fill="white"/>
 <rect x="4015.04" y="5019.17" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="4858.69" y="5019.17" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="34" style="cursor: pointer;"
+ x="4858.69" y="5019.17" width="836.431" height="584.591" fill="white"/>
 <rect x="4858.69" y="5019.17" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="4858.69" y="4460.08" width="836.431" height="561.329" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="31" style="cursor: pointer;"
+ x="4858.69" y="4460.08" width="836.431" height="561.329" fill="white"/>
 <rect x="4858.69" y="4460.08" width="836.431" height="561.329" stroke="black" stroke-width="9.10263"/>
-<rect x="4858.69" y="3900.99" width="836.431" height="551.215" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="28" style="cursor: pointer;"
+ x="4858.69" y="3900.99" width="836.431" height="551.215" fill="white"/>
 <rect x="4858.69" y="3900.99" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
-<rect x="4858.69" y="3341.91" width="836.431" height="551.215" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="29" style="cursor: pointer;"
+ x="4858.69" y="3341.91" width="836.431" height="551.215" fill="white"/>
 <rect x="4858.69" y="3341.91" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
 <rect x="5897.61" y="4039.76" width="556.272" height="308.478" fill="white"/>
 <rect x="5897.61" y="4039.76" width="556.272" height="308.478" stroke="black" stroke-width="8.09123"/>
 <rect x="5897.61" y="4355.63" width="556.272" height="786.872" fill="white"/>
 <rect x="5897.61" y="4355.63" width="556.272" height="786.872" stroke="black" stroke-width="8.09123"/>
-<rect x="10791.7" y="1984.56" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="42" style="cursor: pointer;"
+ x="10791.7" y="1984.56" width="836.431" height="584.591" fill="white"/>
 <rect x="10791.7" y="1984.56" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="10791.7" y="2576.95" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="43" style="cursor: pointer;"
+ x="10791.7" y="2576.95" width="836.431" height="584.591" fill="white"/>
 <rect x="10791.7" y="2576.95" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="10791.7" y="3169.34" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="44" style="cursor: pointer;"
+ x="10791.7" y="3169.34" width="836.431" height="584.591" fill="white"/>
 <rect x="10791.7" y="3169.34" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="10791.7" y="3761.73" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="45" style="cursor: pointer;"
+ x="10791.7" y="3761.73" width="836.431" height="584.591" fill="white"/>
 <rect x="10791.7" y="3761.73" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="10791.7" y="4354.12" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="46" style="cursor: pointer;"
+ x="10791.7" y="4354.12" width="836.431" height="584.591" fill="white"/>
 <rect x="10791.7" y="4354.12" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="10791.7" y="4946.5" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="47" style="cursor: pointer;"
+ x="10791.7" y="4946.5" width="836.431" height="584.591" fill="white"/>
 <rect x="10791.7" y="4946.5" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="10791.7" y="5538.9" width="836.431" height="584.591" fill="white"/>
-<rect x="10791.7" y="5538.9" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+<rect x="10791.7" y="5538.9" width="836.431" height="584.591" fill="ff0000"/>
+<rect x="10791.7" y="5538.9" width="836.431" height="584.591" stroke="black" stroke-width="9.10263" fill="#ff0000"/>
 <path d="M11046.7 5991.98C11045 5991.98 11043.4 5991.69 11042 5991.12C11040.6 5990.55 11039.5 5989.71 11038.7 5988.59C11037.8 5987.47 11037.4 5986.13 11037.4 5984.56H11043.6C11043.7 5985.45 11044 5986.13 11044.5 5986.61C11045 5987.06 11045.7 5987.29 11046.6 5987.29C11047.4 5987.29 11048.1 5987.1 11048.6 5986.71C11049.1 5986.3 11049.4 5985.74 11049.4 5985.04C11049.4 5984.44 11049.2 5983.95 11048.7 5983.57C11048.4 5983.18 11047.9 5982.86 11047.3 5982.61C11046.7 5982.36 11045.9 5982.07 11044.8 5981.75C11043.3 5981.28 11042 5980.8 11041 5980.32C11040 5979.84 11039.2 5979.13 11038.5 5978.2C11037.8 5977.26 11037.4 5976.04 11037.4 5974.54C11037.4 5972.31 11038.2 5970.56 11039.9 5969.31C11041.5 5968.03 11043.6 5967.39 11046.2 5967.39C11048.8 5967.39 11051 5968.03 11052.6 5969.31C11054.2 5970.56 11055.1 5972.32 11055.2 5974.57H11048.8C11048.8 5973.8 11048.5 5973.19 11048 5972.76C11047.5 5972.31 11046.8 5972.08 11046 5972.08C11045.3 5972.08 11044.7 5972.27 11044.3 5972.66C11043.8 5973.02 11043.6 5973.56 11043.6 5974.27C11043.6 5975.04 11044 5975.65 11044.7 5976.08C11045.4 5976.51 11046.6 5976.98 11048.1 5977.48C11049.7 5978 11050.9 5978.51 11051.9 5978.98C11052.9 5979.46 11053.7 5980.16 11054.4 5981.07C11055.1 5981.98 11055.5 5983.16 11055.5 5984.59C11055.5 5985.96 11055.1 5987.2 11054.4 5988.32C11053.7 5989.44 11052.7 5990.32 11051.4 5990.99C11050.1 5991.65 11048.5 5991.98 11046.7 5991.98ZM11077.7 5981.89C11077.7 5982.44 11077.7 5983.01 11077.6 5983.6H11064.4C11064.5 5984.79 11064.9 5985.7 11065.5 5986.34C11066.2 5986.95 11067.1 5987.26 11068 5987.26C11069.5 5987.26 11070.5 5986.64 11071.1 5985.41H11077.3C11077 5986.67 11076.4 5987.79 11075.6 5988.8C11074.7 5989.8 11073.7 5990.59 11072.4 5991.16C11071.2 5991.73 11069.8 5992.01 11068.2 5992.01C11066.4 5992.01 11064.7 5991.61 11063.2 5990.81C11061.8 5990.02 11060.6 5988.88 11059.8 5987.4C11059 5985.91 11058.6 5984.18 11058.6 5982.2C11058.6 5980.22 11059 5978.48 11059.8 5977C11060.6 5975.52 11061.8 5974.38 11063.2 5973.58C11064.7 5972.78 11066.3 5972.39 11068.2 5972.39C11070.1 5972.39 11071.7 5972.77 11073.2 5973.55C11074.6 5974.32 11075.7 5975.43 11076.5 5976.86C11077.3 5978.3 11077.7 5979.98 11077.7 5981.89ZM11071.8 5980.35C11071.8 5979.35 11071.4 5978.55 11070.7 5977.96C11070.1 5977.37 11069.2 5977.07 11068.2 5977.07C11067.2 5977.07 11066.4 5977.35 11065.7 5977.92C11065 5978.49 11064.6 5979.3 11064.4 5980.35H11071.8ZM11093.1 5972.45C11095.4 5972.45 11097.1 5973.18 11098.5 5974.64C11099.8 5976.08 11100.5 5978.06 11100.5 5980.59V5991.74H11094.7V5981.38C11094.7 5980.1 11094.3 5979.11 11093.7 5978.4C11093 5977.7 11092.1 5977.34 11091 5977.34C11089.9 5977.34 11089 5977.7 11088.4 5978.4C11087.7 5979.11 11087.4 5980.1 11087.4 5981.38V5991.74H11081.5V5972.66H11087.4V5975.19C11088 5974.35 11088.7 5973.68 11089.8 5973.21C11090.8 5972.7 11091.9 5972.45 11093.1 5972.45ZM11108.2 5970.68C11107.1 5970.68 11106.3 5970.38 11105.6 5969.79C11105 5969.17 11104.7 5968.42 11104.7 5967.53C11104.7 5966.62 11105 5965.87 11105.6 5965.27C11106.3 5964.66 11107.1 5964.35 11108.2 5964.35C11109.2 5964.35 11110 5964.66 11110.6 5965.27C11111.3 5965.87 11111.6 5966.62 11111.6 5967.53C11111.6 5968.42 11111.3 5969.17 11110.6 5969.79C11110 5970.38 11109.2 5970.68 11108.2 5970.68ZM11111.1 5972.66V5991.74H11105.2V5972.66H11111.1ZM11124.7 5992.01C11122.8 5992.01 11121.1 5991.61 11119.6 5990.81C11118.1 5990.02 11117 5988.88 11116.1 5987.4C11115.3 5985.91 11114.8 5984.18 11114.8 5982.2C11114.8 5980.24 11115.3 5978.52 11116.1 5977.04C11117 5975.53 11118.2 5974.38 11119.7 5973.58C11121.2 5972.78 11122.9 5972.39 11124.8 5972.39C11126.6 5972.39 11128.3 5972.78 11129.8 5973.58C11131.3 5974.38 11132.5 5975.53 11133.4 5977.04C11134.2 5978.52 11134.7 5980.24 11134.7 5982.2C11134.7 5984.16 11134.2 5985.89 11133.3 5987.4C11132.5 5988.88 11131.3 5990.02 11129.7 5990.81C11128.2 5991.61 11126.6 5992.01 11124.7 5992.01ZM11124.7 5986.95C11125.8 5986.95 11126.7 5986.54 11127.5 5985.72C11128.3 5984.9 11128.7 5983.73 11128.7 5982.2C11128.7 5980.67 11128.3 5979.5 11127.6 5978.68C11126.8 5977.86 11125.9 5977.45 11124.8 5977.45C11123.6 5977.45 11122.7 5977.86 11121.9 5978.68C11121.2 5979.47 11120.8 5980.65 11120.8 5982.2C11120.8 5983.73 11121.2 5984.9 11121.9 5985.72C11122.6 5986.54 11123.6 5986.95 11124.7 5986.95ZM11144.3 5975.84C11145 5974.79 11145.8 5973.97 11146.9 5973.38C11147.9 5972.76 11149 5972.45 11150.3 5972.45V5978.64H11148.7C11147.2 5978.64 11146.1 5978.96 11145.4 5979.6C11144.7 5980.22 11144.3 5981.31 11144.3 5982.88V5991.74H11138.5V5972.66H11144.3V5975.84ZM11182.5 5967.74V5991.74H11176.6V5981.86H11167.5V5991.74H11161.7V5967.74H11167.5V5977.14H11176.6V5967.74H11182.5ZM11190.3 5970.68C11189.3 5970.68 11188.5 5970.38 11187.8 5969.79C11187.2 5969.17 11186.8 5968.42 11186.8 5967.53C11186.8 5966.62 11187.2 5965.87 11187.8 5965.27C11188.5 5964.66 11189.3 5964.35 11190.3 5964.35C11191.3 5964.35 11192.1 5964.66 11192.8 5965.27C11193.4 5965.87 11193.8 5966.62 11193.8 5967.53C11193.8 5968.42 11193.4 5969.17 11192.8 5969.79C11192.1 5970.38 11191.3 5970.68 11190.3 5970.68ZM11193.2 5972.66V5991.74H11187.4V5972.66H11193.2ZM11205.4 5972.39C11206.7 5972.39 11207.9 5972.66 11208.9 5973.21C11209.9 5973.75 11210.7 5974.47 11211.3 5975.36V5972.66H11217.1V5991.7C11217.1 5993.46 11216.8 5995.04 11216.1 5996.46C11215.4 5997.89 11214.3 5999.03 11212.9 5999.87C11211.5 6000.72 11209.7 6001.14 11207.6 6001.14C11204.8 6001.14 11202.5 6000.47 11200.7 5999.12C11199 5997.8 11198 5996 11197.7 5993.72H11203.5C11203.7 5994.45 11204.1 5995.02 11204.8 5995.43C11205.5 5995.86 11206.3 5996.08 11207.3 5996.08C11208.5 5996.08 11209.5 5995.73 11210.2 5995.02C11210.9 5994.34 11211.3 5993.23 11211.3 5991.7V5989C11210.7 5989.89 11209.9 5990.62 11208.9 5991.19C11207.9 5991.74 11206.7 5992.01 11205.4 5992.01C11203.8 5992.01 11202.4 5991.61 11201.1 5990.81C11199.9 5989.99 11198.8 5988.84 11198.1 5987.36C11197.4 5985.86 11197 5984.12 11197 5982.16C11197 5980.2 11197.4 5978.48 11198.1 5977C11198.8 5975.52 11199.9 5974.38 11201.1 5973.58C11202.4 5972.78 11203.8 5972.39 11205.4 5972.39ZM11211.3 5982.2C11211.3 5980.74 11210.9 5979.59 11210.1 5978.74C11209.3 5977.9 11208.3 5977.48 11207.1 5977.48C11205.9 5977.48 11205 5977.9 11204.1 5978.74C11203.3 5979.57 11202.9 5980.71 11202.9 5982.16C11202.9 5983.62 11203.3 5984.79 11204.1 5985.65C11205 5986.49 11205.9 5986.92 11207.1 5986.92C11208.3 5986.92 11209.3 5986.49 11210.1 5985.65C11210.9 5984.81 11211.3 5983.66 11211.3 5982.2ZM11233.8 5972.45C11236 5972.45 11237.7 5973.18 11239 5974.64C11240.4 5976.08 11241 5978.06 11241 5980.59V5991.74H11235.2V5981.38C11235.2 5980.1 11234.9 5979.11 11234.2 5978.4C11233.6 5977.7 11232.7 5977.34 11231.5 5977.34C11230.4 5977.34 11229.5 5977.7 11228.9 5978.4C11228.2 5979.11 11227.9 5980.1 11227.9 5981.38V5991.74H11222V5966.44H11227.9V5975.22C11228.5 5974.38 11229.3 5973.71 11230.3 5973.21C11231.3 5972.7 11232.5 5972.45 11233.8 5972.45ZM11262.4 5991.98C11260.6 5991.98 11259 5991.69 11257.7 5991.12C11256.3 5990.55 11255.2 5989.71 11254.3 5988.59C11253.5 5987.47 11253.1 5986.13 11253 5984.56H11259.2C11259.3 5985.45 11259.6 5986.13 11260.2 5986.61C11260.7 5987.06 11261.4 5987.29 11262.2 5987.29C11263.1 5987.29 11263.8 5987.1 11264.3 5986.71C11264.8 5986.3 11265 5985.74 11265 5985.04C11265 5984.44 11264.8 5983.95 11264.4 5983.57C11264 5983.18 11263.5 5982.86 11262.9 5982.61C11262.4 5982.36 11261.5 5982.07 11260.5 5981.75C11258.9 5981.28 11257.6 5980.8 11256.7 5980.32C11255.7 5979.84 11254.8 5979.13 11254.1 5978.2C11253.4 5977.26 11253.1 5976.04 11253.1 5974.54C11253.1 5972.31 11253.9 5970.56 11255.5 5969.31C11257.1 5968.03 11259.2 5967.39 11261.8 5967.39C11264.5 5967.39 11266.6 5968.03 11268.2 5969.31C11269.8 5970.56 11270.7 5972.32 11270.8 5974.57H11264.5C11264.5 5973.8 11264.2 5973.19 11263.6 5972.76C11263.1 5972.31 11262.4 5972.08 11261.6 5972.08C11260.9 5972.08 11260.3 5972.27 11259.9 5972.66C11259.5 5973.02 11259.3 5973.56 11259.3 5974.27C11259.3 5975.04 11259.6 5975.65 11260.4 5976.08C11261.1 5976.51 11262.2 5976.98 11263.8 5977.48C11265.3 5978 11266.6 5978.51 11267.5 5978.98C11268.5 5979.46 11269.4 5980.16 11270.1 5981.07C11270.8 5981.98 11271.1 5983.16 11271.1 5984.59C11271.1 5985.96 11270.8 5987.2 11270.1 5988.32C11269.4 5989.44 11268.4 5990.32 11267.1 5990.99C11265.7 5991.65 11264.2 5991.98 11262.4 5991.98ZM11274.2 5982.2C11274.2 5980.22 11274.6 5978.48 11275.4 5977C11276.3 5975.52 11277.4 5974.38 11278.8 5973.58C11280.3 5972.78 11282 5972.39 11283.8 5972.39C11286.2 5972.39 11288.2 5973.01 11289.8 5974.27C11291.4 5975.52 11292.5 5977.29 11293 5979.57H11286.8C11286.2 5978.11 11285.2 5977.38 11283.7 5977.38C11282.6 5977.38 11281.8 5977.8 11281.2 5978.64C11280.5 5979.46 11280.2 5980.65 11280.2 5982.2C11280.2 5983.75 11280.5 5984.94 11281.2 5985.79C11281.8 5986.61 11282.6 5987.02 11283.7 5987.02C11285.2 5987.02 11286.2 5986.29 11286.8 5984.83H11293C11292.5 5987.06 11291.4 5988.82 11289.8 5990.1C11288.2 5991.37 11286.2 5992.01 11283.8 5992.01C11282 5992.01 11280.3 5991.61 11278.8 5990.81C11277.4 5990.02 11276.3 5988.88 11275.4 5987.4C11274.6 5985.91 11274.2 5984.18 11274.2 5982.2ZM11308.5 5972.45C11310.7 5972.45 11312.5 5973.18 11313.8 5974.64C11315.1 5976.08 11315.8 5978.06 11315.8 5980.59V5991.74H11310V5981.38C11310 5980.1 11309.6 5979.11 11309 5978.4C11308.3 5977.7 11307.4 5977.34 11306.3 5977.34C11305.2 5977.34 11304.3 5977.7 11303.6 5978.4C11303 5979.11 11302.6 5980.1 11302.6 5981.38V5991.74H11296.8V5966.44H11302.6V5975.22C11303.2 5974.38 11304 5973.71 11305.1 5973.21C11306.1 5972.7 11307.2 5972.45 11308.5 5972.45ZM11329.2 5992.01C11327.3 5992.01 11325.6 5991.61 11324.1 5990.81C11322.7 5990.02 11321.5 5988.88 11320.6 5987.4C11319.8 5985.91 11319.4 5984.18 11319.4 5982.2C11319.4 5980.24 11319.8 5978.52 11320.7 5977.04C11321.5 5975.53 11322.7 5974.38 11324.2 5973.58C11325.7 5972.78 11327.4 5972.39 11329.3 5972.39C11331.1 5972.39 11332.8 5972.78 11334.3 5973.58C11335.8 5974.38 11337 5975.53 11337.9 5977.04C11338.8 5978.52 11339.2 5980.24 11339.2 5982.2C11339.2 5984.16 11338.7 5985.89 11337.9 5987.4C11337 5988.88 11335.8 5990.02 11334.3 5990.81C11332.8 5991.61 11331.1 5992.01 11329.2 5992.01ZM11329.2 5986.95C11330.3 5986.95 11331.3 5986.54 11332 5985.72C11332.8 5984.9 11333.2 5983.73 11333.2 5982.2C11333.2 5980.67 11332.9 5979.5 11332.1 5978.68C11331.3 5977.86 11330.4 5977.45 11329.3 5977.45C11328.1 5977.45 11327.2 5977.86 11326.4 5978.68C11325.7 5979.47 11325.3 5980.65 11325.3 5982.2C11325.3 5983.73 11325.7 5984.9 11326.4 5985.72C11327.2 5986.54 11328.1 5986.95 11329.2 5986.95ZM11351.7 5992.01C11349.8 5992.01 11348.1 5991.61 11346.6 5990.81C11345.1 5990.02 11343.9 5988.88 11343.1 5987.4C11342.2 5985.91 11341.8 5984.18 11341.8 5982.2C11341.8 5980.24 11342.2 5978.52 11343.1 5977.04C11344 5975.53 11345.2 5974.38 11346.7 5973.58C11348.2 5972.78 11349.9 5972.39 11351.7 5972.39C11353.6 5972.39 11355.3 5972.78 11356.8 5973.58C11358.3 5974.38 11359.5 5975.53 11360.3 5977.04C11361.2 5978.52 11361.6 5980.24 11361.6 5982.2C11361.6 5984.16 11361.2 5985.89 11360.3 5987.4C11359.4 5988.88 11358.2 5990.02 11356.7 5990.81C11355.2 5991.61 11353.5 5992.01 11351.7 5992.01ZM11351.7 5986.95C11352.8 5986.95 11353.7 5986.54 11354.5 5985.72C11355.3 5984.9 11355.7 5983.73 11355.7 5982.2C11355.7 5980.67 11355.3 5979.5 11354.5 5978.68C11353.8 5977.86 11352.8 5977.45 11351.7 5977.45C11350.6 5977.45 11349.6 5977.86 11348.9 5978.68C11348.1 5979.47 11347.8 5980.65 11347.8 5982.2C11347.8 5983.73 11348.1 5984.9 11348.9 5985.72C11349.6 5986.54 11350.5 5986.95 11351.7 5986.95ZM11371.3 5966.44V5991.74H11365.4V5966.44H11371.3Z" fill="black"/>
 <path d="M11089.7 5761.06V5747.88H11119.6V5862.73H11105V5761.06H11089.7ZM11147.3 5776.79C11148 5767.05 11151.8 5759.42 11158.6 5753.92C11165.3 5748.41 11174.1 5745.66 11184.9 5745.66C11192.1 5745.66 11198.3 5746.98 11203.5 5749.63C11208.8 5752.17 11212.8 5755.66 11215.4 5760.11C11218.2 5764.56 11219.6 5769.59 11219.6 5775.2C11219.6 5781.77 11217.7 5787.43 11213.8 5792.2C11210.1 5796.96 11205.3 5800.03 11199.2 5801.41V5802.21C11206.1 5803.9 11211.6 5807.24 11215.6 5812.21C11219.6 5817.19 11221.6 5823.7 11221.6 5831.75C11221.6 5837.79 11220.2 5843.24 11217.5 5848.11C11214.7 5852.88 11210.6 5856.64 11205.1 5859.39C11199.6 5862.14 11193 5863.52 11185.2 5863.52C11174 5863.52 11164.8 5860.61 11157.6 5854.78C11150.4 5848.85 11146.4 5840.49 11145.5 5829.69H11159.5C11160.3 5836.04 11162.9 5841.23 11167.3 5845.25C11171.7 5849.28 11177.7 5851.29 11185.1 5851.29C11192.5 5851.29 11198.1 5849.38 11201.9 5845.57C11205.8 5841.65 11207.8 5836.62 11207.8 5830.48C11207.8 5822.54 11205.2 5816.82 11199.9 5813.32C11194.6 5809.83 11186.6 5808.08 11175.9 5808.08H11172.2V5796.01H11176C11185.8 5795.9 11193.1 5794.32 11198.1 5791.24C11203.1 5788.07 11205.6 5783.2 11205.6 5776.63C11205.6 5771.02 11203.7 5766.52 11200 5763.13C11196.4 5759.74 11191.2 5758.05 11184.5 5758.05C11177.9 5758.05 11172.6 5759.74 11168.6 5763.13C11164.5 5766.52 11162.2 5771.07 11161.4 5776.79H11147.3ZM11265.3 5803C11259.4 5800.67 11254.8 5797.28 11251.6 5792.83C11248.5 5788.39 11246.9 5782.98 11246.9 5776.63C11246.9 5770.91 11248.3 5765.78 11251.2 5761.22C11254 5756.56 11258.2 5752.91 11263.9 5750.26C11269.6 5747.51 11276.5 5746.13 11284.5 5746.13C11292.6 5746.13 11299.4 5747.51 11305 5750.26C11310.7 5752.91 11315 5756.56 11317.9 5761.22C11320.8 5765.78 11322.3 5770.91 11322.3 5776.63C11322.3 5782.77 11320.7 5788.17 11317.4 5792.83C11314.1 5797.39 11309.6 5800.78 11303.9 5803C11310.5 5805.01 11315.6 5808.56 11319.5 5813.64C11323.4 5818.62 11325.3 5824.66 11325.3 5831.75C11325.3 5838.63 11323.6 5844.67 11320.2 5849.86C11316.9 5854.94 11312 5858.91 11305.8 5861.77C11299.7 5864.53 11292.6 5865.9 11284.5 5865.9C11276.5 5865.9 11269.4 5864.53 11263.2 5861.77C11257.2 5858.91 11252.5 5854.94 11249.1 5849.86C11245.7 5844.67 11244 5838.63 11244 5831.75C11244 5824.66 11245.9 5818.57 11249.7 5813.48C11253.5 5808.4 11258.7 5804.91 11265.3 5803ZM11308.3 5778.38C11308.3 5771.92 11306.2 5766.94 11302 5763.45C11297.7 5759.95 11291.9 5758.2 11284.5 5758.2C11277.2 5758.2 11271.4 5759.95 11267.2 5763.45C11263 5766.94 11260.8 5771.97 11260.8 5778.54C11260.8 5784.47 11263 5789.23 11267.4 5792.83C11271.8 5796.43 11277.5 5798.23 11284.5 5798.23C11291.6 5798.23 11297.3 5796.43 11301.7 5792.83C11306.1 5789.13 11308.3 5784.31 11308.3 5778.38ZM11284.5 5809.35C11276.7 5809.35 11270.3 5811.21 11265.3 5814.91C11260.3 5818.51 11257.8 5823.97 11257.8 5831.27C11257.8 5838.05 11260.2 5843.51 11265 5847.64C11269.8 5851.77 11276.4 5853.83 11284.5 5853.83C11292.7 5853.83 11299.1 5851.77 11303.9 5847.64C11308.7 5843.51 11311 5838.05 11311 5831.27C11311 5824.18 11308.6 5818.78 11303.7 5815.07C11298.9 5811.26 11292.5 5809.35 11284.5 5809.35Z" fill="black"/>
-<rect x="10791.7" y="5538.9" width="836.431" height="584.591" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="48" style="cursor: pointer;"
+ x="10791.7" y="5538.9" width="836.431" height="584.591" fill="white"/>
 <rect x="10791.7" y="5538.9" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-<rect x="9809.73" y="5003.02" width="815.191" height="594.705" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="38" style="cursor: pointer;"
+ x="9809.73" y="5003.02" width="815.191" height="594.705" fill="white"/>
 <rect x="9809.73" y="5003.02" width="815.191" height="594.705" stroke="black" stroke-width="9.10263"/>
-<rect x="9804.55" y="5744.55" width="815.191" height="1178.29" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="38" style="cursor: pointer;"38 x="9804.55" y="5744.55" width="815.191" height="1178.29" fill="white"/>
 <rect x="9804.55" y="5744.55" width="815.191" height="1178.29" stroke="black" stroke-width="9.10263"/>
-<rect x="9809.73" y="4401.55" width="815.191" height="593.694" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="37" style="cursor: pointer;"
+ x="9809.73" y="4401.55" width="815.191" height="593.694" fill="white"/>
 <rect x="9809.73" y="4401.55" width="815.191" height="593.694" stroke="black" stroke-width="9.10263"/>
-<rect x="9809.73" y="3799.07" width="815.191" height="594.705" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="36" style="cursor: pointer;"
+ x="9809.73" y="3799.07" width="815.191" height="594.705" fill="white"/>
 <rect x="9809.73" y="3799.07" width="815.191" height="594.705" stroke="black" stroke-width="9.10263"/>
-<rect x="2104.63" y="3976.68" width="658.424" height="452.098" fill="#FFCEEF"/>
+<rect class="facility-area facility-fill" data-facility="9" style="cursor: pointer;"
+ x="2104.63" y="3976.68" width="658.424" height="452.098" fill="#FFCEEF"/>
 <rect x="2104.63" y="3976.68" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-<rect x="2104.63" y="4436.87" width="658.424" height="452.098" fill="#FFCEEF"/>
+<rect class="facility-area facility-fill" data-facility="10" style="cursor: pointer;"
+ x="2104.63" y="4436.87" width="658.424" height="452.098" fill="#FFCEEF"/>
 <rect x="2104.63" y="4436.87" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-<rect x="2104.63" y="4897.06" width="658.424" height="452.098" fill="#FFCEEF"/>
+<rect class="facility-area facility-fill" data-facility="11" style="cursor: pointer;"
+ x="2104.63" y="4897.06" width="658.424" height="452.098" fill="#FFCEEF"/>
 <rect x="2104.63" y="4897.06" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-<rect x="4295.58" y="2346.86" width="766.644" height="786.872" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="21" style="cursor: pointer;"
+ x="4295.58" y="2346.86" width="766.644" height="786.872" fill="white"/>
 <rect x="4295.58" y="2346.86" width="766.644" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect x="3496.31" y="2346.86" width="791.929" height="786.872" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="20" style="cursor: pointer;"
+ x="3496.31" y="2346.86" width="791.929" height="786.872" fill="white"/>
 <rect x="3496.31" y="2346.86" width="791.929" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect x="3092.6" y="1335.66" width="989.153" height="786.872" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="14" style="cursor: pointer;"
+ x="3092.6" y="1335.66" width="989.153" height="786.872" fill="white"/>
 <rect x="3092.6" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect x="2096.56" y="1335.66" width="989.153" height="786.872" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="13" style="cursor: pointer;"
+ x="2096.56" y="1335.66" width="989.153" height="786.872" fill="white"/>
 <rect x="2096.56" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect class="facility-area facility-fill" data-facility="1" x="1100.52" y="1335.66" width="989.153" height="786.872" fill="black" style="cursor: pointer;"/>
+<rect class="facility-area facility-fill" data-facility="12" x="1100.52" y="1335.66" width="989.153" height="786.872" fill="white" style="cursor: pointer;"/>
 <rect x="1100.52" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263"/>
 <rect x="5897.61" y="3360.58" width="1116.59" height="672.583" fill="white"/>
 <rect x="5897.61" y="3360.58" width="1116.59" height="672.583" stroke="black" stroke-width="8.09123"/>
@@ -114,7 +149,8 @@
 <rect x="7019.86" y="3360.58" width="1116.59" height="672.583" stroke="black" stroke-width="8.09123"/>
 <rect x="3350.47" y="3515.99" width="246.783" height="412.653" fill="white"/>
 <rect x="3350.47" y="3515.99" width="246.783" height="412.653" stroke="black" stroke-width="8.09123"/>
-<rect x="2956.36" y="3936.32" width="641.23" height="1578.8" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="0" style="cursor: pointer;"
+ x="2956.36" y="3936.32" width="641.23" height="1578.8" fill="white"/>
 <rect x="2956.36" y="3936.32" width="641.23" height="1578.8" stroke="black" stroke-width="9.10263"/>
 <rect x="3106.24" y="3515.99" width="236.668" height="412.653" fill="white"/>
 <rect x="3106.24" y="3515.99" width="236.668" height="412.653" stroke="black" stroke-width="8.09123"/>
@@ -122,11 +158,13 @@
 <rect x="7021.38" y="1956.31" width="410.63" height="594.705" stroke="black" stroke-width="11.1254"/>
 <rect x="7020.37" y="2559.8" width="412.653" height="596.728" fill="white"/>
 <rect x="7020.37" y="2559.8" width="412.653" height="596.728" stroke="black" stroke-width="9.10263"/>
-<rect x="2744.45" y="2307.49" width="527.953" height="645.276" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="0" style="cursor: pointer;"
+ x="2744.45" y="2307.49" width="527.953" height="645.276" fill="white"/>
 <rect x="2744.45" y="2307.49" width="527.953" height="645.276" stroke="black" stroke-width="1.0114"/>
 <rect x="2104.63" y="2311.54" width="636.173" height="992.187" fill="white"/>
 <rect x="2104.63" y="2311.54" width="636.173" height="992.187" stroke="black" stroke-width="9.10263"/>
-<rect x="2744.45" y="2952.35" width="527.953" height="353.991" fill="white"/>
+<rect class="facility-area facility-fill" data-facility="0" style="cursor: pointer;"
+ x="2744.45" y="2952.35" width="527.953" height="353.991" fill="white"/>
 <rect x="2744.45" y="2952.35" width="527.953" height="353.991" stroke="black" stroke-width="1.0114"/>
 <mask id="path-66-inside-3_1269_8984" fill="white">
 <path d="M10627.6 3356.53V3794.52H9805.18V4035.71H8138.01V3356.53H10627.6Z"/>
@@ -139,7 +177,7 @@
 <rect x="10889.5" y="6127.24" width="742.37" height="429.847" stroke="black" stroke-width="1.0114"/>
 <rect x="9805.68" y="5601.46" width="783.838" height="137.551" fill="white"/>
 <rect x="9805.68" y="5601.46" width="783.838" height="137.551" stroke="black" stroke-width="1.0114"/>
-<rect class="facility-area facility fill" data-facility="0" x="7498.58" y="1397.13" width="3147.05" height="1735.48" fill="#ff0000" fill-opacity="0.8" stroke="black" stroke-width="14.2395" style="cursor: pointer;"/>
+<rect class="facility-area facility fill" data-facility="0" x="7498.58" y="1397.13" width="3147.05" height="1735.48" fill="white" fill-opacity="0.8" stroke="black" stroke-width="14.2395" style="cursor: pointer;"/>
 <line x1="9089.12" y1="1402.49" x2="9089.12" y2="3139.72" stroke="black" stroke-width="15.8859"/>
 <path d="M7509.03 1521.63H8067.87C8263.61 1609.01 8500.76 1860.34 8509.84 2248.41C8518.92 2636.48 8231.08 2908.62 8086.03 2996.18H7511.87" stroke="black" stroke-width="20.4247"/>
 <mask id="path-74-inside-4_1269_8984" fill="white">
@@ -251,547 +289,6 @@
     </div>
 </div>
 
-<style>
-/* SVG Hover Effects */
-.facility-area:hover .facility-fill {
-    fill: #4ade80 !important;
-    opacity: 0.8 !important;
-}
 
-.facility-area:hover .facility-stroke {
-    stroke: #22c55e !important;
-    stroke-width: 15px !important;
-}
 
-.facility-area {
-    transition: all 0.3s ease;
-}
 
-.facility-area:hover {
-    filter: drop-shadow(0 0 20px rgba(74, 222, 128, 0.6));
-}
-
-/* Smooth tooltip animation */
-#facilityTooltip {
-    animation: tooltipFadeIn 0.2s ease-out;
-}
-
-@keyframes tooltipFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* SVG Pan/Zoom cursor */
-#svgMapContainer.panning {
-    cursor: grabbing;
-}
-
-#svgMapContainer.pannable {
-    cursor: grab;
-}
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const svg = document.getElementById('interactiveMap');
-    const tooltip = document.getElementById('facilityTooltip');
-    const facilityAreas = document.querySelectorAll('.facility-area');
-    const svgContainer = document.getElementById('svgMapContainer');
-    const zoomInBtn = document.getElementById('zoomIn');
-    const zoomOutBtn = document.getElementById('zoomOut');
-    const resetViewBtn = document.getElementById('resetView');
-
-    // Facility data matching your existing facility system
-    const facilityMapData = [
-    // 0
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 115)',
-        description: 'Dedicated classroom for junior high school students, equipped with modern learning tools and comfortable seating arrangements.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-115.jpg'
-    },
-    // 1
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 116)',
-        description: 'Spacious classroom designed for interactive junior high school education with multimedia capabilities.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-116.jpg'
-    },
-    // 2
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 117)',
-        description: 'Well-lit classroom environment fostering collaborative learning for junior high school students.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-117.jpg'
-    },
-    // 3
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 118)',
-        description: 'Modern classroom space with ergonomic furniture and advanced teaching aids for junior high school.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-118.jpg'
-    },
-    // 4
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 119)',
-        description: 'Comfortable learning environment equipped with essential educational resources for junior high students.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-119.jpg'
-    },
-    // 5
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 125)',
-        description: 'Versatile classroom designed to accommodate various teaching methods and learning styles.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-125.jpg'
-    },
-    // 6
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 124)',
-        description: 'Bright and welcoming classroom space optimized for student engagement and academic success.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-124.jpg'
-    },
-    // 7
-    {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 123)',
-        description: 'Well-equipped educational space promoting active learning and student participation.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-123.jpg'
-    },
-    // 8
-    {
-        name: 'PRE OFFICE (Room 109)',
-        description: 'Administrative support office providing assistance and coordination for school operations.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-109.jpg'
-    },
-    // 9
-    {
-        name: 'ICT OFFICE (Room 108)',
-        description: 'Information and Communication Technology hub managing digital infrastructure and technical support.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-108.jpg'
-    },
-    // 10
-    {
-        name: 'OFFICE (Room 107)',
-        description: 'General administrative office space for staff and faculty coordination.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-107.jpg'
-    },
-    // 11
-    {
-        name: 'PRES OFFICE (Room 106)',
-        description: 'Presidential office serving as the central administrative command center.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-106.jpg'
-    },
-    // 12
-    {
-        name: 'FACILITY VENUE (Room 101)',
-        description: 'Multi-purpose venue suitable for events, gatherings, and special school activities.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-101.jpg'
-    },
-    // 13
-    {
-        name: 'OFFICE VENUE (Room 113)',
-        description: 'Professional office space for administrative meetings and consultations.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-113.jpg'
-    },
-    // 14
-    {
-        name: 'COMFORT (Room 114)',
-        description: 'Comfort room facilities maintained to high hygiene standards for student and staff use.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-114.jpg'
-    },
-    // 15
-    {
-        name: 'SENIOR HIGH SCHOOL CLASSROOM (Room 120)',
-        description: 'Advanced classroom equipped for senior high school academic programs and specialized subjects.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-120.jpg'
-    },
-    // 16
-    {
-        name: 'ACCOUNTING OFFICE (Room 102)',
-        description: 'Finance and accounting department managing school fiscal operations and budgeting.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-102.jpg'
-    },
-    // 17
-    {
-        name: 'FACULTY VENUE (Room 102)',
-        description: 'Dedicated space for faculty meetings, collaboration, and professional development.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/faculty-102.jpg'
-    },
-    // 18
-    {
-        name: 'STAFF VENUE (Room 102)',
-        description: 'Staff lounge and work area providing a comfortable environment for school personnel.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/staff-102.jpg'
-    },
-    // 19
-    {
-        name: 'FACULTY VENUE (Room 102 - Hallway)',
-        description: 'Additional faculty gathering space facilitating communication and teamwork.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/faculty-hallway.jpg'
-    },
-    // 20
-    {
-        name: 'COMPUTER LABORATORY (Room 127)',
-        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-127.jpg'
-    },
-    // 21
-    {
-        name: 'OFFICE (Room 126)',
-        description: 'Administrative office providing support services and student assistance.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-126.jpg'
-    },
-    // 22
-    {
-        name: 'FACILITY VENUE (Room 128)',
-        description: 'Flexible space accommodating various educational activities and programs.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-128.jpg'
-    },
-    // 23
-    {
-        name: 'FACILITY VENUE (Room 135)',
-        description: 'Versatile room designed for workshops, seminars, and group activities.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-135.jpg'
-    },
-    // 24
-    {
-        name: 'ESAT FACILITY (Room 122)',
-        description: 'Specialized facility for ESAT programs and related educational activities.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-122.jpg'
-    },
-    // 25
-    {
-        name: 'CLINIC ESPACIO (Room 137)',
-        description: 'Health and wellness center providing medical care and first aid services to students and staff.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-137.jpg'
-    },
-    // 26
-    {
-        name: 'CANTEEN',
-        description: 'Modern dining facility offering nutritious meals and refreshments in a comfortable environment.',
-        location: 'Main Building, Central Area',
-        image: '/images/facilities-section/canteen.png'
-    },
-    // 27
-    {
-        name: 'FACILITY VENUE (Room 129)',
-        description: 'Additional multi-purpose space for diverse educational and extracurricular uses.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-129.jpg'
-    },
-    // 28
-    {
-        name: 'FACILITY VENUE (Room 134)',
-        description: 'Dedicated venue for special projects and collaborative learning initiatives.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-134.jpg'
-    },
-    // 29
-    {
-        name: 'RESTROOM (Room 135)',
-        description: 'Clean and well-maintained restroom facilities ensuring student comfort and hygiene.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/restroom-135.jpg'
-    },
-    // 30
-    {
-        name: 'FACILITY VENUE (Room 130)',
-        description: 'Functional space supporting various academic and administrative purposes.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-130.jpg'
-    },
-    // 31
-    {
-        name: 'FACILITY VENUE (Room 133)',
-        description: 'Adaptable room for student activities, meetings, and educational programs.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-133.jpg'
-    },
-    // 32
-    {
-        name: 'RESTROOM',
-        description: 'Additional restroom facilities strategically located for convenient access.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/restroom.jpg'
-    },
-    // 33
-    {
-        name: 'FACILITY VENUE (Room 131)',
-        description: 'Multipurpose area designed to accommodate changing educational needs.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-131.jpg'
-    },
-    // 34
-    {
-        name: 'FACILITY VENUE (Room 132)',
-        description: 'Flexible learning space equipped for various teaching methodologies.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-132.jpg'
-    },
-    // 35
-    {
-        name: 'RESTROOM',
-        description: 'Well-maintained sanitary facilities with modern fixtures and amenities.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/restroom-2.jpg'
-    },
-    // 36
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 148)',
-        description: 'Specialized classroom for senior high school programs with advanced learning resources.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-148.jpg'
-    },
-    // 37
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 147)',
-        description: 'Modern classroom environment supporting senior high school academic excellence.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-147.jpg'
-    },
-    // 38
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 146)',
-        description: 'Well-equipped space for senior high school students pursuing specialized tracks.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-146.jpg'
-    },
-    // 39
-    {
-        name: 'STORAGE',
-        description: 'Secure storage area for school supplies, equipment, and educational materials.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/storage.jpg'
-    },
-    // 40
-    {
-        name: 'FACULTY & STORAGE (Room 146)',
-        description: 'Combined faculty workspace and storage facility for efficient resource management.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/faculty-storage-146.jpg'
-    },
-    // 41
-    {
-        name: 'RESTROOM (East Wing)',
-        description: 'Conveniently located restroom facilities serving the east wing area.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/restroom-east.jpg'
-    },
-    // 42
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 1',
-        description: 'Dedicated senior high school classroom with modern educational technology.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-1.jpg'
-    },
-    // 43
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 2',
-        description: 'Additional senior high school classroom promoting interactive learning.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-2.jpg'
-    },
-    // 44
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 3',
-        description: 'Comfortable classroom space designed for senior high school academic programs.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-3.jpg'
-    },
-    // 45
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 4',
-        description: 'Modern learning environment equipped for specialized senior high school subjects.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-4.jpg'
-    },
-    // 46
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 5',
-        description: 'Well-appointed classroom facilitating quality education for senior high students.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-5.jpg'
-    },
-    // 47
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 6',
-        description: 'Spacious classroom providing an optimal learning atmosphere for senior high school.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-6.jpg'
-    },
-    // 48
-    {
-        name: 'RESTROOM (Room 138 Area)',
-        description: 'Accessible restroom facilities maintaining high standards of cleanliness.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/restroom-138.jpg'
-    },
-    // 49
-    {
-        name: 'FACILITY UNDER CONSTRUCTION',
-        description: 'New facility currently under development to expand educational capabilities and student services.',
-        location: 'South Area',
-        image: '/images/facilities/under-construction.jpg'
-    }
-];
-
-    // Pan and Zoom functionality
-    let isPanning = false;
-    let startPoint = { x: 0, y: 0 };
-    let currentTransform = { x: 0, y: 0, scale: 1 };
-    const minScale = 0.5;
-    const maxScale = 3;
-
-    function updateTransform() {
-        svg.style.transform = `translate(${currentTransform.x}px, ${currentTransform.y}px) scale(${currentTransform.scale})`;
-    }
-
-    // Mouse pan
-    svgContainer.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.facility-area')) return;
-        isPanning = true;
-        startPoint = { x: e.clientX - currentTransform.x, y: e.clientY - currentTransform.y };
-        svgContainer.classList.add('panning');
-    });
-
-    document.addEventListener('mousemove', (e) => {
-        if (!isPanning) return;
-        e.preventDefault();
-        currentTransform.x = e.clientX - startPoint.x;
-        currentTransform.y = e.clientY - startPoint.y;
-        updateTransform();
-    });
-
-    document.addEventListener('mouseup', () => {
-        isPanning = false;
-        svgContainer.classList.remove('panning');
-    });
-
-    svgContainer.addEventListener('mouseleave', () => {
-        if (!isPanning) {
-            svgContainer.classList.add('pannable');
-        }
-    });
-
-    // Zoom controls
-    zoomInBtn.addEventListener('click', () => {
-        if (currentTransform.scale < maxScale) {
-            currentTransform.scale = Math.min(currentTransform.scale * 1.2, maxScale);
-            updateTransform();
-        }
-    });
-
-    zoomOutBtn.addEventListener('click', () => {
-        if (currentTransform.scale > minScale) {
-            currentTransform.scale = Math.max(currentTransform.scale / 1.2, minScale);
-            updateTransform();
-        }
-    });
-
-    resetViewBtn.addEventListener('click', () => {
-        currentTransform = { x: 0, y: 0, scale: 1 };
-        updateTransform();
-    });
-
-    // Mouse wheel zoom
-    svgContainer.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const delta = e.deltaY > 0 ? 0.9 : 1.1;
-        const newScale = currentTransform.scale * delta;
-
-        if (newScale >= minScale && newScale <= maxScale) {
-            const rect = svgContainer.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            currentTransform.x = x - (x - currentTransform.x) * delta;
-            currentTransform.y = y - (y - currentTransform.y) * delta;
-            currentTransform.scale = newScale;
-            updateTransform();
-        }
-    });
-
-    // Tooltip functionality
-    facilityAreas.forEach((area, index) => {
-        const facilityIndex = parseInt(area.getAttribute('data-facility'));
-        const facilityData = facilityMapData[facilityIndex];
-
-        area.addEventListener('mouseenter', (e) => {
-            const tooltipTitle = document.getElementById('tooltipTitle');
-            const tooltipImage = document.getElementById('tooltipImage');
-            const tooltipDescription = document.getElementById('tooltipDescription');
-            const tooltipLocation = document.getElementById('tooltipLocation');
-
-            tooltipTitle.textContent = facilityData.name;
-            tooltipImage.src = facilityData.image;
-            tooltipImage.alt = facilityData.name;
-            tooltipDescription.textContent = facilityData.description;
-            tooltipLocation.textContent = facilityData.location;
-
-            tooltip.classList.remove('hidden');
-        });
-
-        area.addEventListener('mousemove', (e) => {
-            const tooltipRect = tooltip.getBoundingClientRect();
-            let left = e.clientX + 20;
-            let top = e.clientY - tooltipRect.height / 2;
-
-            // Keep tooltip within viewport
-            if (left + tooltipRect.width > window.innerWidth) {
-                left = e.clientX - tooltipRect.width - 20;
-            }
-            if (top < 0) {
-                top = 10;
-            }
-            if (top + tooltipRect.height > window.innerHeight) {
-                top = window.innerHeight - tooltipRect.height - 10;
-            }
-
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${top}px`;
-        });
-
-        area.addEventListener('mouseleave', () => {
-            tooltip.classList.add('hidden');
-        });
-
-        // Click to view facility details (integrates with your existing facility system)
-        area.addEventListener('click', () => {
-            if (window.changeFacility) {
-                window.changeFacility(facilityIndex);
-                // Close modal if in modal
-                const mapModal = document.getElementById('mapModal');
-                if (mapModal && !mapModal.classList.contains('hidden')) {
-                    closeMapModal();
-                }
-            }
-        });
-    });
-});
-</script>
