@@ -10,4 +10,8 @@ class HomePageController extends Controller
         return view('landingpage');
     }
 
+    public function try() {
+        return view('try');
+    }
+
 }
