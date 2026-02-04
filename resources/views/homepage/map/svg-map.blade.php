@@ -141,8 +141,13 @@
 <rect class="facility-area facility-fill" data-facility="13" style="cursor: pointer;"
  x="2096.56" y="1335.66" width="989.153" height="786.872" fill="white"/>
 <rect x="2096.56" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263"/>
-<rect class="facility-area facility-fill" data-facility="12" x="1100.52" y="1335.66" width="989.153" height="786.872" fill="white" style="cursor: pointer;"/>
-<rect x="1100.52" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263"/>
+<g class="facility-area facility-fill" data-facility="12" style="cursor: pointer;">
+  <rect x="1100.52" y="1335.66" width="989.153" height="786.872" fill="white"/>
+  <rect x="1100.52" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263" fill="none"/>
+  <text x="1595.0965" y="1729.096" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" opacity="0.5" fill="black">Room 1</text>
+  <text x="1595.0965" y="1870" text-anchor="middle" font-size="48px" font-weight="600" fill="black">
+FACILITY VENUE</text>
+</g>
 <rect x="5897.61" y="3360.58" width="1116.59" height="672.583" fill="white"/>
 <rect x="5897.61" y="3360.58" width="1116.59" height="672.583" stroke="black" stroke-width="8.09123"/>
 <rect x="7019.86" y="3360.58" width="1116.59" height="672.583" fill="white"/>
