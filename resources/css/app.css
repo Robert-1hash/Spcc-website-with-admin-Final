@@ -69,12 +69,34 @@ body, html {
 .header.header{
     font-family: "judson", serif;
     font-weight: 500;
-    font-size: 60px;
     color: white;
     letter-spacing: -0.025em;
-
 }
 
+/* Responsive font sizes for header */
+@media (max-width: 640px) {
+    .header.header {
+        font-size: 24px; /* Small mobile */
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .header.header {
+        font-size: 32px; /* Large mobile / small tablet */
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header.header {
+        font-size: 42px; /* Tablet */
+    }
+}
+
+@media (min-width: 1025px) {
+    .header.header {
+        font-size: 60px; /* Desktop */
+    }
+}
 
 .font-judson {
     font-family: 'Judson', serif;

@@ -35,13 +35,13 @@
 
                 {{-- Content --}}
                 <div class="flex flex-col items-center lg:items-start relative z-10">
-                    <p class="text-center lg:text-left text-[10px] md:text-[5px] lg:text-[15px] text-gray-800 mb-4 md:mb-6 px-4 lg:px-0 ml-0 lg:ml-0">
+                    <p class="text-center lg:text-left text-[10px] md:text-[5px] lg:text-[15px] text-gray-800 mb-4 md:mb-6 px-4 lg:px-0 ml-23 lg:ml-30">
                         Excellence From Basic Education to College
                     </p>
 
-                    <div class="grid grid-cols-2 gap-2 md:gap-4 mb-6 w-full pl-16 pr-2 sm:px-4 max-w-lg lg:max-w-none">
+                    <div class="grid grid-cols-2 gap-2 md:gap-4 mb-6 w-full pl-25 pr-2 sm:px-4 max-w-lg lg:max-w-none">
                         {{-- Card 1 --}}
-                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-2 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
+                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-6 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
                                     border border-gray-100 hover:shadow-xl transition-all duration-300">
                             <div class="flex flex-col items-center text-center space-y-1 md:space-y-3">
                                 <div class="w-8 h-8 md:w-12 md:h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center">
@@ -58,7 +58,7 @@
                         </div>
 
                         {{-- Card 2 --}}
-                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-2 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
+                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-6 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
                                     border border-gray-100 hover:shadow-xl transition-all duration-300">
                             <div class="flex flex-col items-center text-center space-y-1 md:space-y-3">
                                 <div class="w-8 h-8 md:w-12 md:h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center">
@@ -75,7 +75,7 @@
                         </div>
 
                         {{-- Card 3 --}}
-                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-2 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
+                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-6 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
                                     border border-gray-100 hover:shadow-xl transition-all duration-300">
                             <div class="flex flex-col items-center text-center space-y-1 md:space-y-3">
                                 <div class="w-8 h-8 md:w-12 md:h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center">
@@ -92,7 +92,7 @@
                         </div>
 
                         {{-- Card 4 --}}
-                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-2 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
+                        <div class="bg-white rounded-lg md:rounded-2xl shadow-md md:shadow-lg p-6 md:p-6 lg:p-8 min-h-[120px] md:min-h-[180px]
                                     border border-gray-100 hover:shadow-xl transition-all duration-300">
                             <div class="flex flex-col items-center text-center space-y-1 md:space-y-3">
                                 <div class="w-8 h-8 md:w-12 md:h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center">
@@ -111,7 +111,7 @@
 
                     {{-- Apply Now Button - Hidden on mobile as per image --}}
                     <div class="hidden lg:flex justify-center w-full">
-                        <a href="#"
+                        <a href="https://registration.spcc.edu.ph"
                            class="inline-block px-10 py-3 bg-white text-[#0A1F54] border-2 border-[#0A1F54]
                                   rounded-lg font-semibold text-lg hover:bg-[#0A1F54] hover:text-white
                                   transition-colors duration-300 shadow-md">
