@@ -11,99 +11,68 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Bachelor of Science in Tourism Management (BSHM)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Bachelor of Science in Tourism Management (BSTM)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="BSTM Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-24">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             “Explore the world, shape your future”
+             </p>
             </div>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                The BSTM program (Bachelor of Science in Tourism Management) makes strategic, travel-oriented leadership degrees available to those seeking to manage the world’s most iconic destinations. It aspires to create the future group of travel entrepreneurs, tourism planners, and airline executives. The foundational concepts of sustainable tourism, destination marketing, and global travel operations are covered.
-            </p>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-base md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Flexibility</li>
+                <li>• Can-do Attitude</li>
+                <li>• Public Speaking</li>
+                <li>• Network Skills</li>
+                <li>• Sales Skills</li>
+                <li>• A Strong Work Ethics</li>
+                <li>• With Attention to Detail</li>
+                <li>• Excellent Communication Skills</li>
+                <li>• Strategy and Innovation Skills</li>
+                <li>• Sales and Customer Service Skills</li>
+                <li>• Research and Resourcefulness</li>
+                <li>• Empathy and Emotional Intelligence</li>
+                <li>• Planning, Organizing and Time Management</li>
+                <li>• Ability to Maintain Professionalism at All Time</li>
+                <li>• Being able to relate to people from different cultures and Backgrounds</li>
+            </ul>
+        </div>
 
-                <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Specific Profession:</h2>
-                <ul class="text-sm text-black space-y-1">
-                    <li>• Hotel Manager</li>
-                    <li>• Front Office Manager</li>
-                    <li>• Housekeeping Manager</li>
-                    <li>• Food and Beverage Manager</li>
-                    <li>• Guest Relations Manager</li>
-                    <li>• Rooms Division Manager</li>
-                    <li>• Resort Manager</li>
-                    <li>• Event Coordinator</li>
-                    <li>• Hospitality Consultant</li>
-                    <li>• Restaurant Manager</li>
-                    <li>• Catering Manager</li>
-                    <li>• Hotel Operations Supervisor</li>
-                </ul>
-            </div>
-
-            <div>
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 tracking-wide">
-                            1st Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Introduction to Hospitality Management</li>
-                            <li>• Basic Food Production</li>
-                            <li>• Basic Food and Beverage Service</li>
-                            <li>• Fundamentals of Accounting</li>
-                            <li>• Housekeeping Operations</li>
-                            <li>• Front Office Operations</li>
-                            <li>• Kitchen Essentials and Basic Food Preparation</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                            2nd Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Accommodation Management</li>
-                            <li>• Food and Beverage Management</li>
-                            <li>• Culinary Arts and Menu Planning</li>
-                            <li>• Restaurant Management</li>
-                            <li>• Hospitality Marketing</li>
-                            <li>• Cost Control in Hospitality</li>
-                            <li>• Bar and Beverage Management</li>
-                            <li>• Events Management</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                            3rd Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Hotel and Restaurant Laws</li>
-                            <li>• Facilities Planning and Management</li>
-                            <li>• Hospitality Financial Management</li>
-                            <li>• Quality Service Management in Tourism and Hospitality</li>
-                            <li>• Entrepreneurship in Tourism and Hospitality</li>
-                            <li>• Strategic Management in Tourism and Hospitality</li>
-                            <li>• Risk Management and Travel Insurance</li>
-                            <li>• Practicum (480 hours)</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                            4th Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Rooms Division Management</li>
-                            <li>• Global Perspective in Hospitality Management</li>
-                            <li>• Research in Hospitality</li>
-                            <li>• Foreign Language 1 & 2</li>
-                            <li>• Internship/On-the-Job Training</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-base md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Tourism Center Director</li>
+                <li>• Tour Guide Local & International</li>
+                <li>• Tourism & Hospitality Management</li>
+                <li>• Travel and Promotion</li>
+                <li>• Travel Agency Proprietor</li>
+                <li>• Package Tour Coordinator</li>
+                <li>• Product Development Management</li>
+                <li>• Business Analyst</li>
+                <li>• Customer Service Quality Director</li>
+                <li>• Front Desk Concierge</li>
+                <li>• Reservations Agent</li>
+                <li>• Reservations Management</li>
+                <li>• Memorial Service Attendant</li>
+                <li>• Events Management Coordinator</li>
+                <li>• Ground Transportation Specialist</li>
+                <li>• Hotel Manager</li>
+                <li>• Front Office Manager</li>
+                <li>• Communication Specialist</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -176,25 +145,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

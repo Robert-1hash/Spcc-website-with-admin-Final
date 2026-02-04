@@ -11,70 +11,78 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Kinder 1 & Kinder 2
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Nursery & Kinder
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
-            </div>
+        <!-- Banner Image -->
+        <div class="mb-6 md:mb-8">
+            <img src="/images/academic-dropdown/preschool.png" alt="Preschool Students" class="w-full h-auto object-cover rounded">
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                Bridge year between preschool and formal schooling, emphasizing literacy foundations, number sense, and school readiness. Children develop ability to follow instructions, work independently, and engage in structured learning activities.
-            </p>
+        <!-- Content Section -->
+        <div>
+            <div class="grid grid-cols-1 gap-6 text-base md:text-lg">
+                <!-- Why Take Early Childhood Education -->
+                <div>
+                    <h2 class="text-lg md:text-xl font-bold text-black mb-4 md:mb-5">
+                        Why take the Early Childhood Education?
+                    </h2>
+                    <ul class="space-y-2 md:space-y-3 text-black ml-4 md:ml-10 leading-relaxed">
+                        <li>• Ensures gradual learning progression for young learners.</li>
+                        <li>• Prepares students for the structured environment of Grade 1.</li>
+                        <li>• It lays the foundation for a child's lifelong learning, social skills and overall development.</li>
+                    </ul>
+                </div>
 
-            <div>
-
-
-                <div class="grid grid-cols-1 gap-6 text-sm">
-
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-                            <ul class="space-y-1 text-black">
-                                <li>• Emergent Literacy – Letter-sound correspondence, simple word recognition, writing name</li>
-                                <li>• Early Numeracy – Number recognition 1-20, basic addition/subtraction concepts, measurement</li>
-                                <li>• Science Exploration – Nature observation, basic experiments, five senses</li>
-                                <li>• Creative Expression – Arts and crafts, dramatic play, music appreciation</li>
-                                <li>• Physical Education – Organized games, basic sports skills, dance</li>
-                                <li>• Social Studies Basics – Family, community helpers, cultural awareness</li>
-                                <li>• Technology Introduction – Basic computer navigation, educational apps</li>
-                            </ul>
-                    </div>
+                <!-- Age Requirements -->
+                <div class="font-poppins mt-4 md:mt-5">
+                    <p class="mb-6 md:mb-10 leading-relaxed">
+                        Check out the age requirements for Nursery and Kinder enrollment at SPCC Caloocan.
+                    </p>
+                    <ul class="space-y-2 md:space-y-3 text-black ml-4 md:ml-0">
+                        <li>• <span class="font-bold">Nursery</span> - Must be 4 years old by September 30 of the school year.</li>
+                        <li>• <span class="font-bold">Kinder</span> - Must be 5 years old by September 30 of the school year.</li>
+                    </ul>
                 </div>
             </div>
+        </div>
 
-        @php
-        $enrollmentFaqs = [
-            [
-                'title' => 'What documents do I need for enrollment?',
-                'answer' => 'You need a filled-up application form, report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'
-            ],
-            [
-                'title' => 'When is the enrollment period?',
-                'answer' => 'Enrollment period typically runs from March to June for the upcoming school year. Please check our announcements for specific dates.'
-            ],
-            [
-                'title' => 'Can I enroll online?',
-                'answer' => 'Yes! You can register online through our enrollment portal. After registration, you will need to submit the required documents.'
-            ],
-            [
-                'title' => 'What are the payment options?',
-                'answer' => 'We accept cash, check, and online payments. Installment plans are also available for qualified students.'
-            ],
-            [
-                'title' => 'How do I know if I am accepted?',
-                'answer' => 'You will receive an email confirmation and acceptance letter within 3-5 business days after submitting your complete requirements.'
-            ]
-        ];
-        @endphp
+    {{-- FAQ Section - Separate Container --}}
+    <div class="faq-container px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            @php
+            $enrollmentFaqs = [
+                [
+                    'title' => 'What documents do I need for enrollment?',
+                    'answer' => 'You need a filled-up application form, report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'
+                ],
+                [
+                    'title' => 'When is the enrollment period?',
+                    'answer' => 'Enrollment period typically runs from March to June for the upcoming school year. Please check our announcements for specific dates.'
+                ],
+                [
+                    'title' => 'Can I enroll online?',
+                    'answer' => 'Yes! You can register online through our enrollment portal. After registration, you will need to submit the required documents.'
+                ],
+                [
+                    'title' => 'What are the payment options?',
+                    'answer' => 'We accept cash, check, and online payments. Installment plans are also available for qualified students.'
+                ],
+                [
+                    'title' => 'How do I know if I am accepted?',
+                    'answer' => 'You will receive an email confirmation and acceptance letter within 3-5 business days after submitting your complete requirements.'
+                ]
+            ];
+            @endphp
 
-        <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
-            Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
-        </x-faq-section>
+            <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
+                Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
+            </x-faq-section>
+        </div>
+    </div>
     </div>
 
 <script>

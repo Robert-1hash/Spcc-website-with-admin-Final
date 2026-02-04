@@ -11,83 +11,54 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Junior High School
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Junior High School
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
-            </div>
+        <!-- Header with Image - White Background -->
+        <div class="bg-white mb-6 md:mb-8">
+            <img src="/images/academic-dropdown/juniorhigh.png" alt="Junior High School Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                Formal introduction to structured academic learning with focus on foundational literacy and numeracy. Students transition from play-based to curriculum-based education while developing study habits and classroom behavior.
+        <!-- ESC Voucher Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Be an ESC Voucher Holder</h2>
+            <p class="text-base md:text-base text-black leading-relaxed">
+                SPCC is a proud Education Service Contracting (ESC) participating school. Incoming Grade 7 students from public elementary schools can automatically qualify for the ESC voucher program, which helps cover tuition fees. Transferees from private ESC schools are also welcome with their ESC certificates!
             </p>
+        </div>
 
-            <div>
+        <!-- Education 6.0 Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Education 6.0</h2>
+            <p class="text-base md:text-base text-black font-semibold mb-2">Integrating Technology in the Learning Process</p>
+            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Provides a Competent, Rigorous, & Relevant Curriculum</li>
+                <li>• Enhances Critical Thinking & Problem Solving</li>
+                <li>• Creates Inclusive & Safe Environment</li>
+                <li>• Links Digital Knowledge to Social & Emotional Skills</li>
+            </ul>
+        </div>
 
-                <div class="grid grid-cols-1 gap-8 text-sm">
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 7</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• English 7 – World literature, essay writing, grammar refinement, research fundamentals</li>
-                            <li>• Mathematics 7 – Algebra I, integers, equations, inequalities, rational numbers</li>
-                            <li>• Science 7 – Integrated science (Biology focus), scientific investigation, experimental design</li>
-                            <li>• Filipino 7 – Panitikan ng Pilipinas, advanced grammar, sanaysay writing</li>
-                            <li>• Araling Panlipunan 7 – Asian studies, Philippine geography and culture</li>
-                            <li>• MAPEH 7 – Music theory, Philippine arts, team sports, health and nutrition</li>
-                            <li>• TLE 7 – Exploratory courses (Home Economics, Agri-Fishery Arts, Industrial Arts, ICT)</li>
-                            <li>• Edukasyon sa Pagpapakatao (EsP) – Values and character formation</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 8</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• English 8 – American and British literature, persuasive writing, speech delivery</li>
-                            <li>• Mathematics 8 – Algebra and geometry, functions, logical reasoning, problem-solving</li>
-                            <li>• Science 8 – Integrated science (Chemistry and Physics focus), matter, forces, energy</li>
-                            <li>• Filipino 8 – Modern Filipino literature, media studies, critical analysis</li>
-                            <li>• Araling Panlipunan 8 – Philippine history and government, citizenship education</li>
-                            <li>• MAPEH 8 – World music, global arts, individual and dual sports, adolescent health</li>
-                            <li>• TLE 8 – Continued exploratory with deeper focus, entrepreneurship basics</li>
-                            <li>• Edukasyon sa Pagpapakatao (EsP) – Ethical decision-making, social awareness</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 9</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• English 9 – World literature, academic writing, literary criticism, debate</li>
-                            <li>• Mathematics 9 – Advanced algebra, trigonometry, statistics, analytical geometry</li>
-                            <li>• Science 9 – Integrated science (Earth science and Biology), research methodology</li>
-                            <li>• Filipino 9 – Contemporary literature, investigative journalism, documentary analysis</li>
-                            <li>• Araling Panlipunan 9 – Economics, global studies, international relations</li>
-                            <li>• MAPEH 9 – Contemporary arts, lifestyle sports, community health, wellness</li>
-                            <li>• TLE 9 – Specialization in chosen strand (Computer Programming, Cookery, Caregiving, etc.)</li>
-                            <li>• Edukasyon sa Pagpapakatao (EsP) – Leadership, global citizenship, career readiness</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 10</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• English 10 – Anglo-American literature, research paper writing, formal presentations, media literacy</li>
-                            <li>• Mathematics 10 – Advanced algebra, trigonometry, consumer mathematics, data analysis</li>
-                            <li>• Science 10 – Integrated science (comprehensive review), research defense, scientific communication</li>
-                            <li>• Filipino 10 – 21st-century Filipino literature, thesis writing, cultural criticism</li>
-                            <li>• Araling Panlipunan 10 – Philippine issues and challenges, civic engagement, contemporary history</li>
-                            <li>• MAPEH 10 – Festival arts, recreational activities, community health programs, fitness planning</li>
-                            <li>• TLE 10 – Advanced specialization with National Certification (NC) level preparation</li>
-                            <li>• Edukasyon sa Pagpapakatao (EsP) – Life planning, professional ethics, Filipino identity</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- Requirements for Enrollment Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Requirements for Enrollment:</h2>
+            <p class="text-sm md:text-base text-black mb-2">To ensure a smooth admission process, kindly prepare the following:</p>
+            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• PSA Birth Certificate (Photocopy)</li>
+                <li>• Original Report Card with LRN (4th Quarter)</li>
+                <li>• Form 137</li>
+                <li>• Good Moral Certificate</li>
+                <li>• Diploma (For Incoming Grade 7)</li>
+                <li>• ESC Certificate (For Transferees with ESC from Previous School)</li>
+                <li>• Updated Medical Certificate</li>
+                <li>• 2x2 Picture (Soft and Hard Copy)</li>
+                <li>• 1x1 Picture (Hard Copy) for School Forms</li>
+                <li>• Long Brown Envelope</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -160,25 +131,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

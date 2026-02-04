@@ -11,63 +11,61 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Home Economics (HE)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Home Economics (HE)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="HE Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-30">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Nutrition and <br>
+             sustainability are<br>
+             important." <br>
+             </p>
             </div>
+        </div>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-sm md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Develop sources such as food, nutrition, and health knowledge and managing resources such as time, money, and energy.</li>
+                <li>• Utilize theoretical knowledge and make informed decisions as means of developing essential life skills.</li>
+                <li>• Facilitate the development of knowledge and skills to assist the development of independent, resourceful citizens who are capable of making informed decisions and establishing work/life balance.</li>
+                <li>• Develop practical skills, risk management skills and strategies formanaging their well-being.</li>
+            </ul>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                HE strand (Home Economics) makes specialized college degrees in hospitality, culinary arts, and service management available. It aspires to create the future group of world-class chefs, entrepreneurs, and service professionals. The foundational concepts of culinary skills, hospitality management, and livelihood development are covered.
-            </p>
-
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
-                <ul class="text-sm text-black space-y-1">
-                    <li>• Skills in culinary arts</li>
-                    <li>• Garment and fashion design</li>
-                    <li>• Food and beverage management</li>
-                </ul>
-            </div>
-
-            <div>
-                <h2 class="text-base font-bold text-black mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
-
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <ul class="space-y-1 text-black">
-                            <li>• Baker/Pastry Chef</li>
-                            <li>• Food Entrepreneur</li>
-                            <li>• Caterer</li>
-                            <li>• Fashion Designer</li>
-                            <li>• Dressmaker/Tailor</li>
-                            <li>• Restaurant Manager</li>
-                            <li>• Nutritionist</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-                        <ul class="space-y-1 text-black">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
-                            <li>• Work Immersion</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Baker</li>
+                <li>• Florist</li>
+                <li>• Barista</li>
+                <li>• Food and Beverage Staff</li>
+                <li>• Bartender</li>
+                <li>• Hospitality Manager</li>
+                <li>• Caregiver</li>
+                <li>• Housekeeping</li>
+                <li>• Cruise Attendant</li>
+                <li>• Interior Design</li>
+                <li>• Chef/Cook</li>
+                <li>• Menu Planner</li>
+                <li>• Clerk</li>
+                <li>• Nutritionist</li>
+                <li>• Concierge</li>
+                <li>• Sous Chef</li>
+                <li>• Door Man</li>
+                <li>• Entrepreneur</li>
+                <li>• Supervisor</li>
+                <li>• Events Coordinator</li>
+                <li>• Tour Guide</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -140,25 +138,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

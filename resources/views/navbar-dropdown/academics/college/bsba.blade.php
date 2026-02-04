@@ -11,91 +11,81 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Bachelor of Science in Business Administration (BSBA)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Bachelor of Science in Business Administration (BSBA)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="BSBA Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-24">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Empowering tomorrow's<br>
+             leaders"<br>
+             </p>
             </div>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                The BSBA program (Bachelor of Science in Business Administration) makes versatile, leadership-oriented college degrees available to those seeking to master the mechanics of the corporate world. It aspires to create the future group of chief executives, financial analysts, and marketing strategists. The foundational concepts of organizational behavior, strategic management, and economic analysis are covered
-            </p>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-base md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Entrepreneurship</li>
+                <li>• Business Analysis</li>
+                <li>• Strategic Planning</li>
+                <li>• Financial Management</li>
+                <li>• Finance Leadership</li>
+                <li>• Human Resources Management</li>
+                <li>• International Management</li>
+                <li>• Marketing Research</li>
+                <li>• Management Principles</li>
+                <li>• Product Management</li>
+                <li>• Brand Management</li>
+                <li>• Digital Marketing</li>
+                <li>• Operations Management</li>
+                <li>• Sustainability Management</li>
+                <li>• Supply Chain Management</li>
+                <li>• Cost Control Management</li>
+                <li>• Corporate Products Person and Services</li>
+                <li>• Communication, Collaboration, Skills and Managing</li>
+                <li>• Critical Management and Business Development</li>
+            </ul>
+        </div>
 
-                <div class="mb-6">
-                    <h2 class="text-lg font-bold text-black mb-2">Specific Profession:</h2>
-                    <ul class="text-sm text-black space-y-1">
-                        <li>• Manager</li>
-                        <li>• Management Trainee</li>
-                        <li>• Bank Clerk</li>
-                        <li>• Project Assistant</li>
-                        <li>• Logistics Management Personnel</li>
-                        <li>• Technical Staff</li>
-                        <li>• Warehouse Assistant</li>
-                        <li>• Entrepreneur</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <div class="grid grid-cols-1 gap-6 text-sm">
-                        <div>
-                            <h2 class="text-base font-bold text-black mb-3">
-                                Specialized Subjects:
-                            </h2>
-
-                            <h3 class="text-sm font-semibold text-black mb-1 tracking-wide">
-                                1st Year
-                            </h3>
-                            <ul class="space-y-1 text-black">
-                                <li>• Mathematics of Investment</li>
-                            </ul>
-
-                            <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                                2nd Year
-                            </h3>
-                            <ul class="space-y-1 text-black">
-                                <li>• Human Resource Management</li>
-                                <li>• Marketing Management</li>
-                                <li>• Inventory Management and Control</li>
-                                <li>• Costing and Pricing</li>
-                                <li>• Strategic Management</li>
-                                <li>• Logistics Management</li>
-                                <li>• Managerial Accounting</li>
-                            </ul>
-
-                            <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                                3rd Year
-                            </h3>
-                            <ul class="space-y-1 text-black">
-                                <li>• Operations Management</li>
-                                <li>• Productivity and Quality Tools</li>
-                                <li>• Facilities Management</li>
-                                <li>• Feasibility Study</li>
-                                <li>• Personal Finance</li>
-                                <li>• Balanced Scorecard</li>
-                                <li>• Business Research</li>
-                                <li>• Taxation</li>
-                                <li>• Project Management</li>
-                                <li>• Environmental Management System</li>
-                                <li>• Entrepreneurial Management System</li>
-                                <li>• Financial Management</li>
-                            </ul>
-
-                            <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                                4th Year
-                            </h3>
-                            <ul class="space-y-1 text-black">
-                                <li>• Rooms Division Management</li>
-                                <li>• Global Perspective in Hospitality Management</li>
-                                <li>• Research in Hospitality</li>
-                                <li>• Foreign Language 1 & 2</li>
-                                <li>• Internship/On-the-Job Training</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-base md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Bank Manager</li>
+                <li>• Human Resources Manager</li>
+                <li>• Human Resource</li>
+                <li>• Human Resource Specialist</li>
+                <li>• Management Trainee</li>
+                <li>• Operations Manager</li>
+                <li>• Purchasing Manager</li>
+                <li>• Business Developer</li>
+                <li>• Business Consultant</li>
+                <li>• Financial Analyst</li>
+                <li>• Marketing Director</li>
+                <li>• Account Executive</li>
+                <li>• Product Brand Manager</li>
+                <li>• Distribution Officer Manager</li>
+                <li>• Sales and Marketing Manager</li>
+                <li>• Market Research Analyst</li>
+                <li>• Loan Officer/Manager</li>
+                <li>• Meeting Convention and Event Planner</li>
+                <li>• Data Analyst</li>
+                <li>• Retail Manager</li>
+                <li>• Store Supervisor</li>
+                <li>• Accounting Payable Staff</li>
+                <li>• Accounting Officer</li>
+                <li>• Encoder</li>
+                <li>• Teacher</li>
+                <li>• Dean</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -168,25 +158,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

@@ -11,64 +11,59 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Humanities and Social Sciences (HUMSS)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+           Humanities and Social Sciences (HUMSS)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="HUMSS Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-15">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Your beliefs will be challenged"
+             </p>
             </div>
+        </div>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-sm md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Develop the needed knowledge and skills in bringing about positive
+                    change through the study of social science theories and concepts,
+                    community-based realities, the study of culture, society, and politics,
+                    and discussion on moral issues.
+                </li>
+                <li>• Nurture the ability to question, think critically, solve problems, 
+                    communicate effectively, make decisions and adapt to change.
+                </li>
+                <li>• Thinking and responding to issues requires an understanding of the key
+                historical, geographical politics, economic, and societal factors involved.
+                </li>
+                <li>• A deeper understanding of the world and how people participate as active
+                and and informed citizens with high-level skills are needed for the 21st century.
+                </li>
+            </ul>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                HUMSS strand serves as the foundation for liberal arts and social science college degrees. It aspires to shape the future generation of empathetic leaders, communicators, and social change-makers. The foundational concepts of psychology, creative writing, and political science are covered.
-            </p>
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
-                <ul class="text-sm text-gray-700 space-y-1">
-                    <li>• Liberal Arts</li>
-                    <li>• Communication Arts</li>
-                    <li>• Journalism</li>
-                    <li>• Education</li>
-                    <li>• Psychology and other societal-related courses in tertiary</li>
-                </ul>
-            </div>
-
-            <div>
-                <h2 class="text-base font-bold text-black mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
-
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <ul class="space-y-1 text-black">
-                            <li>• Teacher</li>
-                            <li>• Psychologist</li>
-                            <li>• Lawyer</li>
-                            <li>• Writer</li>
-                            <li>• Social Worker</li>
-                            <li>• Reporter</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-                        <ul class="space-y-1 text-black">
-                            <li>• Philippine Politics and Governance</li>
-                            <li>• Disciplines and Ideas in Social Sciences</li>
-                            <li>• Creative Writing</li>
-                            <li>• Discipline and Ideas in the Applied Social Sciences</li>
-                            <li>• Introduction to World Religion and Belief Systems</li>
-                            <li>• Trends Network and Critical Thinking in the 21st Century Culture</li>
-                            <li>• Community Engagement, Solidarity, and Citizenship</li>
-                            <li>• Creative Non-Fiction</li>
-                            <li>• Work Immersion</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Lawyers</li>
+                <li>• Criminologists</li>
+                <li>• Journalists/News Anchor</li>
+                <li>• Archaeologists</li>
+                <li>• Cultural Anthropologists</li>
+                <li>• Geologists</li>
+                <li>• Historian</li>
+                <li>• Linguists</li>
+                <li>• Sociologist</li>
+                <li>• Museum Curator</li>
+                <li>• Editor/Writers</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -141,25 +136,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

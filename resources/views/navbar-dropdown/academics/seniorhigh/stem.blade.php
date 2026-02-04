@@ -11,62 +11,53 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Science, Technology, Engineering, and Mathematics (STEM)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Science, Technology, Engineering, and Mathematics (STEM)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="STEM Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-30">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Figuring things out<br>
+             through scientific<br>
+                approach."<br>
+             </p>
             </div>
+        </div>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-sm md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Real-world problem-solving skills.</li>
+                <li>• Develop, utilize, and sharpen ideas to build an intervention.</li>
+                <li>• Hands-on, active participation to effectively solve problems.</li>
+                <li>• Identify the problem at hand, research potential solutions, build prototypes, test, redesign and iterate further.</li>
+                <li>• Analyze information, evaluate designs, reflect on your thinking, synthesize new ideas, and propose creative solutions.</li>
+                <li>• Working on STEM problems also involves learning to work as a productive part of a collaborative team.</li>
+            </ul>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                STEM strand serves as the gateway to innovation-driven college degrees. It aspires to cultivate the next generation of scientists, tech pioneers, and engineers. The foundational concepts of advanced mathematics, scientific inquiry, and technological application are covered.
-            </p>
-
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
-                <ul class="text-sm text-black space-y-1">
-                    <li>• Skills in scientific research</li>
-                    <li>• Mathematical analysis and computation</li>
-                    <li>• Laboratory techniques and experimentation</li>
-                </ul>
-            </div>
-
-            <div>
-                <h2 class="text-base font-bold text-black mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
-
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <ul class="space-y-1 text-black">
-                            <li>• Doctor</li>
-                            <li>• Engineer</li>
-                            <li>• Scientist</li>
-                            <li>• Architect</li>
-                            <li>• Pharmacist</li>
-                            <li>• Veterinarian</li>
-                            <li>• Mathematician</li>
-                            <li>• Research Analyst</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-                        <ul class="space-y-1 text-black">
-                            <li>• Pre-Calculus</li>
-                            <li>• Basic Calculus</li>
-                            <li>• General Biology 1 & 2</li>
-                            <li>• General Physics 1 & 2</li>
-                            <li>• General Chemistry 1 & 2</li>
-                            <li>• Work Immersion</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Medical Doctors</li>
+                <li>• Dentists Health</li>
+                <li>• Care Professionals</li>
+                <li>• Engineers</li>
+                <li>• Scientists</li>
+                <li>• Statisticians</li>
+                <li>• Architects</li>
+                <li>• Computer Technicians</li>
+                <li>• Welders/Machinists</li>
+                <li>• Manufacturing Technologist</li>
+                <li>• Electricians</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -139,25 +130,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

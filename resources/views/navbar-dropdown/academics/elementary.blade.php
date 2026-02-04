@@ -12,115 +12,52 @@
 
 @section('content')
             <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
+                <h1 class="text-xl md:text-2xl font-bold text-black mb-4 md:mb-6">
                 Grade School
             </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+            <div class="mb-4 md:mb-6">
+                <img src="/images/academic-dropdown/gradeschool.png" alt="ABM Students" class="w-full h-auto md:h-50 object-cover rounded">
             </div>
-
-            <p class="text-sm text-black leading-relaxed mb-6">
-                Formal introduction to structured academic learning with focus on foundational literacy and numeracy. Students transition from play-based to curriculum-based education while developing study habits and classroom behavior.
-            </p>
-
             <div>
-
-                <div class="grid grid-cols-1 gap-8 text-sm">
-
-    {{-- GRADE 1 --}}
+                <div class="font-poppins grid grid-cols-1 gap-4 md:gap-6 text-base md:text-lg ml-4 md:ml-10">
                     <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 1</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Emergent Literacy – Letter-sound correspondence, simple word recognition, writing name</li>
-                            <li>• Early Numeracy – Number recognition 1-20, basic addition/subtraction concepts, measurement</li>
-                            <li>• Science Exploration – Nature observation, basic experiments, five senses</li>
-                            <li>• Creative Expression – Arts and crafts, dramatic play, music appreciation</li>
-                            <li>• Physical Education – Organized games, basic sports skills, dance</li>
-                            <li>• Social Studies Basics – Family, community helpers, cultural awareness</li>
-                            <li>• Technology Introduction – Basic computer navigation, educational apps</li>
+                        <h2 class="text-xl md:text-2xl font-bold text-black mb-3 md:mb-5">Education 6.0</h2>
+                        <p class="text-sm md:text-base text-black leading-relaxed mb-3 md:mb-5 ml-4 md:ml-12">
+                            With our commitment to Education 6.0, we are proud to integrate technology into
+                             every step of the learning process ensuring that your child receives a modern,
+                             engaging, and future-ready education.
+                        </p>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-black mb-3 md:mb-5">What is Education 6.0?</h2>
+                        <ul class="text-sm md:text-base space-y-1 text-black ml-4 md:ml-12">
+                            <p class="mb-2">It's our innovative approach that combines:</p>
+                            <li>• Blended Learning</li>
+                            <li>• Competent, values-driven instruction</li>
+                            <li>• Enriching co-curricular activities</li>
+                            <li>• Multimedia-aided lessons</li>
+                            <li>• A computerized database and digital school records</li>
+                            <li>• The SRA Reading Program for literacy excellence</li>
                         </ul>
                     </div>
-
-                    {{-- GRADE 2 --}}
                     <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 2</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Reading Comprehension – Story elements, main idea, predictions, fluency building</li>
-                            <li>• Composition – Paragraph writing, descriptive sentences, journaling</li>
-                            <li>• Mathematics – Addition/subtraction to 100, introduction to multiplication, time and money</li>
-                            <li>• Science – Plant and animal life cycles, matter, forces and motion</li>
-                            <li>• Filipino/Mother Tongue – Reading and writing in native language</li>
-                            <li>• MAPEH (Music, Arts, Physical Education, Health) – Integrated approach</li>
-                            <li>• Araling Panlipunan – Philippine symbols, national heroes, community</li>
+                        <h2 class="text-xl md:text-2xl font-bold text-black mb-3 md:mb-5">Enrollment Requirements:</h2>
+                        <ul class="text-sm md:text-base space-y-1 text-black ml-4 md:ml-12">
+                            <p class="mb-2">To ensure a smooth admission process, kindly prepare the following:</p>
+                            <li>• PSA Birth Certificate</li>
+                            <li>• Learner Reference Number (LRN) for incoming students</li>
+                            <li>• Original Report Card (4th Quarter)</li>
+                            <li>• Form 137</li>
+                            <li>• Good Moral Certificate</li>
+                            <li>• Certificate of Completion</li>
+                            <li>• ESC Certificate (for transferees)</li>
+                            <li>• Updated Medical Certificate</li>
+                            <li>• 2x2 picture (soft and hard copy)</li>
+                            <li>• 1x1 picture (hard copy for school forms)</li>
                         </ul>
                     </div>
-
-                    {{-- GRADE 3 --}}
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 3</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Literature – Chapter books, genres, character analysis, inference</li>
-                            <li>• Grammar and Composition – Parts of speech, essay writing, creative writing</li>
-                            <li>• Mathematics – Multiplication and division, fractions, measurement, data interpretation</li>
-                            <li>• Science – Ecosystems, states of matter, simple circuits, human body systems</li>
-                            <li>• Technology and Livelihood Education (TLE) – Basic computer skills, practical life skills</li>
-                            <li>• Social Studies – Philippine geography, provinces, local history</li>
-                            <li>• Christian Living/Values Education – Moral development, ethical decision-making</li>
-                        </ul>
-                    </div>
-
-                    {{-- GRADE 4 --}}
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 4</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Advanced Reading – Literary analysis, non-fiction texts, research skills</li>
-                            <li>• Essay Writing – Multi-paragraph compositions, reports, summaries</li>
-                            <li>• Mathematics – Multi-digit operations, decimals, geometry, word problems</li>
-                            <li>• Science – Earth science, energy, simple chemistry, scientific method</li>
-                            <li>• Filipino – Advanced grammar, Filipino literature, oral communication</li>
-                            <li>• Social Studies – Philippine history, government structure, cultural diversity</li>
-                            <li>• Computer Education – Word processing, presentations, internet safety</li>
-                        </ul>
-                    </div>
-
-                    {{-- GRADE 5 --}}
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 5</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Literature and Criticism – Novel studies, poetry analysis, literary devices</li>
-                            <li>• Advanced Composition – Persuasive writing, research papers, editing skills</li>
-                            <li>• Mathematics – Advanced fractions, percentages, ratios, algebraic thinking</li>
-                            <li>• Science – Cell biology, chemical reactions, solar system, electricity</li>
-                            <li>• Filipino/English – Comparative literature, advanced grammar, public speaking</li>
-                            <li>• History – Philippine revolutionary period, Asian history</li>
-                            <li>• EPP/TLE – Entrepreneurship basics, home economics, agricultural awareness</li>
-                        </ul>
-                    </div>
-
-                    {{-- GRADE 6 --}}
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-1">Grade 6</h2>
-                        <h3 class="text-base font-semibold text-black mb-3">Specialized Subjects:</h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Critical Reading – Complex texts, media literacy, analytical essays</li>
-                            <li>• Research Writing – Thesis development, citations, formal reports</li>
-                            <li>• Pre-Algebra Mathematics – Integers, equations, coordinate plane, statistics</li>
-                            <li>• Integrated Science – Life science, earth science, physical science review</li>
-                            <li>• Advanced Filipino – Literary criticism, formal writing, debate</li>
-                            <li>• Philippine Studies – Comprehensive history, government, current events</li>
-                            <li>• Career Awareness – Introduction to various professions and fields of study</li>
-                        </ul>
-                    </div>
-
                 </div>
-
-
             </div>
 
         @php
@@ -194,25 +131,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

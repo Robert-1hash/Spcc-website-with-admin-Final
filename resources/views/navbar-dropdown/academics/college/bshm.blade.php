@@ -11,99 +11,80 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Bachelor of Science in Hospitality Management (BSHM)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Bachelor of Science in Hospitality Management (BSHM)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="BSHM Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-24">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Experience exceptional service"
+             </p>
             </div>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                The BSHM program (Bachelor of Science in Hospitality Management) makes globally recognized service and leadership degrees available to those seeking to master the art of guest relations. It aspires to create the future group of hotel executives, restaurateurs, and luxury service managers. The foundational concepts of front-office operations, food and beverage service, and global tourism trends are covered.
-            </p>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-base md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Can-do Attitude</li>
+                <li>• Attention to detail</li>
+                <li>• Entrepreneurial Capabilities</li>
+                <li>• Excellent Work Ethics</li>
+                <li>• Exhibits Mastery of Culinary Skills</li>
+                <li>• Expert Hotelier</li>
+                <li>• Expert Restaurateur</li>
+                <li>• Expert Bartender</li>
+                <li>• Expert Sommelier</li>
+                <li>• Knowledge in the Sequence of Service</li>
+                <li>• Ability to Maintain Professionalism at All Time</li>
+                <li>• Focuses on the Professionalism at All Time</li>
+                <li>• Focuses on Planning, Organizing, and Managing</li>
+                <li>• Prepared to become a F & B Service expert of position</li>
+                <li>• Trained to be a Leader</li>
+                <li>• Expert F & B Service Attendant</li>
+                <li>• Expert Front Desk Staff</li>
+                <li>• Exhibits Mastery of Travel and Tourism Industry</li>
+                <li>• Demonstrate Management and Operation Skills</li>
+                <li>• Plan and Implement and Operational Skills</li>
+                <li>• Knowledgeable on Skills on Food and Beverage Enterprise</li>
+            </ul>
+        </div>
 
-                        <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Specific Profession:</h2>
-                <ul class="text-sm text-black space-y-1">
-                    <li>• Hotel Manager</li>
-                    <li>• Front Office Manager</li>
-                    <li>• Housekeeping Manager</li>
-                    <li>• Food and Beverage Manager</li>
-                    <li>• Guest Relations Manager</li>
-                    <li>• Rooms Division Manager</li>
-                    <li>• Resort Manager</li>
-                    <li>• Event Coordinator</li>
-                    <li>• Hospitality Consultant</li>
-                    <li>• Restaurant Manager</li>
-                    <li>• Catering Manager</li>
-                    <li>• Hotel Operations Supervisor</li>
-                </ul>
-            </div>
-
-            <div>
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 tracking-wide">
-                            1st Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Introduction to Hospitality Management</li>
-                            <li>• Basic Food Production</li>
-                            <li>• Basic Food and Beverage Service</li>
-                            <li>• Fundamentals of Accounting</li>
-                            <li>• Housekeeping Operations</li>
-                            <li>• Front Office Operations</li>
-                            <li>• Kitchen Essentials and Basic Food Preparation</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                            2nd Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Accommodation Management</li>
-                            <li>• Food and Beverage Management</li>
-                            <li>• Culinary Arts and Menu Planning</li>
-                            <li>• Restaurant Management</li>
-                            <li>• Hospitality Marketing</li>
-                            <li>• Cost Control in Hospitality</li>
-                            <li>• Bar and Beverage Management</li>
-                            <li>• Events Management</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                            3rd Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Hotel and Restaurant Laws</li>
-                            <li>• Facilities Planning and Management</li>
-                            <li>• Hospitality Financial Management</li>
-                            <li>• Quality Service Management in Tourism and Hospitality</li>
-                            <li>• Entrepreneurship in Tourism and Hospitality</li>
-                            <li>• Strategic Management in Tourism and Hospitality</li>
-                            <li>• Risk Management and Travel Insurance</li>
-                            <li>• Practicum (480 hours)</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                            4th Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Rooms Division Management</li>
-                            <li>• Global Perspective in Hospitality Management</li>
-                            <li>• Research in Hospitality</li>
-                            <li>• Foreign Language 1 & 2</li>
-                            <li>• Internship/On-the-Job Training</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-base md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Accommodation Manager</li>
+                <li>• Air Cabin Crew Manager</li>
+                <li>• Banquet Operations</li>
+                <li>• Bar Manager</li>
+                <li>• Bartender</li>
+                <li>• Business Development Manager</li>
+                <li>• Catering</li>
+                <li>• Casino Marketing Manager</li>
+                <li>• Casino Property General Manager</li>
+                <li>• Cruise Ship Crew</li>
+                <li>• Entrepreneurship</li>
+                <li>• Fast Food Restaurant Manager</li>
+                <li>• Front Office Manager</li>
+                <li>• Front Desk Staff</li>
+                <li>• Food & Beverage Services Manager</li>
+                <li>• Food & Beverage Staff</li>
+                <li>• Housekeeping Manager</li>
+                <li>• Hotel Manager</li>
+                <li>• Hotel & Restaurant Manager</li>
+                <li>• Resort Manager</li>
+                <li>• Restaurant Manager</li>
+                <li>• Sales Manager</li>
+                <li>• Professor</li>
+                <li>• Dean</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -176,25 +157,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

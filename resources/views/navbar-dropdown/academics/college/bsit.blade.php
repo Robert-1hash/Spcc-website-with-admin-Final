@@ -11,97 +11,62 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Bachelor of Science in Information Technology (BSIT)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Bachelor of Science in Information Technology (BSIT)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="BSIT Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-24">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Innovating the future with<br>
+             technology"<br>
+             </p>
             </div>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                The BSIT program (Bachelor of Science in Information Technology) makes advanced, industry-aligned technology degrees available to those seeking to master digital infrastructure. It aspires to create the future group of IT directors, network architects, and cybersecurity experts. The foundational concepts of systems integration, database administration, and web development are covered.
-            </p>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-base md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Possess students for careers in the technology industry by equipping them with a strong foundation in computer science, programming, and software development.</li>
+                <li>• Gain practical experience through hands-on projects, internships, and industry collaborations, preparing them to tackle real-world IT challenges.</li>
+                <li>• Cultivate innovative and creative thinkers, the program encourages students to develop cutting-edge solutions to complex IT problems, fostering a culture of lifelong learning and adaptability in an ever-evolving technological landscape.</li>
+            </ul>
+        </div>
 
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Specific Profession:</h2>
-                <ul class="text-sm text-black space-y-1">
-                    <li>• Web and Mobile Application Developer</li>
-                    <li>• Internet of Things Developer</li>
-                    <li>• Database Administrator</li>
-                    <li>• Systems Administrator</li>
-                    <li>• Network Administrator</li>
-                    <li>• Information Security Administrator</li>
-                    <li>• System Analyst</li>
-                    <li>• IT Project Manager</li>
-                    <li>• IT Researcher</li>
-                    <li>• IT Consultant</li>
-                    <li>• Technical Support Specialist</li>
-                    <li>• Quality Assurance Specialist</li>
-                </ul>
-            </div>
-
-            <div>
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 tracking-wide">
-                             1st Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Introduction to Computing</li>
-                            <li>• Fundamentals of Programming</li>
-                            <li>• Intermediate Programming</li>
-                            <li>• Data Structure and Algorithm</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                             2nd Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Event-Driven Programming</li>
-                            <li>• Fundamentals of Networking</li>
-                            <li>• Fundamentals of Database System</li>
-                            <li>• Fundamentals of Electronics</li>
-                            <li>• Application Development and Emerging Technologies</li>
-                            <li>• Object-Oriented Programming</li>
-                            <li>• Advance Networking</li>
-                            <li>• Advance Database Systems</li>
-                            <li>• Computer Aided Drafting</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                             3rd Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Fundamentals of Information Assurance and Security</li>
-                            <li>• Platforms Technology</li>
-                            <li>• Multimedia Technology</li>
-                            <li>• Microcontroller</li>
-                            <li>• System Administration and Maintenance</li>
-                            <li>• Advance Information Assurance and Security</li>
-                            <li>• Fundamentals of System Integration and Architecture</li>
-                            <li>• System Analysis Design</li>
-                            <li>• Web System and Technologies</li>
-                        </ul>
-
-                        <h3 class="text-sm font-semibold text-black mb-1 mt-8 tracking-wide">
-                             4th Year
-                        </h3>
-                        <ul class="space-y-1 text-black">
-                            <li>• Capstone 1</li>
-                            <li>• Internship</li>
-                            <li>• Capstone 2</li>
-                            <li>• Internet of Things</li>
-                            <li>• Project Management</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-base md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Software Developer</li>
+                <li>• Web and Mobile Application Developer</li>
+                <li>• Information Technology</li>
+                <li>• Consultant</li>
+                <li>• Cybersecurity Analyst</li>
+                <li>• Cloud Solutions Architect</li>
+                <li>• Data Analyst</li>
+                <li>• Database Administrator</li>
+                <li>• IT Security Specialist</li>
+                <li>• Computer Programmer</li>
+                <li>• Systems Analyst</li>
+                <li>• UI/UX Designer</li>
+                <li>• Network Engineer</li>
+                <li>• DevOps Engineer</li>
+                <li>• IT Support Specialist</li>
+                <li>• Game Developer</li>
+                <li>• Data Analyst</li>
+                <li>• Artificial Intelligence Engineer</li>
+                <li>• Blockchain Developer</li>
+                <li>• Application Engineer</li>
+                <li>• IT Project Manager</li>
+                <li>• Systems Director</li>
+                <li>• Web Administrator</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -174,25 +139,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

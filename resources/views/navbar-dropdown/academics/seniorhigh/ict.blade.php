@@ -11,58 +11,50 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Information and Communications Technology (ICT)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Information and Communications Technology (ICT)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="ICT Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-24">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Use ICT to achieve your<br>
+             Academic and Life Goals"<br>
+             </p>
             </div>
+        </div>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-sm md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Use the technology as tool to research, organize, evaluate and communicate information.</li>
+                <li>• Search, find, and retrieve information in digital environment.</li>
+                <li>• Conduct a rudimentary and preliminary organization of accessed information for retrieval and future application.</li>
+                <li>• Judge the currency, appropriateness, and adequacy of informationand information sources for a specific purpose (including determining authority, bias, and timeline of materials).</li>
+                <li>• Communicate, adapt, and present information properly in its context (audience, media) in ICT environment and for a peer audience.</li>
+            </ul>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                ICT strand (Information and Communication Technology) makes specialized tech-driven college degrees and technical certifications available. It aspires to create the future group of software developers, system administrators, and digital innovators. The foundational concepts of computer programming, network security, and digital systems management are covered.
-            </p>
-
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
-                <ul class="text-sm text-black space-y-1">
-                    <li>• Skills in Computer Programming</li>
-                    <li>• Web Designing and Multimedia Arts</li>
-                </ul>
-            </div>
-
-            <div>
-                <h2 class="text-base font-bold text-black mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
-
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <ul class="space-y-1 text-black">
-                            <li>• Data Encoder</li>
-                            <li>• Programmer</li>
-                            <li>• System Analyst</li>
-                            <li>• Web Designer</li>
-                            <li>• Game Designer</li>
-                            <li>• 3D Animator</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-                        <ul class="space-y-1 text-black">
-                            <li>• Computer Programming 1, 2 & 3</li>
-                            <li>• Introduction to Robotics 1 & 2</li>
-                            <li>• Organization Management</li>
-                            <li>• Prototyping</li>
-                            <li>• Work Immersion</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Web Developer</li>
+                <li>• Software Engineer</li>
+                <li>• Analyst Programmer</li>
+                <li>• Database Analyst</li>
+                <li>• Multimedia Specialist</li>
+                <li>• Developer Programmer</li>
+                <li>• Chief Information Officer</li>
+                <li>• Quality Assurance Officer</li>
+                <li>• Support Engineer</li>
+                <li>• Business Analyst</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -135,25 +127,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 

@@ -11,63 +11,62 @@
 @endsection
 
 @section('content')
-            <div>
-                <h1 class="text-2xl font-bold text-black mb-4">
-                Accountancy, Business and Management (ABM)
-            </h1>
+    <div>
+        <!-- Title -->
+        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
+            Accountancy, Business and Management(ABM)
+        </h1>
 
-            <div class="mb-6">
-                <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-50 object-cover rounded">
+        <!-- Header with Image and Quote - White Background -->
+        <div class="bg-white mb-6 md:mb-8 relative">
+         <img src="/images/academic-dropdown/sample.png" alt="ABM Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
+            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-24">
+             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
+             "Basic abilities can be<br>
+             developed through<br>
+             dedication and hardwork."<br>
+             </p>
             </div>
+        </div>
+        <!-- Expertise Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
+            <ul class="text-sm md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+                <li>• Continuously adapt to the changing conditions and able to learn new things quickly and efficiently.</li>
+                <li>• Able to communicate with people within and outside the team and organization</li>
+                <li>• Adapt the culture of collaboration and teamwork.</li>
+                <li>• Develop the appropriate tools for the corporate world.</li>
+                <li>• Analyze assets, understand everything which involved financial positions, interpret various profitability, and prepare audit accounts</li>
+                <li>• Allow to start or run a self-owned business.</li>
+            </ul>
+        </div>
 
-            <p class="text-sm text-black leading-relaxed mb-6">
-                ABM strand creates business-focused learning that prepares students for business-related courses in college and equips them with a group of competent leaders. The fundamental concept of accounting, business operations, and financial management are learned.
-            </p>
-
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-black mb-2">Career Path:</h2>
-                <ul class="text-sm text-black space-y-1">
-                    <li>• Corporate Leadership</li>
-                    <li>• Financial management</li>
-                    <li>• Business administration</li>
-                </ul>
-            </div>
-
-            <div>
-                <h2 class="text-base font-bold text-black mb-3">
-                    Faculties this strand required for asking forward learning:
-                </h2>
-
-                <div class="grid grid-cols-1 gap-6 text-sm">
-                    <div>
-                        <ul class="space-y-1 text-black">
-                            <li>• Bona Manager</li>
-                            <li>• Applied Finance</li>
-                            <li>• Content Awareness</li>
-                            <li>• Business Executive</li>
-                            <li>• Accounting Principles</li>
-                            <li>• Accounting clerk</li>
-                            <li>• Finance Auditor</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-base font-bold text-black mb-3">
-                            Specialized Subjects:
-                        </h2>
-                        <ul class="space-y-1 text-black">
-                            <li>• Fundamentals of Accountancy, Business, and Management</li>
-                            <li>• Business Mathematics</li>
-                            <li>• Oral Communication</li>
-                            <li>• Reading and Writing</li>
-                            <li>• Business Finance</li>
-                            <li>• Applied Economics</li>
-                            <li>• Culminating Activity and Direct Responsibility</li>
-                            <li>• Work Immersion</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- Career Path Section -->
+        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
+            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
+            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+                <li>• Accounting Clerk</li>
+                <li>• Product Brand Officer</li>
+                <li>• Accounting Officer</li>
+                <li>• Product Endorser</li>
+                <li>• Franchising Supervisor</li>
+                <li>• Cashier</li>
+                <li>• Liaison Officer</li>
+                <li>• Clerk</li>
+                <li>• Accounts Payable Staff</li>
+                <li>• Encoder</li>
+                <li>• Advertising Office</li>
+                <li>• Marketing Officer</li>
+                <li>• Project Officer</li>
+                <li>• Sales Agent</li>
+                <li>• Office Administrator</li>
+                <li>• Entrepreneur</li>
+                <li>• Bookkeeper</li>
+                <li>• Food and Beverage Staff</li>
+                <li>• Procurement Officer</li>
+                <li>• Inventory Officer</li>
+            </ul>
+        </div>
 
         @php
         $enrollmentFaqs = [
@@ -140,25 +139,27 @@
                 }
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            // Hover effects (desktop only)
+            if (window.innerWidth >= 768) {
+                item.addEventListener('mouseenter', function() {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
 
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                    faqItems.forEach((otherItem, otherIndex) => {
+                        if (otherIndex !== index) {
+                            otherItem.style.opacity = '0.5';
+                        }
+                    });
                 });
-            });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', function() {
+                    faqItems.forEach(otherItem => {
+                        otherItem.style.backgroundColor = 'white';
+                        otherItem.style.boxShadow = '';
+                        otherItem.style.opacity = '1';
+                    });
                 });
-            });
+            }
         });
     }
 
