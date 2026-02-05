@@ -8,7 +8,7 @@
 @include('homepage.programsoffered')
 @include('homepage.campusfacilities')
 @include('homepage.whychoosespcc')
-{{-- @include('homepage.spccbugle') --}}
+@include('homepage.spccbugle')
 
 
 

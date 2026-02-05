@@ -63,7 +63,25 @@ body, html {
     font-weight: 600;
     font-size: 100px;
     color: #071E4F;
+}
 
+/* Responsive font sizes for mobile */
+@media (max-width: 640px) {
+    .serif-header.title {
+        font-size: 24px;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .serif-header.title {
+        font-size: 36px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .serif-header.title {
+        font-size: 60px;
+    }
 }
 
 .header.header{

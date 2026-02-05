@@ -135,8 +135,9 @@
             ]
         };
 
-        let currentMonth = 0; // January (0-indexed)
-        let currentYear = 2026;
+const todayInit = new Date();
+let currentMonth = todayInit.getMonth(); // Current month (0-indexed)
+let currentYear = todayInit.getFullYear(); // Current year
 
         // Month names
         const monthNames = [

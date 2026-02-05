@@ -18,7 +18,8 @@
              data-bg-color="#5A5A5A"
              data-text-color="white"
              data-description="From Kinder to Junior High, we provide a structured path for growth. We begin with foundational literacy and social skills, transition into mastery of core academic subjects, and culminate in developing the critical thinking and independence needed for the future."
-             data-mobile-image=""
+             data-mobile-image="/images/program-section/preschool-model1.png"
+             data-slideshow-images='["/images/program-section/expanded-card/kgs-unif1.png", "/images/program-section/expanded-card/kgs-unif2.png"]'
              onclick="handleCardClick(this)">
 
             <!-- Desktop Slideshow -->
@@ -31,14 +32,17 @@
                      class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
             </div>
 
-            <!-- Mobile Slideshow -->
+            <!-- Mobile Slideshow (uses same desktop images) -->
             <div class="slideshow mobile-slideshow h-full w-full">
-                <img src="/images/program-section/mobile/preschool-mobile1.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000">
-                <img src="/images/program-section/mobile/preschool-mobile2.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
-                <img src="/images/program-section/mobile/preschool-mobile3.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+                <img src="/images/program-section/preschool-model1.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000"
+                     alt="Pre-School to Grade School">
+                <img src="/images/program-section/preschool-model2.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+                     alt="Pre-School to Grade School">
+                <img src="/images/program-section/preschool-model3.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+                     alt="Pre-School to Grade School">
             </div>
 
             <div class="absolute inset-0 bg-black/20 group-hover:bg-gradient-to-t group-hover:from-black/80 group-hover:via-black/40 group-hover:to-transparent transition-all duration-500">
@@ -95,11 +99,12 @@
         <!-- SENIOR HIGH SCHOOL -->
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="senior"
-             data-title="Senior High School"
-             data-bg-color="#5A5A5A"
+             data-title="Junior to Senior High School"
+             data-bg-color="#59A7FF"
              data-text-color="white"
              data-description="Our Senior High School program prepares students for college and career success through specialized tracks and comprehensive academic preparation."
-             data-mobile-image=""
+             data-mobile-image="/images/program-section/seniorhigh-model1.png"
+             data-slideshow-images='["/images/program-section/expanded-card/shs-unif1.png", "/images/program-section/expanded-card/shs-unif2.png", "/images/program-section/expanded-card/shs-unif3.png", "/images/program-section/expanded-card/shs-unif4.png"]'
              onclick="handleCardClick(this)">
 
             <!-- Desktop Slideshow -->
@@ -109,14 +114,17 @@
                 <img src="/images/program-section/seniorhigh-model3.png" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
             </div>
 
-            <!-- Mobile Slideshow -->
+            <!-- Mobile Slideshow (uses same desktop images) -->
             <div class="slideshow mobile-slideshow h-full w-full">
-                <img src="/images/program-section/mobile/seniorhigh-mobile1.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000">
-                <img src="/images/program-section/mobile/seniorhigh-mobile2.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
-                <img src="/images/program-section/mobile/seniorhigh-mobile3.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+                <img src="/images/program-section/seniorhigh-model1.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000"
+                     alt="Junior to Senior High School">
+                <img src="/images/program-section/seniorhigh-model2.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+                     alt="Junior to Senior High School">
+                <img src="/images/program-section/seniorhigh-model3.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+                     alt="Junior to Senior High School">
             </div>
 
             <div class="absolute inset-0 bg-black/20 group-hover:bg-gradient-to-t group-hover:from-black/80 group-hover:via-black/40 group-hover:to-transparent transition-all duration-500"></div>
@@ -188,10 +196,11 @@
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="college"
              data-title="College Level"
-             data-bg-color="#5A5A5A"
+             data-bg-color="#05173B"
              data-text-color="white"
              data-description="Our college programs offer comprehensive degree courses designed to prepare students for professional success and leadership in their chosen fields."
-             data-mobile-image=""
+             data-mobile-image="/images/program-section/college-model1.png"
+             data-slideshow-images='["/images/program-section/expanded-card/college-unif1.png", "/images/program-section/expanded-card/college-unif2.png"]'
              onclick="handleCardClick(this)">
 
             <!-- Desktop Slideshow -->
@@ -204,14 +213,17 @@
                      class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000 group-hover:brightness-75">
             </div>
 
-            <!-- Mobile Slideshow -->
+            <!-- Mobile Slideshow (uses same desktop images) -->
             <div class="slideshow mobile-slideshow h-full w-full">
-                <img src="/images/program-section/mobile/college-mobile1.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000">
-                <img src="/images/program-section/mobile/college-mobile2.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
-                <img src="/images/program-section/mobile/college-mobile3.png"
-                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
+                <img src="/images/program-section/college-model1.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000"
+                     alt="College Level">
+                <img src="/images/program-section/college-model2.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+                     alt="College Level">
+                <img src="/images/program-section/college-model3.png"
+                     class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+                     alt="College Level">
             </div>
 
             <div class="absolute inset-0 bg-black/20 group-hover:bg-gradient-to-t group-hover:from-black/80 group-hover:via-black/40 group-hover:to-transparent transition-all duration-500"></div>
@@ -278,7 +290,7 @@
 <div id="mobileModal" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
         <!-- Modal Header with dynamic background -->
-        <div id="modalHeader" class="modal-header flex justify-between items-center px-6 py-2">
+        <div id="modalHeader" class="modal-header flex justify-between items-center px-6 py-4">
             <h2 id="modalTitle" class="text-xl font-bold text-white"></h2>
             <button onclick="closeModal()" class="text-white hover:text-gray-300 text-3xl font-bold leading-none">
                 ×
@@ -286,19 +298,14 @@
         </div>
 
         <!-- Modal Body -->
-        <div class="px-6 pb-6 pt-6 bg-white">
-            <!-- Modal Image - Placeholder only -->
-            <div class="bg-gray-300 rounded-lg mb-4 overflow-hidden relative" style="height: 100px;" id="modalImageContainer">
-                <!-- Placeholder will show by default -->
-                <div id="modalPlaceholder" class="w-full h-full flex items-center justify-center text-gray-500 bg-gray-300">
-                    <span class="text-sm">Image Preview</span>
-                </div>
-                <!-- This img tag will be used when you add data-mobile-image -->
-                <img id="modalImage" src="" alt="Program Image" class="w-full h-full object-cover hidden">
+        <div class="px-6 pb-6 pt-4 bg-white">
+            <!-- Modal Slideshow Container with Border (like desktop) -->
+            <div class="bg-white border-4 border-black rounded-lg mb-4 overflow-hidden relative modal-slideshow" style="height: 280px;" id="modalImageContainer">
+                <!-- Slideshow images will be inserted here dynamically -->
             </div>
 
             <!-- Description Section -->
-            <div class="bg-gray-100 rounded-lg p-4 mb-2">
+            <div class="bg-gray-100 rounded-lg p-4 mb-4">
                 <h3 class="text-lg font-bold mb-3 text-black">Description</h3>
                 <p id="modalDescription" class="text-gray-900 text-sm leading-relaxed"></p>
             </div>
@@ -412,47 +419,60 @@ function toggleCard(el) {
     }
 }
 
+// Variable to store modal slideshow interval
+let modalSlideshowInterval = null;
+
 // Mobile modal functions
 function openModal(cardElement) {
     const modal = document.getElementById('mobileModal');
     const modalHeader = document.getElementById('modalHeader');
     const modalTitle = document.getElementById('modalTitle');
     const modalDescription = document.getElementById('modalDescription');
-    const modalImage = document.getElementById('modalImage');
-    const modalPlaceholder = document.getElementById('modalPlaceholder');
+    const modalImageContainer = document.getElementById('modalImageContainer');
 
     // Get data from card
     const title = cardElement.dataset.title;
     const description = cardElement.dataset.description;
     const bgColor = cardElement.dataset.bgColor;
-    const mobileImage = cardElement.dataset.mobileImage;
+    const textColor = cardElement.dataset.textColor;
+    const slideshowImages = JSON.parse(cardElement.dataset.slideshowImages || '[]');
 
     // Set modal content
     modalTitle.textContent = title;
     modalDescription.textContent = description;
 
-    // Set header background color
+    // Set header colors
     modalHeader.style.backgroundColor = bgColor;
+    modalTitle.style.color = textColor;
 
-    // Handle mobile image - show placeholder if no image exists
-    if (mobileImage && mobileImage !== '') {
-        // Try to load the image
-        const img = new Image();
-        img.onload = function() {
-            modalImage.src = mobileImage;
-            modalImage.classList.remove('hidden');
-            modalPlaceholder.classList.add('hidden');
-        };
-        img.onerror = function() {
-            // If image fails to load, show placeholder
-            modalImage.classList.add('hidden');
-            modalPlaceholder.classList.remove('hidden');
-        };
-        img.src = mobileImage;
-    } else {
-        // No image specified, show placeholder
-        modalImage.classList.add('hidden');
-        modalPlaceholder.classList.remove('hidden');
+    // Clear previous slideshow
+    modalImageContainer.innerHTML = '';
+    if (modalSlideshowInterval) {
+        clearInterval(modalSlideshowInterval);
+    }
+
+    // Create slideshow images
+    if (slideshowImages.length > 0) {
+        slideshowImages.forEach((imageSrc, index) => {
+            const img = document.createElement('img');
+            img.src = imageSrc;
+            img.alt = title;
+            img.className = 'modal-slide w-full h-full object-cover absolute inset-0 transition-opacity duration-1000';
+            img.style.opacity = index === 0 ? '1' : '0';
+            modalImageContainer.appendChild(img);
+        });
+
+        // Start slideshow if more than one image
+        if (slideshowImages.length > 1) {
+            let currentIndex = 0;
+            const slides = modalImageContainer.querySelectorAll('.modal-slide');
+            
+            modalSlideshowInterval = setInterval(() => {
+                slides[currentIndex].style.opacity = '0';
+                currentIndex = (currentIndex + 1) % slides.length;
+                slides[currentIndex].style.opacity = '1';
+            }, 3000);
+        }
     }
 
     modal.classList.add('active');
@@ -467,6 +487,12 @@ function closeModal(event) {
     const modal = document.getElementById('mobileModal');
     modal.classList.remove('active');
     document.body.style.overflow = '';
+    
+    // Clear slideshow interval
+    if (modalSlideshowInterval) {
+        clearInterval(modalSlideshowInterval);
+        modalSlideshowInterval = null;
+    }
 }
 
 // Handle window resize
@@ -537,6 +563,22 @@ window.addEventListener('resize', () => {
     border-radius: 0.75rem 0.75rem 0 0;
 }
 
+/* Modal slideshow container */
+.modal-slideshow {
+    position: relative;
+    background-color: white; /* White background to match modal */
+}
+
+.modal-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover to fill the space */
+    object-position: center 40%; /* Position to show more of the students */
+    transition: opacity 1s ease-in-out;
+}
+
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -576,7 +618,7 @@ window.addEventListener('resize', () => {
     }
 
     .program-card {
-        height: 180px !important;
+        height: 300px !important; /* Increased from 250px to 300px */
         flex: none !important;
     }
 
@@ -589,21 +631,55 @@ window.addEventListener('resize', () => {
         display: block !important;
     }
 
-    /* Adjust overlay for mobile */
-    .program-card .absolute.inset-0.bg-black\/20 {
-        background: rgba(0, 0, 0, 0.3) !important;
+    /* Center images properly for mobile - show the full composition */
+    .mobile-slideshow .slide {
+        object-fit: cover !important;
+        object-position: center 35% !important; /* Adjust to show more of upper body */
     }
 
-    /* Reduce text size in mobile */
+    /* Adjust overlay for mobile */
+    .program-card .absolute.inset-0.bg-black\/20 {
+        background: rgba(0, 0, 0, 0.35) !important;
+    }
+
+    /* IMPROVED RESPONSIVE TEXT - works across different phone screens */
     .program-card .text-programoffer {
-        font-size: 28px !important;
-        line-height: 1.2 !important;
+        /* Use vw units for more consistent sizing across devices */
+        font-size: clamp(28px, 8.5vw, 40px) !important;
+        line-height: 1.1 !important;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        letter-spacing: 0.5px;
+        font-weight: 900 !important;
+    }
+
+    /* Ensure consistent text positioning across devices */
+    .program-card .collapsed-view {
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        padding: 0 0.75rem !important;
+    }
+
+    .program-card .collapsed-view > div {
+        position: relative !important;
+        bottom: 0 !important;
+        top: auto !important;
+        transform: none !important;
+        padding-bottom: clamp(1rem, 4vw, 1.5rem) !important;
+        width: 100%;
     }
 
     /* Hide desktop expansion elements on mobile */
     .program-card .expanded-view,
     .program-card .squished-view {
         display: none !important;
+    }
+}
+
+/* Specific adjustments for smaller screens (like Vivo Y12) */
+@media (max-width: 767px) and (max-width: 400px) {
+    .program-card .text-programoffer {
+        font-size: clamp(26px, 9vw, 36px) !important;
     }
 }
 </style>

@@ -2,8 +2,8 @@ import './bootstrap';
 
 
 //CAMPUS FACILITIES
-
 document.addEventListener('DOMContentLoaded', function() {
+    // Desktop elements
     const backgrounds = document.querySelectorAll('.facility-bg');
     const facilityItems = document.querySelectorAll('.facility-item');
     const facilityDropdown = document.getElementById('facilityDropdown');
@@ -17,6 +17,23 @@ document.addEventListener('DOMContentLoaded', function() {
     const nextSlide = document.getElementById('nextSlide');
     const dotsContainer = document.getElementById('dotsContainer');
     const locationBtn = document.getElementById('locationBtn');
+    
+    // Mobile elements
+    const backgroundsMobile = document.querySelectorAll('.facility-bg-mobile');
+    const facilityItemsMobile = document.querySelectorAll('.facility-item-mobile');
+    const facilityDropdownMobile = document.getElementById('facilityDropdownMobile');
+    const searchInputMobile = document.getElementById('facilitySearchMobile');
+    const dropdownToggleMobile = document.getElementById('dropdownToggleMobile');
+    const dropdownIconMobile = document.querySelector('.dropdownIconMobile');
+    const facilityTitleMobile = document.getElementById('facilityTitleMobile');
+    const facilityDescriptionMobile = document.getElementById('facilityDescriptionMobile');
+    const carouselTrackMobile = document.getElementById('carouselTrackMobile');
+    const prevSlideMobile = document.getElementById('prevSlideMobile');
+    const nextSlideMobile = document.getElementById('nextSlideMobile');
+    const dotsContainerMobile = document.getElementById('dotsContainerMobile');
+    const locationBtnMobile = document.getElementById('locationBtnMobile');
+    
+    // Shared elements
     const mapModal = document.getElementById('mapModal');
     const closeMapBtn = document.getElementById('closeMapBtn');
     const mapModalContent = document.getElementById('mapModalContent');
@@ -26,6 +43,11 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentCarouselSlide = 0;
     let currentSelectedImage = 0;
     let currentFacilityIndex = 0;
+    
+    // Mobile state
+    let currentCarouselSlideMobile = 0;
+    let currentSelectedImageMobile = 0;
+    let currentFacilityIndexMobile = 0;
 
     const facilityData = [
         {
@@ -135,47 +157,137 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     ];
 
+    // ==================== MODAL FUNCTIONS ====================
+    let scrollPosition = 0;
+    
     function openMapModal() {
+        if (!mapModal) return;
+        
+        // Save current scroll position
+        scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+        
         mapModal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+        document.body.style.top = `-${scrollPosition}px`;
+        
         requestAnimationFrame(() => {
             mapModal.classList.remove('opacity-0');
             setTimeout(() => {
-                mapModalContent.classList.remove('scale-95', 'opacity-0');
-                mapModalContent.classList.add('scale-100', 'opacity-100');
+                if (mapModalContent) {
+                    mapModalContent.classList.remove('scale-95', 'opacity-0');
+                    mapModalContent.classList.add('scale-100', 'opacity-100');
+                }
             }, 50);
         });
     }
 
     function closeMapModal() {
+        if (!mapModal || !mapModalContent) return;
+        
         mapModalContent.classList.remove('scale-100', 'opacity-100');
         mapModalContent.classList.add('scale-95', 'opacity-0');
         mapModal.classList.add('opacity-0');
+        
         setTimeout(() => {
             mapModal.classList.add('hidden');
             document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
+            document.body.style.top = '';
+            
+            // Restore scroll position
+            window.scrollTo(0, scrollPosition);
         }, 300);
     }
 
     // Make closeMapModal available globally for SVG map
     window.closeMapModal = closeMapModal;
 
-    locationBtn.addEventListener('click', openMapModal);
-    closeMapBtn.addEventListener('click', closeMapModal);
+    // Desktop location button
+    if (locationBtn) {
+        locationBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            openMapModal();
+        });
+    }
 
-    mapModal.addEventListener('click', (e) => {
-        if (e.target === mapModal) {
+    // Mobile location button
+    if (locationBtnMobile) {
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        locationBtnMobile.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        locationBtnMobile.addEventListener('touchend', function(e) {
+            touchEndY = e.changedTouches[0].clientY;
+            // Only trigger if it's a tap (not a scroll)
+            if (Math.abs(touchEndY - touchStartY) < 10) {
+                e.preventDefault();
+                openMapModal();
+            }
+        });
+        
+        // Fallback for desktop testing
+        locationBtnMobile.addEventListener('click', function(e) {
+            e.preventDefault();
+            openMapModal();
+        });
+    }
+
+    // Close button
+    if (closeMapBtn) {
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        closeMapBtn.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        closeMapBtn.addEventListener('touchend', function(e) {
+            touchEndY = e.changedTouches[0].clientY;
+            if (Math.abs(touchEndY - touchStartY) < 10) {
+                e.preventDefault();
+                closeMapModal();
+            }
+        });
+        
+        closeMapBtn.addEventListener('click', function(e) {
+            e.preventDefault();
             closeMapModal();
-        }
-    });
+        });
+    }
 
+    // Modal backdrop
+    if (mapModal) {
+        mapModal.addEventListener('click', (e) => {
+            if (e.target === mapModal) {
+                closeMapModal();
+            }
+        });
+        mapModal.addEventListener('touchend', (e) => {
+            if (e.target === mapModal) {
+                e.preventDefault();
+                closeMapModal();
+            }
+        });
+    }
+
+    // Escape key
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !mapModal.classList.contains('hidden')) {
+        if (e.key === 'Escape' && mapModal && !mapModal.classList.contains('hidden')) {
             closeMapModal();
         }
     });
 
+    // ==================== DESKTOP CAROUSEL FUNCTIONS ====================
     function loadFacilityCarousel(facilityIndex) {
+        if (!carouselTrack || !dotsContainer) return;
+        
         const facility = facilityData[facilityIndex];
         const images = facility.images;
         const totalSlides = Math.ceil(images.length / 3);
@@ -214,11 +326,13 @@ document.addEventListener('DOMContentLoaded', function() {
             dotsContainer.appendChild(dot);
         }
 
-        backgrounds.forEach((bg, i) => {
-            if (images[i]) {
-                bg.style.backgroundImage = `url('${images[i]}')`;
-            }
-        });
+        if (backgrounds.length > 0) {
+            backgrounds.forEach((bg, i) => {
+                if (images[i]) {
+                    bg.style.backgroundImage = `url('${images[i]}')`;
+                }
+            });
+        }
 
         currentCarouselSlide = 0;
         currentSelectedImage = 0;
@@ -232,7 +346,13 @@ document.addEventListener('DOMContentLoaded', function() {
     function attachCarouselImageListeners() {
         const carouselImages = document.querySelectorAll('.carousel-image-wrapper');
         carouselImages.forEach(img => {
-            img.addEventListener('click', function() {
+            img.addEventListener('click', function(e) {
+                e.preventDefault();
+                const imgIndex = parseInt(this.getAttribute('data-img-index'));
+                selectCarouselImage(imgIndex);
+            });
+            img.addEventListener('touchend', function(e) {
+                e.preventDefault();
                 const imgIndex = parseInt(this.getAttribute('data-img-index'));
                 selectCarouselImage(imgIndex);
             });
@@ -242,7 +362,13 @@ document.addEventListener('DOMContentLoaded', function() {
     function attachDotListeners() {
         const carouselDots = document.querySelectorAll('.carousel-dot');
         carouselDots.forEach(dot => {
-            dot.addEventListener('click', () => {
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                const slideIndex = parseInt(dot.dataset.slide);
+                updateCarousel(slideIndex);
+            });
+            dot.addEventListener('touchend', (e) => {
+                e.preventDefault();
                 const slideIndex = parseInt(dot.dataset.slide);
                 updateCarousel(slideIndex);
             });
@@ -251,8 +377,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function changeFacility(index) {
         currentFacilityIndex = index;
-        facilityTitle.textContent = facilityData[index].title;
-        facilityDescription.textContent = facilityData[index].description;
+        if (facilityTitle) facilityTitle.textContent = facilityData[index].title;
+        if (facilityDescription) facilityDescription.textContent = facilityData[index].description;
 
         facilityItems.forEach((item, i) => {
             item.classList.remove('bg-white/5');
@@ -267,6 +393,8 @@ document.addEventListener('DOMContentLoaded', function() {
     window.changeFacility = changeFacility;
 
     function updateCarousel(slideIndex) {
+        if (!carouselTrack) return;
+        
         carouselTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
         const carouselDots = document.querySelectorAll('.carousel-dot');
         carouselDots.forEach((dot, i) => {
@@ -295,73 +423,364 @@ document.addEventListener('DOMContentLoaded', function() {
             selectedImg.classList.add('border-white', 'opacity-100');
         }
 
-        backgrounds.forEach((bg, i) => {
-            if (i === imgIndex) {
-                bg.classList.remove('opacity-0');
-                bg.classList.add('active');
-            } else {
-                bg.classList.add('opacity-0');
-                bg.classList.remove('active');
-            }
-        });
+        if (backgrounds.length > 0) {
+            backgrounds.forEach((bg, i) => {
+                if (i === imgIndex) {
+                    bg.classList.remove('opacity-0');
+                    bg.classList.add('active');
+                } else {
+                    bg.classList.add('opacity-0');
+                    bg.classList.remove('active');
+                }
+            });
+        }
 
         currentSelectedImage = imgIndex;
     }
 
-    loadFacilityCarousel(0);
+    // ==================== MOBILE CAROUSEL FUNCTIONS ====================
+    function loadFacilityCarouselMobile(facilityIndex) {
+        if (!carouselTrackMobile || !dotsContainerMobile) return;
+        
+        const facility = facilityData[facilityIndex];
+        const images = facility.images;
+        const totalSlides = Math.ceil(images.length / 3);
 
-    prevSlide.addEventListener('click', () => {
-        const totalSlides = dotsContainer.children.length;
-        const newSlide = currentCarouselSlide === 0 ? totalSlides - 1 : currentCarouselSlide - 1;
-        updateCarousel(newSlide);
-    });
+        carouselTrackMobile.innerHTML = '';
+        dotsContainerMobile.innerHTML = '';
 
-    nextSlide.addEventListener('click', () => {
-        const totalSlides = dotsContainer.children.length;
-        const newSlide = (currentCarouselSlide + 1) % totalSlides;
-        updateCarousel(newSlide);
-    });
-
-    dropdownToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isHidden = facilityDropdown.classList.contains('hidden');
-        if (isHidden) {
-            facilityDropdown.classList.remove('hidden');
-            dropdownIcon.style.transform = 'rotate(180deg)';
-        } else {
-            facilityDropdown.classList.add('hidden');
-            dropdownIcon.style.transform = 'rotate(0deg)';
+        for (let i = 0; i < totalSlides; i++) {
+            for (let j = 0; j < 3; j++) {
+                const imgIndex = i * 3 + j;
+                if (imgIndex < images.length) {
+                    const img = document.createElement('img');
+                    img.src = images[imgIndex];
+                    img.alt = `${facility.title} ${imgIndex + 1}`;
+                    img.className = 'w-24 h-16 object-cover rounded-lg flex-shrink-0';
+                    img.setAttribute('data-mobile-img-index', imgIndex);
+                    carouselTrackMobile.appendChild(img);
+                }
+            }
         }
-    });
 
-    document.addEventListener('click', (e) => {
-        const container = searchInput.closest('.relative');
-        if (!container.contains(e.target)) {
-            facilityDropdown.classList.add('hidden');
-            dropdownIcon.style.transform = 'rotate(0deg)';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = `w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/30'} transition-all`;
+            dot.setAttribute('data-mobile-slide', i);
+            dotsContainerMobile.appendChild(dot);
         }
-    });
 
-    facilityItems.forEach((item, index) => {
-        item.addEventListener('click', () => {
-            changeFacility(index);
-            facilityDropdown.classList.add('hidden');
-            dropdownIcon.style.transform = 'rotate(0deg)';
-            searchInput.value = item.querySelector('span').textContent;
-        });
-    });
-
-    searchInput.addEventListener('input', (e) => {
-        const term = e.target.value.toLowerCase();
-        if (!facilityDropdown.classList.contains('hidden')) {
-            facilityItems.forEach(item => {
-                const text = item.querySelector('span').textContent.toLowerCase();
-                item.style.display = text.includes(term) ? 'flex' : 'none';
+        if (backgroundsMobile.length > 0) {
+            backgroundsMobile.forEach((bg, i) => {
+                if (images[i]) {
+                    bg.style.backgroundImage = `url('${images[i]}')`;
+                }
             });
         }
+
+        currentCarouselSlideMobile = 0;
+        currentSelectedImageMobile = 0;
+        carouselTrackMobile.style.transform = 'translateX(0)';
+
+        selectCarouselImageMobile(0);
+        attachCarouselImageListenersMobile();
+        attachDotListenersMobile();
+    }
+
+    function attachCarouselImageListenersMobile() {
+        const carouselImages = carouselTrackMobile.querySelectorAll('img');
+        carouselImages.forEach(img => {
+            img.addEventListener('click', function(e) {
+                e.preventDefault();
+                const imgIndex = parseInt(this.getAttribute('data-mobile-img-index'));
+                selectCarouselImageMobile(imgIndex);
+            });
+            img.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                const imgIndex = parseInt(this.getAttribute('data-mobile-img-index'));
+                selectCarouselImageMobile(imgIndex);
+            });
+        });
+    }
+
+    function attachDotListenersMobile() {
+        const dots = dotsContainerMobile.querySelectorAll('div');
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                const slideIndex = parseInt(dot.dataset.mobileSlide);
+                updateCarouselMobile(slideIndex);
+            });
+            dot.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                const slideIndex = parseInt(dot.dataset.mobileSlide);
+                updateCarouselMobile(slideIndex);
+            });
+        });
+    }
+
+    function changeFacilityMobile(index) {
+        currentFacilityIndexMobile = index;
+        if (facilityTitleMobile) facilityTitleMobile.textContent = facilityData[index].title;
+        if (facilityDescriptionMobile) facilityDescriptionMobile.textContent = facilityData[index].description;
+
+        facilityItemsMobile.forEach((item, i) => {
+            item.classList.remove('bg-white/5');
+            if (i === index) item.classList.add('bg-white/5');
+        });
+
+        loadFacilityCarouselMobile(index);
+    }
+
+    // Make changeFacilityMobile available globally
+    window.changeFacilityMobile = changeFacilityMobile;
+
+    function updateCarouselMobile(slideIndex) {
+        if (!carouselTrackMobile) return;
+        
+        const slideWidth = 104; // 96px width + 8px gap
+        carouselTrackMobile.style.transform = `translateX(-${slideIndex * slideWidth * 3}px)`;
+        
+        const dots = dotsContainerMobile.querySelectorAll('div');
+        dots.forEach((dot, i) => {
+            if (i === slideIndex) {
+                dot.classList.remove('bg-white/30');
+                dot.classList.add('bg-white');
+            } else {
+                dot.classList.remove('bg-white');
+                dot.classList.add('bg-white/30');
+            }
+        });
+        currentCarouselSlideMobile = slideIndex;
+    }
+
+    function selectCarouselImageMobile(imgIndex) {
+        if (backgroundsMobile.length > 0) {
+            backgroundsMobile.forEach((bg, i) => {
+                if (i === imgIndex) {
+                    bg.classList.remove('opacity-0');
+                    bg.classList.add('active');
+                } else {
+                    bg.classList.add('opacity-0');
+                    bg.classList.remove('active');
+                }
+            });
+        }
+
+        currentSelectedImageMobile = imgIndex;
+    }
+
+    // ==================== DESKTOP DROPDOWN ====================
+    if (dropdownToggle && facilityDropdown && dropdownIcon) {
+        const toggleDropdown = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isHidden = facilityDropdown.classList.contains('hidden');
+            if (isHidden) {
+                facilityDropdown.classList.remove('hidden');
+                dropdownIcon.style.transform = 'rotate(180deg)';
+            } else {
+                facilityDropdown.classList.add('hidden');
+                dropdownIcon.style.transform = 'rotate(0deg)';
+            }
+        };
+
+        dropdownToggle.addEventListener('click', toggleDropdown);
+    }
+
+    // Close desktop dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (searchInput && facilityDropdown && dropdownIcon) {
+            const container = searchInput.closest('.relative');
+            if (container && !container.contains(e.target)) {
+                facilityDropdown.classList.add('hidden');
+                dropdownIcon.style.transform = 'rotate(0deg)';
+            }
+        }
     });
 
-    // Map search functionality
+    // Desktop facility items
+    facilityItems.forEach((item, index) => {
+        const selectFacility = (e) => {
+            e.preventDefault();
+            changeFacility(index);
+            if (facilityDropdown) facilityDropdown.classList.add('hidden');
+            if (dropdownIcon) dropdownIcon.style.transform = 'rotate(0deg)';
+            if (searchInput) searchInput.value = item.querySelector('span').textContent;
+        };
+
+        item.addEventListener('click', selectFacility);
+        item.addEventListener('touchend', selectFacility);
+    });
+
+    // Desktop search input
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            if (facilityDropdown && !facilityDropdown.classList.contains('hidden')) {
+                facilityItems.forEach(item => {
+                    const text = item.querySelector('span').textContent.toLowerCase();
+                    item.style.display = text.includes(term) ? 'flex' : 'none';
+                });
+            }
+        });
+    }
+
+    // ==================== MOBILE DROPDOWN ====================
+    if (dropdownToggleMobile && facilityDropdownMobile && dropdownIconMobile) {
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        dropdownToggleMobile.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        dropdownToggleMobile.addEventListener('touchend', function(e) {
+            touchEndY = e.changedTouches[0].clientY;
+            if (Math.abs(touchEndY - touchStartY) < 10) {
+                e.preventDefault();
+                e.stopPropagation();
+                const isHidden = facilityDropdownMobile.classList.contains('hidden');
+                if (isHidden) {
+                    facilityDropdownMobile.classList.remove('hidden');
+                    dropdownIconMobile.style.transform = 'rotate(180deg)';
+                } else {
+                    facilityDropdownMobile.classList.add('hidden');
+                    dropdownIconMobile.style.transform = 'rotate(0deg)';
+                }
+            }
+        });
+        
+        // Fallback for desktop
+        dropdownToggleMobile.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isHidden = facilityDropdownMobile.classList.contains('hidden');
+            if (isHidden) {
+                facilityDropdownMobile.classList.remove('hidden');
+                dropdownIconMobile.style.transform = 'rotate(180deg)';
+            } else {
+                facilityDropdownMobile.classList.add('hidden');
+                dropdownIconMobile.style.transform = 'rotate(0deg)';
+            }
+        });
+    }
+
+    // Close mobile dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (searchInputMobile && facilityDropdownMobile && dropdownIconMobile) {
+            const container = searchInputMobile.closest('.relative');
+            if (container && !container.contains(e.target)) {
+                facilityDropdownMobile.classList.add('hidden');
+                dropdownIconMobile.style.transform = 'rotate(0deg)';
+            }
+        }
+    });
+
+    document.addEventListener('touchend', (e) => {
+        if (searchInputMobile && facilityDropdownMobile && dropdownIconMobile) {
+            const container = searchInputMobile.closest('.relative');
+            if (container && !container.contains(e.target)) {
+                facilityDropdownMobile.classList.add('hidden');
+                dropdownIconMobile.style.transform = 'rotate(0deg)';
+            }
+        }
+    });
+
+    // Mobile facility items
+    facilityItemsMobile.forEach((item, index) => {
+        const selectFacilityMobile = (e) => {
+            e.preventDefault();
+            changeFacilityMobile(index);
+            if (facilityDropdownMobile) facilityDropdownMobile.classList.add('hidden');
+            if (dropdownIconMobile) dropdownIconMobile.style.transform = 'rotate(0deg)';
+            if (searchInputMobile) searchInputMobile.value = item.querySelector('span').textContent;
+        };
+
+        item.addEventListener('click', selectFacilityMobile);
+        item.addEventListener('touchend', selectFacilityMobile);
+    });
+
+    // Mobile search input
+    if (searchInputMobile) {
+        searchInputMobile.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            if (facilityDropdownMobile && !facilityDropdownMobile.classList.contains('hidden')) {
+                facilityItemsMobile.forEach(item => {
+                    const text = item.querySelector('span').textContent.toLowerCase();
+                    item.style.display = text.includes(term) ? 'flex' : 'none';
+                });
+            }
+        });
+
+        searchInputMobile.addEventListener('touchstart', (e) => {
+            e.stopPropagation();
+        });
+
+        searchInputMobile.addEventListener('focus', () => {
+            if (facilityDropdownMobile && dropdownIconMobile) {
+                facilityDropdownMobile.classList.remove('hidden');
+                dropdownIconMobile.style.transform = 'rotate(180deg)';
+            }
+        });
+    }
+
+    // ==================== CAROUSEL NAVIGATION ====================
+    // Desktop
+    if (prevSlide) {
+        const prevHandler = (e) => {
+            e.preventDefault();
+            if (dotsContainer) {
+                const totalSlides = dotsContainer.children.length;
+                const newSlide = currentCarouselSlide === 0 ? totalSlides - 1 : currentCarouselSlide - 1;
+                updateCarousel(newSlide);
+            }
+        };
+        prevSlide.addEventListener('click', prevHandler);
+        prevSlide.addEventListener('touchend', prevHandler);
+    }
+
+    if (nextSlide) {
+        const nextHandler = (e) => {
+            e.preventDefault();
+            if (dotsContainer) {
+                const totalSlides = dotsContainer.children.length;
+                const newSlide = (currentCarouselSlide + 1) % totalSlides;
+                updateCarousel(newSlide);
+            }
+        };
+        nextSlide.addEventListener('click', nextHandler);
+        nextSlide.addEventListener('touchend', nextHandler);
+    }
+
+    // Mobile
+    if (prevSlideMobile) {
+        const prevHandlerMobile = (e) => {
+            e.preventDefault();
+            if (dotsContainerMobile) {
+                const totalSlides = dotsContainerMobile.children.length;
+                const newSlide = currentCarouselSlideMobile === 0 ? totalSlides - 1 : currentCarouselSlideMobile - 1;
+                updateCarouselMobile(newSlide);
+            }
+        };
+        prevSlideMobile.addEventListener('click', prevHandlerMobile);
+        prevSlideMobile.addEventListener('touchend', prevHandlerMobile);
+    }
+
+    if (nextSlideMobile) {
+        const nextHandlerMobile = (e) => {
+            e.preventDefault();
+            if (dotsContainerMobile) {
+                const totalSlides = dotsContainerMobile.children.length;
+                const newSlide = (currentCarouselSlideMobile + 1) % totalSlides;
+                updateCarouselMobile(newSlide);
+            }
+        };
+        nextSlideMobile.addEventListener('click', nextHandlerMobile);
+        nextSlideMobile.addEventListener('touchend', nextHandlerMobile);
+    }
+
+    // ==================== MAP SEARCH ====================
     if (mapSearch) {
         mapSearch.addEventListener('input', (e) => {
             const term = e.target.value.toLowerCase();
@@ -369,21 +788,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
             facilityAreas.forEach(area => {
                 const facilityIndex = parseInt(area.getAttribute('data-facility'));
-                const facilityName = facilityData[facilityIndex].title.toLowerCase();
+                if (facilityData[facilityIndex]) {
+                    const facilityName = facilityData[facilityIndex].title.toLowerCase();
 
-                if (term && facilityName.includes(term)) {
-                    area.style.filter = 'drop-shadow(0 0 30px rgba(74, 222, 128, 0.8))';
-                } else if (term) {
-                    area.style.opacity = '0.3';
-                } else {
-                    area.style.filter = '';
-                    area.style.opacity = '1';
+                    if (term && facilityName.includes(term)) {
+                        area.style.filter = 'drop-shadow(0 0 30px rgba(74, 222, 128, 0.8))';
+                    } else if (term) {
+                        area.style.opacity = '0.3';
+                    } else {
+                        area.style.filter = '';
+                        area.style.opacity = '1';
+                    }
                 }
             });
         });
+
+        mapSearch.addEventListener('touchstart', (e) => {
+            e.stopPropagation();
+        });
+    }
+
+    // ==================== INITIALIZATION ====================
+    // Load desktop carousel if elements exist
+    if (carouselTrack && dotsContainer) {
+        loadFacilityCarousel(0);
+    }
+
+    // Load mobile carousel if elements exist
+    if (carouselTrackMobile && dotsContainerMobile) {
+        loadFacilityCarouselMobile(0);
     }
 });
-
 //END CAMPUS FACILITIES
 
 // VICINITY MAP
