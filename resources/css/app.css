@@ -150,8 +150,8 @@ body, html {
 /* END CAMPUS FAILITIES */
 
 
-
 /* VICINITY MAP */
+
 .facility-area:hover .facility-fill {
     fill: #4ade80 !important;
     opacity: 0.8 !important;
@@ -195,7 +195,73 @@ body, html {
     cursor: grab;
 }
 
-/* END VICINITY MAP */
+/* Matched facilities - Dark black/gray, NO ANIMATION - HIGHEST PRIORITY */
+.facility-matched {
+    z-index: 100 !important;
+    opacity: 1 !important; /* Force full opacity */
+    filter: drop-shadow(0 0 20px rgba(31, 41, 55, 0.8)) !important;
+    transition: all 0.2s ease !important; /* Faster transition */
+}
 
+.facility-matched rect {
+    fill: #1f2937 !important; /* Dark gray-black */
+    stroke: #000000 !important; /* Pure black border */
+    stroke-width: 12px !important;
+    transition: all 0.2s ease !important;
+}
+
+.facility-matched path {
+    fill: #1f2937 !important;
+    stroke: #000000 !important;
+    stroke-width: 12px !important;
+    transition: all 0.2s ease !important;
+}
+
+.facility-matched text {
+    font-weight: 700 !important;
+    fill: #ffffff !important; /* White text for contrast on black */
+    transition: all 0.2s ease !important;
+}
+
+/* Dimmed non-matching facilities - IMMEDIATE SHIFT BACK - HIGHEST PRIORITY */
+.facility-dimmed {
+    opacity: 0.2 !important; /* Force low opacity */
+    filter: grayscale(0.6) blur(0.8px) !important;
+    transform-origin: center !important;
+    transition: all 0.2s ease !important; /* Faster transition for immediate response */
+    z-index: 1 !important; /* Lower than matched */
+}
+
+.facility-dimmed rect {
+    transition: all 0.2s ease !important;
+}
+
+.facility-dimmed path {
+    transition: all 0.2s ease !important;
+}
+
+.facility-dimmed text {
+    transition: all 0.2s ease !important;
+}
+
+.facility-dimmed:hover {
+    opacity: 0.4 !important;
+    filter: grayscale(0.4) blur(0px) !important;
+}
+
+/* CRITICAL: Override any default facility styles when dimmed or matched */
+.facility-area.facility-dimmed rect,
+.facility-area.facility-dimmed path {
+    fill: inherit !important;
+    stroke: inherit !important;
+}
+
+.facility-area.facility-matched rect,
+.facility-area.facility-matched path {
+    fill: #1f2937 !important;
+    stroke: #000000 !important;
+}
+
+/* END VICINITY MAP */
 
 

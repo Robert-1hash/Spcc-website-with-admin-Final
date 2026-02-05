@@ -1,5 +1,6 @@
 {{-- Interactive SVG Map Component --}}
 <div class="w-full h-full relative bg-[#1a1a1a] rounded-xl overflow-hidden">
+
     {{-- SVG Container --}}
     <div id="svgMapContainer" class="w-full h-full relative">
         <svg id="interactiveMap" class="w-full h-full" viewBox="0 0 12669 8282" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -26,485 +27,520 @@
         <rect x="2951.81" y="3931.76" width="648.904" height="1421.94" fill="#D9D9D9"/>
 
         <!-- Facility 102 -->
-        <g class="facility-area facility-fill" data-facility="16" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="8" style="cursor: pointer;">
             <rect x="1160.05" y="2311.54" width="937.571" height="992.187" fill="#001E5B"/>
             <rect x="1160.05" y="2311.54" width="937.571" height="992.187" stroke="black" stroke-width="9.10263"/>
-            <text x="1648.8355" y="2807.6335" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" fill="white">102</text>
-            <text x="1648.8355" y="2948.5375" text-anchor="middle" font-size="48px" font-weight="600" fill="white">Accounting's Office</text>
+            <text x="1648.8355" y="2807.6335" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="400" fill="white">102</text>
+            <text x="1648.8355" y="2948.5375" text-anchor="middle" font-size="48px" font-weight="400" fill="white">Accounting's Office</text>
         </g>
 
-        <!-- Facility 0 -->
-        <g class="facility-area facility-fill" data-facility="0" style="cursor: pointer;">
-            <rect x="4088.67" y="1335.66" width="531.998" height="774.735" fill="#F7F184"/>
-            <rect x="4088.67" y="1335.66" width="531.998" height="774.735" stroke="black" stroke-width="9.10263"/>
-            <text x="4354.669" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="100px" font-weight="800" opacity="0.5" fill="black">Room 0</text>
-            <text x="4354.669" y="1835" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
 
-        <!-- Facility 1 -->
-        <g class="facility-area facility-fill" data-facility="1" style="cursor: pointer;">
-            <rect x="4628.59" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
-            <rect x="4628.59" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-            <text x="4902.1745" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="100px" font-weight="800" opacity="0.5" fill="black">Room 1</text>
-            <text x="4902.1745" y="1835" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 2 -->
-        <g class="facility-area facility-fill" data-facility="2" style="cursor: pointer;">
-            <rect x="5183.65" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
-            <rect x="5183.65" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-            <text x="5457.2345" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="100px" font-weight="800" opacity="0.5" fill="black">Room 2</text>
-            <text x="5457.2345" y="1835" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 3 -->
         <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
-            <rect x="5738.71" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
-            <rect x="5738.71" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-            <text x="6012.2945" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="100px" font-weight="800" opacity="0.5" fill="black">Room 3</text>
-            <text x="6012.2945" y="1835" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
+        <!-- Facility 115 -->
+            <g>
+                <rect x="4088.67" y="1335.66" width="531.998" height="774.735" fill="white"/>
+                <rect x="4088.67" y="1335.66" width="531.998" height="774.735" stroke="black" stroke-width="9.10263"/>
+                <text x="4354.669" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">115</text>
+            </g>
+
+            <!-- Facility 116 -->
+            <g>
+                <rect x="4628.59" y="1335.66" width="547.169" height="774.735" fill="white"/>
+                <rect x="4628.59" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
+                <text x="4902.1745" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">116</text>
+            </g>
+
+            <!-- Facility 117 -->
+            <g>
+                <rect x="5183.65" y="1335.66" width="547.169" height="774.735" fill="white"/>
+                <rect x="5183.65" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
+                <text x="5457.2345" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">117</text>
+            </g>
+
+            <!-- Facility 118 -->
+            <g>
+                <rect x="5738.71" y="1335.66" width="547.169" height="774.735" fill="white"/>
+                <rect x="5738.71" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
+                <text x="6012.2945" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">118</text>
+            </g>
+
+            <!-- Facility 119 -->
+            <g>
+                <rect x="6293.74" y="1335.66" width="547.169" height="774.735" fill="white"/>
+                <rect x="6293.74" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
+                <text x="6567.3245" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">119</text>
+            </g>
+
+            <!-- Facility 120 -->
+            <g>
+                <rect x="6848.79" y="1335.66" width="584.591" height="611.899" fill="white"/>
+                <rect x="6848.79" y="1335.66" width="584.591" height="611.899" stroke="black" stroke-width="9.10263"/>
+                <text x="7141.0855" y="1641.6095" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">120</text>
+            </g>
         </g>
 
-        <!-- Facility 4 -->
-        <g class="facility-area facility-fill" data-facility="4" style="cursor: pointer;">
-            <rect x="6293.74" y="1335.66" width="547.169" height="774.735" fill="#F7F184"/>
-            <rect x="6293.74" y="1335.66" width="547.169" height="774.735" stroke="black" stroke-width="9.10263"/>
-            <text x="6567.3245" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="100px" font-weight="800" opacity="0.5" fill="black">Room 4</text>
-            <text x="6567.3245" y="1835" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
+
+        <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
+                <!-- Facility 123 -->
+            <g>
+                <rect x="6258.44" y="2346.86" width="586.614" height="786.872" fill="white"/>
+                <rect x="6258.44" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
+                <text x="6551.747" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">123</text>
+                {{-- <text x="6551.747" y="2868.2" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 124 -->
+            <g>
+                <rect x="5664.02" y="2346.86" width="586.614" height="786.872" fill="white"/>
+                <rect x="5664.02" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
+                <text x="5957.327" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">124</text>
+                {{-- <text x="5957.327" y="2868.2" text-anchor="middle" font-size="36px" font-weight="500" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 125 -->
+            <g>
+                <rect x="5069.62" y="2346.86" width="586.614" height="786.872" fill="white"/>
+                <rect x="5069.62" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
+                <text x="5362.927" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">125</text>
+                {{-- <text x="5362.927" y="2868.2" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
         </g>
 
-        <!-- Facility 15 -->
-        <g class="facility-area facility-fill" data-facility="15" style="cursor: pointer;">
-            <rect x="6848.79" y="1335.66" width="584.591" height="611.899" fill="white"/>
-            <rect x="6848.79" y="1335.66" width="584.591" height="611.899" stroke="black" stroke-width="9.10263"/>
-            <text x="7141.0855" y="1641.6095" text-anchor="middle" dominant-baseline="middle" font-size="110px" font-weight="800" opacity="0.5" fill="black">Room 15</text>
-            <text x="7141.0855" y="1750" text-anchor="middle" font-size="38px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 7 -->
-        <g class="facility-area facility-fill" data-facility="7" style="cursor: pointer;">
-            <rect x="6258.44" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
-            <rect x="6258.44" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
-            <text x="6551.747" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="800" opacity="0.5" fill="black">Room 7</text>
-            <text x="6551.747" y="2868.2" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 6 -->
-        <g class="facility-area facility-fill" data-facility="6" style="cursor: pointer;">
-            <rect x="5664.02" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
-            <rect x="5664.02" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
-            <text x="5957.327" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="800" opacity="0.5" fill="black">Room 6</text>
-            <text x="5957.327" y="2868.2" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 5 -->
-        <g class="facility-area facility-fill" data-facility="5" style="cursor: pointer;">
-            <rect x="5069.62" y="2346.86" width="586.614" height="786.872" fill="#F7F184"/>
-            <rect x="5069.62" y="2346.86" width="586.614" height="786.872" stroke="black" stroke-width="9.10263"/>
-            <text x="5362.927" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="800" opacity="0.5" fill="black">Room 5</text>
-            <text x="5362.927" y="2868.2" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 8 -->
+        <!-- Facility 109 -->
         <g class="facility-area facility-fill" data-facility="8" style="cursor: pointer;">
-            <rect x="2104.63" y="3516.5" width="658.424" height="452.098" fill="#FFCEEF"/>
+            <rect x="2104.63" y="3516.5" width="658.424" height="452.098" fill="white"/>
             <rect x="2104.63" y="3516.5" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-            <text x="2433.842" y="3742.549" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="800" opacity="0.5" fill="black">Room 8</text>
-            <text x="2433.842" y="3853.453" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="2433.842" y="3742.549" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">109</text>
+            <text x="2433.842" y="3853.453" text-anchor="middle" font-size="36px" font-weight="500" fill="black">CIT room</text>
         </g>
 
-        <!-- Facility 22 -->
-        <g class="facility-area facility-fill" data-facility="22" style="cursor: pointer;">
-            <rect x="4015.04" y="3341.91" width="836.431" height="551.215" fill="white"/>
-            <rect x="4015.04" y="3341.91" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
-            <text x="4433.2555" y="3617.5175" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 22</text>
-            <text x="4433.2555" y="3738.4215" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
+        <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
+                <!-- Facility 128 -->
+            <g>
+                <rect x="4015.04" y="3341.91" width="836.431" height="551.215" fill="white"/>
+                <rect x="4015.04" y="3341.91" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
+                <text x="4433.2555" y="3617.5175" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">128</text>
+                <text x="4433.2555" y="3738.4215" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text>
+            </g>
+
+            <!-- Facility 129 -->
+            <g>
+                <rect x="4015.04" y="3900.99" width="836.431" height="584.591" fill="white"/>
+                <rect x="4015.04" y="3900.99" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="4433.2555" y="4193.2855" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">129</text>
+                <text x="4433.2555" y="4325" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text>
+            </g>
+
+            <!-- Facility 130 -->
+            <g>
+                <rect x="4015.04" y="4460.08" width="836.431" height="584.591" fill="white"/>
+                <rect x="4015.04" y="4460.08" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="4433.2555" y="4752.3755" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">130</text>
+                <text x="4433.2555" y="4863.2795" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text>
+            </g>
         </g>
 
-        <!-- Facility 27 -->
-        <g class="facility-area facility-fill" data-facility="27" style="cursor: pointer;">
-            <rect x="4015.04" y="3900.99" width="836.431" height="584.591" fill="white"/>
-            <rect x="4015.04" y="3900.99" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="4433.2555" y="4193.2855" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 27</text>
-            <text x="4433.2555" y="4325" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 30 -->
-        <g class="facility-area facility-fill" data-facility="30" style="cursor: pointer;">
-            <rect x="4015.04" y="4460.08" width="836.431" height="584.591" fill="white"/>
-            <rect x="4015.04" y="4460.08" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="4433.2555" y="4752.3755" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 30</text>
-            <text x="4433.2555" y="4863.2795" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
 
         <!-- Facility 131 MCD -->
-        <g class="facility-area facility-fill" data-facility="33" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="15" style="cursor: pointer;">
             <rect x="4015.04" y="5019.17" width="836.431" height="584.591" fill="#001E5B"/>
             <rect x="4015.04" y="5019.17" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
             <text x="4433.2555" y="5311.4655" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" fill="white">Room 131</text>
-            <text x="4433.2555" y="5422.3695" text-anchor="middle" font-size="40px" font-weight="600" fill="white">MCD</text>
+            <text x="4433.2555" y="5422.3695" text-anchor="middle" font-size="40px" font-weight="400" fill="white">MCD</text>
         </g>
 
-        <!-- Facility 34 -->
-        <g class="facility-area facility-fill" data-facility="34" style="cursor: pointer;">
-            <rect x="4858.69" y="5019.17" width="836.431" height="584.591" fill="white"/>
-            <rect x="4858.69" y="5019.17" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="5276.9055" y="5311.4655" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 34</text>
-            <text x="5276.9055" y="5422" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
+        <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
+            <!-- Facility 132 -->
+            <g>
+                <rect x="4858.69" y="5019.17" width="836.431" height="584.591" fill="white"/>
+                <rect x="4858.69" y="5019.17" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="5276.9055" y="5311.4655" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">132</text>
+                <text x="5276.9055" y="5422" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text>
+            </g>
+
+            <!-- Facility 133 -->
+            <g>
+                <rect x="4858.69" y="4460.08" width="836.431" height="561.329" fill="white"/>
+                <rect x="4858.69" y="4460.08" width="836.431" height="561.329" stroke="black" stroke-width="9.10263"/>
+                <text x="5276.9055" y="4740.7445" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">133</text>
+                <text x="5276.9055" y="4851" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text>
+            </g>
+
+            <!-- Facility 134 -->
+            <g>
+                <rect x="4858.69" y="3900.99" width="836.431" height="551.215" fill="white"/>
+                <rect x="4858.69" y="3900.99" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
+                <text x="5276.9055" y="4176.5975" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">134</text>
+                <text x="5276.9055" y="4287" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text>
+            </g>
+
+            <!-- Facility 135 -->
+            <g>
+                <rect x="4858.69" y="3341.91" width="836.431" height="551.215" fill="white"/>
+                <rect x="4858.69" y="3341.91" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
+                <text x="5276.9055" y="3617.5175" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">135</text>
+                <text x="5276.9055" y="3728" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text>
+            </g>
         </g>
 
-        <!-- Facility 31 -->
-        <g class="facility-area facility-fill" data-facility="31" style="cursor: pointer;">
-            <rect x="4858.69" y="4460.08" width="836.431" height="561.329" fill="white"/>
-            <rect x="4858.69" y="4460.08" width="836.431" height="561.329" stroke="black" stroke-width="9.10263"/>
-            <text x="5276.9055" y="4740.7445" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 31</text>
-            <text x="5276.9055" y="4851" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 28 -->
-        <g class="facility-area facility-fill" data-facility="28" style="cursor: pointer;">
-            <rect x="4858.69" y="3900.99" width="836.431" height="551.215" fill="white"/>
-            <rect x="4858.69" y="3900.99" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
-            <text x="5276.9055" y="4176.5975" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 28</text>
-            <text x="5276.9055" y="4287" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 29 -->
-        <g class="facility-area facility-fill" data-facility="29" style="cursor: pointer;">
-            <rect x="4858.69" y="3341.91" width="836.431" height="551.215" fill="white"/>
-            <rect x="4858.69" y="3341.91" width="836.431" height="551.215" stroke="black" stroke-width="9.10263"/>
-            <text x="5276.9055" y="3617.5175" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 29</text>
-            <text x="5276.9055" y="3728" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="16" style="cursor: pointer;">
             <rect x="5897.61" y="4039.76" width="556.272" height="308.478" fill="#001E5B"/>
             <rect x="5897.61" y="4039.76" width="556.272" height="308.478" stroke="black" stroke-width="8.09123" fill="none"/>
-            <text x="6175.746" y="4194.0" text-anchor="middle" dominant-baseline="middle" font-size="100px" font-weight="800" fill="white">136</text>
-            <text x="6175.746" y="4265" text-anchor="middle" font-size="30px" font-weight="600"fill="black">BED Faculty</text>
+            <text x="6175.746" y="4194.0" text-anchor="middle" dominant-baseline="middle" font-size="100px" font-weight="400" fill="white">135</text>
+            <text x="6175.746" y="4265" text-anchor="middle" font-size="30px" font-weight="400"fill="white">BED Faculty</text>
         </g>
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
-            <rect x="5897.61"y="4355.63"width="556.272"height="786.872"fill="white"/>
+        <g class="facility-area facility-fill" data-facility="20" style="cursor: pointer;">
+            <rect x="5897.61"y="4355.63"width="556.272"height="786.872"fill="#FFF01B"/>
             <rect x="5897.61"y="4355.63"width="556.272"height="786.872"stroke="black"stroke-width="8.09123"fill="none"/>
-            <text x="6175.746"y="4749.066"text-anchor="middle"dominant-baseline="middle"font-size="100px"font-weight="800"opacity="0.5"fill="black">Room X</text>
-            <text x="6175.746"y="4845"text-anchor="middle"font-size="35px"font-weight="600"fill="black">FACILITY VENUE</text>
+            <text x="6175.746"y="4749.066" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="200" fill="black">Restroom</text>
+        </g>
+
+        <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
+                <!-- Facility 138 -->
+            <g>
+                <rect x="10791.7" y="1984.56" width="836.431" height="584.591" fill="white"/>
+                <rect x="10791.7" y="1984.56" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="11209.9155" y="2276.8555" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">138</text>
+                {{-- <text x="11209.9155" y="2397.7595" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 139 -->
+            <g>
+                <rect x="10791.7" y="2576.95" width="836.431" height="584.591" fill="white"/>
+                <rect x="10791.7" y="2576.95" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="11209.9155" y="2869.2455" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">139</text>
+                {{-- <text x="11209.9155" y="2990" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 140 -->
+            <g>
+                <rect x="10791.7" y="3169.34" width="836.431" height="584.591" fill="white"/>
+                <rect x="10791.7" y="3169.34" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="11209.9155" y="3461.6355" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">140</text>
+                {{-- <text x="11209.9155" y="3582" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 141 -->
+            <g>
+                <rect x="10791.7" y="3761.73" width="836.431" height="584.591" fill="white"/>
+                <rect x="10791.7" y="3761.73" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="11209.9155" y="4054.0255" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">141</text>
+                {{-- <text x="11209.9155" y="4174" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 142 -->
+            <g>
+                <rect x="10791.7" y="4354.12" width="836.431" height="584.591" fill="white"/>
+                <rect x="10791.7" y="4354.12" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="11209.9155" y="4646.4155" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">142</text>
+                {{-- <text x="11209.9155" y="4767" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 143 -->
+            <g class="facility-area facility-fill" data-facility="47" style="cursor: pointer;">
+                <rect x="10791.7" y="4946.5" width="836.431" height="584.591" fill="white"/>
+                <rect x="10791.7" y="4946.5" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="11209.9155" y="5238.7955" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">143</text>
+                {{-- <text x="11209.9155" y="5359" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 144 -->
+            <g class="facility-area facility-fill" data-facility="48" style="cursor: pointer;">
+                <rect x="10791.7" y="5538.9" width="836.431" height="584.591" fill="white"/>
+                <rect x="10791.7" y="5538.9" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
+                <text x="11209.9155" y="5831.1955" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">144</text>
+                {{-- <text x="11209.9155" y="5952" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+        </g>
+
+        <g class="facility-area facility-fill" data-facility="23" style="cursor: pointer;">
+            <rect x="1365" y="2300" width="200" height="70" transform="rotate(90 1365 2108)" fill="#58FF1B" stroke="black" stroke-width="12"/>
         </g>
 
 
-        <!-- Facility 42 -->
-        <g class="facility-area facility-fill" data-facility="42" style="cursor: pointer;">
-            <rect x="10791.7" y="1984.56" width="836.431" height="584.591" fill="white"/>
-            <rect x="10791.7" y="1984.56" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="11209.9155" y="2276.8555" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 42</text>
-            <text x="11209.9155" y="2397.7595" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
+
+        <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
+            <!-- Facility 146 -->
+            <g>
+                <rect x="9809.73" y="5003.02" width="815.191" height="594.705" fill="white"/>
+                <rect x="9809.73" y="5003.02" width="815.191" height="594.705" stroke="black" stroke-width="9.10263"/>
+                <text x="10217.3255" y="5300.3725" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">146</text>
+                {{-- <text x="10217.3255" y="5421" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 147 -->
+            <g>
+                <rect x="9809.73" y="4401.55" width="815.191" height="593.694" fill="white"/>
+                <rect x="9809.73" y="4401.55" width="815.191" height="593.694" stroke="black" stroke-width="9.10263"/>
+                <text x="10217.3255" y="4698.397" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">147</text>
+                {{-- <text x="10217.3255" y="4819" text-anchor="middle" font-size="40px" font-weight="500" fill="black">FACILITY VENUE</text> --}}
+            </g>
+
+            <!-- Facility 148 -->
+            <g>
+                <rect x="9809.73" y="3799.07" width="815.191" height="594.705" fill="white"/>
+                <rect x="9809.73" y="3799.07" width="815.191" height="594.705" stroke="black" stroke-width="9.10263"/>
+                <text x="10217.3255" y="4096.4225" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">148</text>
+                {{-- <text x="10217.3255" y="4217" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
+            </g>
         </g>
 
-        <!-- Facility 43 -->
-        <g class="facility-area facility-fill" data-facility="43" style="cursor: pointer;">
-            <rect x="10791.7" y="2576.95" width="836.431" height="584.591" fill="white"/>
-            <rect x="10791.7" y="2576.95" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="11209.9155" y="2869.2455" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 43</text>
-            <text x="11209.9155" y="2990" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 44 -->
-        <g class="facility-area facility-fill" data-facility="44" style="cursor: pointer;">
-            <rect x="10791.7" y="3169.34" width="836.431" height="584.591" fill="white"/>
-            <rect x="10791.7" y="3169.34" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="11209.9155" y="3461.6355" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 44</text>
-            <text x="11209.9155" y="3582" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 45 -->
-        <g class="facility-area facility-fill" data-facility="45" style="cursor: pointer;">
-            <rect x="10791.7" y="3761.73" width="836.431" height="584.591" fill="white"/>
-            <rect x="10791.7" y="3761.73" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="11209.9155" y="4054.0255" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 45</text>
-            <text x="11209.9155" y="4174" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 46 -->
-        <g class="facility-area facility-fill" data-facility="46" style="cursor: pointer;">
-            <rect x="10791.7" y="4354.12" width="836.431" height="584.591" fill="white"/>
-            <rect x="10791.7" y="4354.12" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="11209.9155" y="4646.4155" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 46</text>
-            <text x="11209.9155" y="4767" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 47 -->
-        <g class="facility-area facility-fill" data-facility="47" style="cursor: pointer;">
-            <rect x="10791.7" y="4946.5" width="836.431" height="584.591" fill="white"/>
-            <rect x="10791.7" y="4946.5" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="11209.9155" y="5238.7955" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 47</text>
-            <text x="11209.9155" y="5359" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <rect x="1365" y="2300" width="200" height="70" transform="rotate(90 1365 2108)" fill="#FFF01B" stroke="black" stroke-width="12"/>
-
-        <!-- Facility 48 -->
-        <g class="facility-area facility-fill" data-facility="48" style="cursor: pointer;">
-            <rect x="10791.7" y="5538.9" width="836.431" height="584.591" fill="white"/>
-            <rect x="10791.7" y="5538.9" width="836.431" height="584.591" stroke="black" stroke-width="9.10263"/>
-            <text x="11209.9155" y="5831.1955" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 48</text>
-            <text x="11209.9155" y="5952" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 38 -->
-        <g class="facility-area facility-fill" data-facility="38" style="cursor: pointer;">
-            <rect x="9809.73" y="5003.02" width="815.191" height="594.705" fill="white"/>
-            <rect x="9809.73" y="5003.02" width="815.191" height="594.705" stroke="black" stroke-width="9.10263"/>
-            <text x="10217.3255" y="5300.3725" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 38</text>
-            <text x="10217.3255" y="5421" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
-
-        <!-- Facility 146 Principal -->
-        <g class="facility-area facility-fill" data-facility="38" style="cursor: pointer;">
+        <!-- Facility 145 Principal -->
+        <g class="facility-area facility-fill" data-facility="19" style="cursor: pointer;">
             <rect x="9804.55" y="5744.55" width="815.191" height="1178.29" fill="#001E5B"/>
             <rect x="9804.55" y="5744.55" width="815.191" height="1178.29" stroke="black" stroke-width="9.10263"/>
-            <text x="10212.1455" y="6333.695" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" fill="white">146</text>
-            <text x="10212.1455" y="6454" text-anchor="middle" font-size="40px" font-weight="600" fill="white">Principal's Office</text>
+            <text x="10212.1455" y="6333.695" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="400" fill="white">145</text>
+            <text x="10212.1455" y="6454" text-anchor="middle" font-size="40px" font-weight="400" fill="white">Principal's Office</text>
         </g>
 
-        <!-- Facility 37 -->
-        <g class="facility-area facility-fill" data-facility="37" style="cursor: pointer;">
-            <rect x="9809.73" y="4401.55" width="815.191" height="593.694" fill="white"/>
-            <rect x="9809.73" y="4401.55" width="815.191" height="593.694" stroke="black" stroke-width="9.10263"/>
-            <text x="10217.3255" y="4698.397" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 37</text>
-            <text x="10217.3255" y="4819" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
+        {{-- <rect x="3730" y="3087" width="288" height="77.2629" transform="rotate(90 3695 3150)" fill="#58FF1B" stroke="black" stroke-width="12"/> --}}
+
+        <g class="facility-area facility-fill" data-facility="9" style="cursor: pointer;">
+            <rect x="2105" y="3310" width="618" height="200" fill="white"/>
+            <rect x="2105" y="3310" width="618" height="200" stroke="black" stroke-width="9"/>
+            <text x="2414" y="3390" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="500" fill="black">111</text>
+            <text x="2414" y="3480" text-anchor="middle" font-size="36px" font-weight="500" fill="black">
+        Registrar's Office</text>
         </g>
 
-        <!-- Facility 36 -->
-        <g class="facility-area facility-fill" data-facility="36" style="cursor: pointer;">
-            <rect x="9809.73" y="3799.07" width="815.191" height="594.705" fill="white"/>
-            <rect x="9809.73" y="3799.07" width="815.191" height="594.705" stroke="black" stroke-width="9.10263"/>
-            <text x="10217.3255" y="4096.4225" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 36</text>
-            <text x="10217.3255" y="4217" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
-        </g>
 
         <!-- Facility 9 -->
         <g class="facility-area facility-fill" data-facility="9" style="cursor: pointer;">
-            <rect x="2104.63" y="3976.68" width="658.424" height="452.098" fill="#FFCEEF"/>
+            <rect x="2104.63" y="3976.68" width="658.424" height="452.098" fill="white"/>
             <rect x="2104.63" y="3976.68" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-            <text x="2433.842" y="4202.729" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="800" opacity="0.5" fill="black">Room 9</text>
-            <text x="2433.842" y="4313.633" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="2433.842" y="4202.729" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">108</text>
+            <text x="2433.842" y="4313.633" text-anchor="middle" font-size="36px" font-weight="500" fill="black">CIT Room</text>
         </g>
 
         <!-- Facility 10 -->
         <g class="facility-area facility-fill" data-facility="10" style="cursor: pointer;">
-            <rect x="2104.63" y="4436.87" width="658.424" height="452.098" fill="#FFCEEF"/>
+            <rect x="2104.63" y="4436.87" width="658.424" height="452.098" fill="white"/>
             <rect x="2104.63" y="4436.87" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-            <text x="2433.842" y="4662.919" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="800" opacity="0.5" fill="black">Room 10</text>
-            <text x="2433.842" y="4773.823" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="2433.842" y="4662.919" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">107</text>
+            <text x="2433.842" y="4773.823" text-anchor="middle" font-size="36px" font-weight="500" fill="black">CIT Room</text>
         </g>
 
         <!-- Facility 106 ITSA-->
         <g class="facility-area facility-fill" data-facility="11" style="cursor: pointer;">
-            <rect x="2104.63" y="4897.06" width="658.424" height="452.098" fill="#001E5B"/>
+            <rect x="2104.63" y="4897.06" width="658.424" height="452.098" fill="white"/>
             <rect x="2104.63" y="4897.06" width="658.424" height="452.098" stroke="black" stroke-width="9.10263"/>
-            <text x="2433.842" y="5123.109" text-anchor="middle" dominant-baseline="middle" font-size="120px" font-weight="800" fill="white">106</text>
-            <text x="2433.842" y="5234.013" text-anchor="middle" font-size="36px" font-weight="600" fill="white">ITSA OFFICE</text>
+            <text x="2433.842" y="5123.109" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">106</text>
+            <text x="2433.842" y="5234.013" text-anchor="middle" font-size="36px" font-weight="500" fill="black">ITSA OFFICE</text>
         </g>
 
-        <!-- Facility 21 -->
-        <g class="facility-area facility-fill" data-facility="21" style="cursor: pointer;">
+        <!-- Facility 126 -->
+        <g class="facility-area facility-fill" data-facility="5" style="cursor: pointer;">
             <rect x="4295.58" y="2346.86" width="766.644" height="786.872" fill="white"/>
             <rect x="4295.58" y="2346.86" width="766.644" height="786.872" stroke="black" stroke-width="9.10263"/>
-            <text x="4678.902" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 21</text>
-            <text x="4678.902" y="2886.2" text-anchor="middle" font-size="48px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="4678.902" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">126</text>
+            <text x="4678.902" y="2886.2" text-anchor="middle" font-size="48px" font-weight="500" fill="black">CIT Room</text>
         </g>
 
-        <!-- Facility 20 -->
-        <g class="facility-area facility-fill" data-facility="20" style="cursor: pointer;">
+        <!-- Facility 127 -->
+        <g class="facility-area facility-fill" data-facility="6" style="cursor: pointer;">
             <rect x="3496.31" y="2346.86" width="791.929" height="786.872" fill="white"/>
             <rect x="3496.31" y="2346.86" width="791.929" height="786.872" stroke="black" stroke-width="9.10263"/>
-            <text x="3892.2745" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room 20</text>
-            <text x="3892.2745" y="2886.2" text-anchor="middle" font-size="48px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="3892.2745" y="2740.296" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">127</text>
+            <text x="3892.2745" y="2886.2" text-anchor="middle" font-size="48px" font-weight="500" fill="black">CIT</text>
+            <text x="3892.2745" y="2920" text-anchor="middle" font-size="48px" font-weight="500" fill="black">Computer Laboratory</text>
         </g>
 
-        <!-- Facility 14 -->
-        <g class="facility-area facility-fill" data-facility="14" style="cursor: pointer;">
+        <!-- Facility 114 -->
+        <g class="facility-area facility-fill" data-facility="2" style="cursor: pointer;">
             <rect x="3092.6" y="1335.66" width="989.153" height="786.872" fill="white"/>
             <rect x="3092.6" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263"/>
-            <text x="3587.1765" y="1729.096" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" opacity="0.5" fill="black">Room 14</text>
-            <text x="3587.1765" y="1870" text-anchor="middle" font-size="48px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="3587.1765" y="1729.096" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="500" fill="black">114</text>
+            <text x="3587.1765" y="1870" text-anchor="middle" font-size="48px" font-weight="500" fill="black">COMLAB 2</text>
         </g>
 
         <!-- Facility 113 -->
-        <g class="facility-area facility-fill" data-facility="13" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="1" style="cursor: pointer;">
             <rect x="2096.56" y="1335.66" width="989.153" height="786.872" fill="#001E5B"/>
             <rect x="2096.56" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263"/>
-            <text x="2591.1365" y="1729.096" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" fill="white">113</text>
-            <text x="2591.1365" y="1870" text-anchor="middle" font-size="48px" font-weight="600" fill="white">ITS & NCLA OFFICE</text>
+            <text x="2591.1365" y="1729.096" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="400" fill="white">113</text>
+            <text x="2591.1365" y="1870" text-anchor="middle" font-size="48px" font-weight="400" fill="white">ITS & NCLA OFFICE</text>
         </g>
 
-        <!-- Facility 12 (already updated in your original) -->
-        <g class="facility-area facility-fill" data-facility="12" style="cursor: pointer;">
+        <!-- Facility 101 -->
+         <g class="facility-area facility-fill" data-facility="0" style="cursor: pointer;">
             <rect x="1100.52" y="1335.66" width="989.153" height="786.872" fill="white"/>
             <rect x="1100.52" y="1335.66" width="989.153" height="786.872" stroke="black" stroke-width="9.10263" fill="none"/>
-            <text x="1595.0965" y="1729.096" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" opacity="0.5" fill="black">Room 12</text>
-            <text x="1595.0965" y="1870" text-anchor="middle" font-size="48px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="1595.0965" y="1700" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="500" fill="black">101</text>
+            <text x="1595.0965" y="1860" text-anchor="middle" font-size="48px" font-weight="500" fill="black">Management</text>
+            <text x="1595.0965" y="1920" text-anchor="middle" font-size="48px" font-weight="500" fill="black">Conference</text>
+            <text x="1595.0965" y="1980" text-anchor="middle" font-size="48px" font-weight="500" fill="black">Room</text>
         </g>
 
+
         <!--Facility 136 BED -->
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="16" style="cursor: pointer;">
             <rect x="5897.61" y="3360.58" width="1116.59" height="672.583" fill="#001E5B"/>
             <rect x="5897.61" y="3360.58" width="1116.59" height="672.583" stroke="black" stroke-width="8.09123" fill="none"/>
-            <text x="6456.905" y="3696.8715" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" fill="white">
+            <text x="6456.905" y="3696.8715" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="400" fill="white">
                 136
             </text>
-            <text x="6456.905" y="3845" text-anchor="middle" font-size="48px" font-weight="600" fill="white">
+            <text x="6456.905" y="3845" text-anchor="middle" font-size="48px" font-weight="400" fill="white">
                 BED Faculty
             </text>
         </g>
 
          <!--Facility 137 Clinic -->
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="17" style="cursor: pointer;">
             <rect x="7019.86" y="3360.58" width="1116.59" height="672.583" fill="#001E5B"/>
             <rect x="7019.86" y="3360.58" width="1116.59" height="672.583" stroke="black" stroke-width="8.09123" fill="none"/>
-            <text x="7598.145" y="3696.8715" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" fill="white">
+            <text x="7598.145" y="3696.8715" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="400" fill="white">
                137
             </text>
-            <text x="7598.145" y="3845" text-anchor="middle" font-size="48px" font-weight="600" fill="white">
+            <text x="7598.145" y="3845" text-anchor="middle" font-size="48px" font-weight="400" fill="white">
                 Clinic Room
             </text>
         </g>
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="13" style="cursor: pointer;">
             <rect x="3350.47" y="3515.99" width="246.783" height="412.653" fill="#001E5B"/>
             <rect x="3350.47" y="3515.99" width="246.783" height="412.653" stroke="black" stroke-width="8.09123" fill="none"/>
-            <text x="3473.8615" y="3722.3165" text-anchor="middle" dominant-baseline="middle" font-size="30px" font-weight="800" fill="white">OSSAS</text>
+            <text x="3473.8615" y="3722.3165" text-anchor="middle" dominant-baseline="middle" font-size="30px" font-weight="400" fill="white">OSSA</text>
         </g>
 
-        <!-- Facility 0 (another one) -->
-        <g class="facility-area facility-fill" data-facility="0" style="cursor: pointer;">
+        <!-- Facility 102 -->
+        <g class="facility-area facility-fill" data-facility="14" style="cursor: pointer;">
             <rect x="2956.36" y="3936.32" width="641.23" height="1578.8" fill="white"/>
             <rect x="2956.36" y="3936.32" width="641.23" height="1578.8" stroke="black" stroke-width="9.10263"/>
-            <text x="3276.975" y="4725.72" text-anchor="middle" dominant-baseline="middle" font-size="130px" font-weight="800" opacity="0.5" fill="black">Room 0</text>
-            <text x="3276.975" y="4846.624" text-anchor="middle" font-size="40px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="3276.975" y="4725.72" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">102</text>
+            <text x="3276.975" y="4846.624" text-anchor="middle" font-size="40px" font-weight="500" fill="black">Library</text>
         </g>
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="12" style="cursor: pointer;">
             <rect x="3106.24" y="3515.99" width="236.668" height="412.653" fill="#001E5B"/>
             <rect x="3106.24" y="3515.99" width="236.668" height="412.653" stroke="black" stroke-width="8.09123" fill="none"/>
-            <text x="3224.574" y="3722.3165" text-anchor="middle" dominant-baseline="middle" font-size="30px" font-weight="800" fill="white">
+            <text x="3224.574" y="3722.3165" text-anchor="middle" dominant-baseline="middle" font-size="30px" font-weight="400" fill="white">
                  <tspan x="3224.574" dy="0">Marketing</tspan>
                 <tspan x="3224.574" dy="42">Office</tspan>
             </text>
          </g>
 
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
             <rect x="7021.38" y="1956.31" width="410.63" height="594.705" fill="white"/>
             <rect x="7021.38" y="1956.31" width="410.63" height="594.705" stroke="black" stroke-width="11.1254" fill="none"/>
-            <text x="7236.695" y="2249.6625" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="800" opacity="0.5" fill="black">
-                Room X
+            <text x="7236.695" y="2249.6625" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">
+                121
             </text>
-            <text x="7236.695" y="2338" text-anchor="middle" font-size="28px" font-weight="600" fill="black">
+            {{-- <text x="7236.695" y="2338" text-anchor="middle" font-size="28px" font-weight="600" fill="black">
                 FACILITY VENUE
-            </text>
+            </text> --}}
         </g>
 
-       <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+       <g class="facility-area facility-fill" data-facility="4" style="cursor: pointer;">
             <rect x="7020.37" y="2559.8" width="412.653" height="596.728" fill="#001E5B"/>
             <rect x="7020.37" y="2559.8" width="412.653" height="596.728" stroke="black" stroke-width="9.10263" fill="none"/>
-            <text x="7236.6965" y="2858.164" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="800" fill="white">
+            <text x="7236.6965" y="2858.164" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="400" fill="white">
                 122
             </text>
-            <text x="7236.6965" y="2946" text-anchor="middle" font-size="28px" font-weight="600" fill="white">
+            <text x="7236.6965" y="2946" text-anchor="middle" font-size="28px" font-weight="400" fill="white">
                 Guidance Office
             </text>
         </g>
 
 
         <!-- Facility HR -->
-        <g class="facility-area facility-fill" data-facility="0" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="7" style="cursor: pointer;">
             <rect x="2744.45" y="2307.49" width="527.953" height="645.276" fill="#001E5B"/>
             <rect x="2744.45" y="2307.49" width="527.953" height="645.276" stroke="black" stroke-width="1.0114"/>
-            <text x="3008.4265" y="2630.128" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="800" fill="white">
+            <text x="3008.4265" y="2630.128" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="400" fill="white">
                  <tspan x="3008.4265" dy="0">Human</tspan>
                 <tspan x="3008.4265" dy="90">Resources</tspan>
             </text>
             {{-- <text x="3008.4265" y="2744" text-anchor="middle" font-size="36px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
         </g>
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="3" style="cursor: pointer;">
             <rect x="2104.63" y="2311.54" width="636.173" height="992.187" fill="white"/>
             <rect x="2104.63" y="2311.54" width="636.173" height="992.187" stroke="black" stroke-width="9.10263" fill="none"/>
-            <text x="2422.7165" y="2807.6335" text-anchor="middle" dominant-baseline="middle" font-size="140px" font-weight="800" opacity="0.5" fill="black">Room X</text>
-            <text x="2422.7165" y="2933" text-anchor="middle" font-size="48px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="2422.7165" y="2807.6335" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">102</text>
+            {{-- <text x="2422.7165" y="2933" text-anchor="middle" font-size="48px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
         </g>
 
         <!-- Facility 0 (another one) -->
-        <g class="facility-area facility-fill" data-facility="0" style="cursor: pointer;">
-            <rect x="2744.45" y="2952.35" width="527.953" height="353.991" fill="white"/>
+        <g class="facility-area facility-fill" data-facility="20" style="cursor: pointer;">
+            <rect x="2744.45" y="2952.35" width="527.953" height="353.991" fill="#FFF01B"/>
             <rect x="2744.45" y="2952.35" width="527.953" height="353.991" stroke="black" stroke-width="1.0114"/>
-            <text x="3008.4265" y="3129.3455" text-anchor="middle" dominant-baseline="middle" font-size="90px" font-weight="800" opacity="0.5" fill="black">Room 0</text>
-            <text x="3008.4265" y="3224" text-anchor="middle" font-size="30px" font-weight="600" fill="black">FACILITY VENUE</text>
+            <text x="3008.4265" y="3129.3455" text-anchor="middle" dominant-baseline="middle" font-size="60px" font-weight="200" fill="black">Rest Room</text>
+            {{-- <text x="3008.4265" y="3224" text-anchor="middle" font-size="30px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
         </g>
 
         <mask id="path-66-inside-3_1269_8984" fill="white">
             <path d="M10627.6 3356.53V3794.52H9805.18V4035.71H8138.01V3356.53H10627.6Z"/>
         </mask>
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="18" style="cursor: pointer;">
             <path d="M10627.6 3356.53V3794.52H9805.18V4035.71H8138.01V3356.53H10627.6Z" fill="#D9D9D9"/>
-            <text x="9200" y="3680" text-anchor="middle" dominant-baseline="middle" font-size="220px" font-weight="800" opacity="0.5" fill="black">Canteen</text>
+            <text x="9200" y="3680" text-anchor="middle" dominant-baseline="middle" font-size="220px" font-weight="500" fill="black">Canteen</text>
         </g>
         <path d="M10627.6 3356.53H10636.7V3347.45H10627.6V3356.53ZM10627.6 3794.52V3803.6H10636.7V3794.52H10627.6ZM9805.18 3794.52V3785.43H9796.1V3794.52H9805.18ZM9805.18 4035.71V4044.79H9814.26V4035.71H9805.18ZM8138.01 4035.71H8128.93V4044.79H8138.01V4035.71ZM8138.01 3356.53V3347.45H8128.93V3356.53H8138.01ZM10627.6 3356.53H10618.6V3794.52H10627.6H10636.7V3356.53H10627.6ZM10627.6 3794.52V3785.43H9805.18V3794.52V3803.6H10627.6V3794.52ZM9805.18 3794.52H9796.1V4035.71H9805.18H9814.26V3794.52H9805.18ZM9805.18 4035.71V4026.63H8138.01V4035.71V4044.79H9805.18V4035.71ZM8138.01 4035.71H8147.1V3356.53H8138.01H8128.93V4035.71H8138.01ZM8138.01 3356.53V3365.61H10627.6V3356.53V3347.45H8138.01V3356.53Z" fill="black" mask="url(#path-66-inside-3_1269_8984)"/>
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
-            <rect x="10889.5" y="1623.27" width="742.37" height="357.026" fill="white"/>
+        <g class="facility-area facility-fill" data-facility="20" style="cursor: pointer;">
+            <rect x="10889.5" y="1623.27" width="742.37" height="357.026" fill="#FFF01B"/>
             <rect x="10889.5" y="1623.27" width="742.37" height="357.026" stroke="black" stroke-width="1.0114" fill="none"/>
-            <text x="11260.185" y="1802.783" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="800" opacity="0.5" fill="black">
-                Room X
-            </text>
-            <text x="11260.185" y="1875" text-anchor="middle" font-size="28px" font-weight="600" fill="black">
-                FACILITY VENUE
+            <text x="11260.185" y="1810" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="200" fill="black">
+                Restroom
             </text>
         </g>
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
-            <rect x="10889.5" y="6127.24" width="742.37" height="429.847" fill="white"/>
+        <g class="facility-area facility-fill" data-facility="20" style="cursor: pointer;">
+            <rect x="10889.5" y="6127.24" width="742.37" height="429.847" fill="#FFF01B"/>
             <rect x="10889.5" y="6127.24" width="742.37" height="429.847" stroke="black" stroke-width="1.0114" fill="none"/>
-            <text x="11260.185" y="6332.1635" text-anchor="middle" dominant-baseline="middle" font-size="90px" font-weight="800" opacity="0.5" fill="black">
-                Room X
-            </text>
-            <text x="11260.185" y="6430" text-anchor="middle" font-size="30px" font-weight="600" fill="black">
-                FACILITY VENUE
+            <text x="11260.185" y="6340" text-anchor="middle" dominant-baseline="middle" font-size="80px" font-weight="200" fill="black">
+                Restroom
             </text>
         </g>
 
-        <g class="facility-area facility-fill" data-facility="X" style="cursor: pointer;">
+        <g class="facility-area facility-fill" data-facility="22" style="cursor: pointer;">
             <rect x="9805.68" y="5601.46" width="783.838" height="137.551" fill="white"/>
             <rect x="9805.68" y="5601.46" width="783.838" height="137.551" stroke="black" stroke-width="1.0114" fill="none"/>
 
-            <text x="10197.599" y="5670.2355" text-anchor="middle" dominant-baseline="middle" font-size="55px" font-weight="800" opacity="0.5" fill="black">
+            <text x="10197.599" y="5670.2355" text-anchor="middle" dominant-baseline="middle" font-size="55px" font-weight="500" fill="black">
                 Storage
             </text>
         </g>
 
-        <!-- Facility 0 (another one) -->
-        <g class="facility-area facility fill" data-facility="0" style="cursor: pointer;">
-            <rect x="7498.58" y="1397.13" width="3147.05" height="1735.48" fill="white" fill-opacity="0.8" stroke="black" stroke-width="14.2395"/>
-            <text x="9072.105" y="2264.87" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="800" opacity="0.5" fill="black">Sports and Cultural Center</text>
+        <!-- Sports -->
+        <g class="facility-area facility fill" data-facility="21" style="cursor: pointer;">
+            <rect x="7498.58" y="1397.13" width="3147.05" height="1735.48" fill="#363636" fill-opacity="0.8" stroke="black" stroke-width="14.2395"/>
+            <text x="9072.105" y="3080" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="white">Sports and Cultural Center</text>
             {{-- <text x="9072.105" y="2405.774" text-anchor="middle" font-size="48px" font-weight="600" fill="black">FACILITY VENUE</text> --}}
         </g>
 
         <rect x="3700" y="3139" width="38" height="2378" fill="#D9D9D9" stroke="black" stroke-width="8"/>
-        <rect x="3730" y="3087" width="288" height="77.2629" transform="rotate(90 3695 3150)" fill="#FFF01B" stroke="black" stroke-width="12"/>
 
-        <rect x="3700" y="3987" width="179" height="408" fill="#1B7EFF"/>
-        <rect x="3700" y="3987" width="179" height="408" stroke="black" stroke-width="8"/>
 
-        <rect x="3700" y="4400" width="179" height="994" fill="#1B7EFF"/>
-        <rect x="3700" y="4400" width="179" height="994" stroke="black" stroke-width="8"/>
+        <g class="facility-area facility fill" data-facility="20" style="cursor: pointer;">
+            <rect x="3700" y="3987" width="179" height="408" fill="#FFF01B"/>
+            <rect x="3700" y="3987" width="179" height="408" stroke="black" stroke-width="8"/>
+            <text x="3789.5" y="4170" text-anchor="middle" dominant-baseline="middle" font-size="45px" font-weight="200" fill="black">Rest</text>
+            <text x="3789.5" y="4220" text-anchor="middle" dominant-baseline="middle" font-size="45px" font-weight="200" fill="black">room</text>
+        </g>
 
-        <rect x="10628" y="6900" width="150" height="50" fill="#FFF01B" stroke="black" stroke-width="12"/>
+        <g class="facility-area facility fill" data-facility="20" style="cursor: pointer;">
+            <rect x="3700" y="4400" width="179" height="994" fill="#FFF01B"/>
+            <rect x="3700" y="4400" width="179" height="994" stroke="black" stroke-width="8"/>
+            <text x="3789.5" y="4890" text-anchor="middle" dominant-baseline="middle" font-size="45px" font-weight="200"  fill="black">Rest</text>
+            <text x="3789.5" y="4940" text-anchor="middle" dominant-baseline="middle" font-size="45px" font-weight="200" fill="black">room</text>
+        </g>
 
-        <rect x="10640" y="1334" width="130" height="50" fill="#FFF01B" stroke="black" stroke-width="12"/>
-        <rect x="10200" y="1334" width="346" height="50" fill="#FFF01B" stroke="black" stroke-width="12"/>
-        <rect x="7580" y="1334" width="324" height="50" fill="#FFF01B" stroke="black" stroke-width="12"/>
-        <rect x="7250" y="1334" width="180" height="46" fill="#FF1B1B" stroke="black" stroke-width="12"/>
+        <g class="facility-area facility-fill" data-facility="23" style="cursor: pointer;">
+            <rect x="10628" y="6900" width="150" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
+            <rect x="10640" y="1334" width="130" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
+            <rect x="10200" y="1334" width="346" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
+            <rect x="7580" y="1334" width="324" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
+        </g>
+
+        <g class="facility-area facility-fill" data-facility="24" style="cursor: pointer;">
+            <rect x="7250" y="1334" width="180" height="46" fill="#FF1B1B" stroke="black" stroke-width="12"/>
+        </g>
+
+
 
         <line x1="9089.12" y1="1402.49" x2="9089.12" y2="3139.72" stroke="black" stroke-width="15.8859"/>
         <path d="M7509.03 1521.63H8067.87C8263.61 1609.01 8500.76 1860.34 8509.84 2248.41C8518.92 2636.48 8231.08 2908.62 8086.03 2996.18H7511.87" stroke="black" stroke-width="20.4247"/>

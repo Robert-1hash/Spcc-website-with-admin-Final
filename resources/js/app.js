@@ -396,358 +396,191 @@ document.addEventListener('DOMContentLoaded', function() {
     const zoomOutBtn = document.getElementById('zoomOut');
     const resetViewBtn = document.getElementById('resetView');
 
+    // Get both search inputs (one in main view, one in modal)
+    const facilitySearch = document.getElementById('facilitySearch');
+    const mapSearch = document.getElementById('mapSearch');
+
     // Facility data matching your existing facility system
     const facilityMapData = [
     // 0
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 115)',
+        name: 'Management Conference Room (Room 115)',
         description: 'Dedicated classroom for junior high school students, equipped with modern learning tools and comfortable seating arrangements.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-115.jpg'
     },
     // 1
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 116)',
+        name: 'ITS & NCLA Office (Room 113)',
         description: 'Spacious classroom designed for interactive junior high school education with multimedia capabilities.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-116.jpg'
     },
     // 2
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 117)',
+        name: 'COMLAB 2 (Room 114)',
         description: 'Well-lit classroom environment fostering collaborative learning for junior high school students.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-117.jpg'
     },
     // 3
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 118)',
+        name: 'SCHOOL CLASSROOM (Room 115-120)',
         description: 'Modern classroom space with ergonomic furniture and advanced teaching aids for junior high school.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-118.jpg'
     },
     // 4
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 119)',
+        name: 'Guidance Office (Room 122)',
         description: 'Comfortable learning environment equipped with essential educational resources for junior high students.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-119.jpg'
     },
     // 5
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 125)',
+        name: 'CIT Room (Room 126)',
         description: 'Versatile classroom designed to accommodate various teaching methods and learning styles.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-125.jpg'
     },
     // 6
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 124)',
+        name: 'CIT Computer Laboratory (Room 127)',
         description: 'Bright and welcoming classroom space optimized for student engagement and academic success.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-124.jpg'
     },
     // 7
     {
-        name: 'JUNIOR HIGH SCHOOL CLASSROOM (Room 123)',
+        name: 'Human Resources',
         description: 'Well-equipped educational space promoting active learning and student participation.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-123.jpg'
     },
     // 8
     {
-        name: 'PRE OFFICE (Room 109)',
+        name: 'Accounting Office (Room 102)',
         description: 'Administrative support office providing assistance and coordination for school operations.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-109.jpg'
     },
     // 9
     {
-        name: 'ICT OFFICE (Room 108)',
+        name: 'Registrars Office (Room 108)',
         description: 'Information and Communication Technology hub managing digital infrastructure and technical support.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-108.jpg'
     },
     // 10
     {
-        name: 'OFFICE (Room 107)',
+        name: 'CIT Room (Room 109-107)',
         description: 'General administrative office space for staff and faculty coordination.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-107.jpg'
     },
     // 11
     {
-        name: 'PRES OFFICE (Room 106)',
+        name: 'ITSA Office (Room 106)',
         description: 'Presidential office serving as the central administrative command center.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-106.jpg'
     },
     // 12
     {
-        name: 'FACILITY VENUE (Room 101)',
+        name: 'Marketing Office',
         description: 'Multi-purpose venue suitable for events, gatherings, and special school activities.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-101.jpg'
     },
     // 13
     {
-        name: 'OFFICE VENUE (Room 113)',
+        name: 'OSSA Office',
         description: 'Professional office space for administrative meetings and consultations.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-113.jpg'
     },
     // 14
     {
-        name: 'COMFORT (Room 114)',
+        name: 'Library',
         description: 'Comfort room facilities maintained to high hygiene standards for student and staff use.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-114.jpg'
     },
     // 15
     {
-        name: 'SENIOR HIGH SCHOOL CLASSROOM (Room 120)',
+        name: 'Multimedia and Communication Dept. Office (Room 131)',
         description: 'Advanced classroom equipped for senior high school academic programs and specialized subjects.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-120.jpg'
     },
     // 16
     {
-        name: 'ACCOUNTING OFFICE (Room 102)',
+        name: 'BED Faculty (Room 136)',
         description: 'Finance and accounting department managing school fiscal operations and budgeting.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-102.jpg'
     },
     // 17
     {
-        name: 'FACULTY VENUE (Room 102)',
+        name: 'Clinic Room (Room 137)',
         description: 'Dedicated space for faculty meetings, collaboration, and professional development.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/faculty-102.jpg'
     },
     // 18
     {
-        name: 'STAFF VENUE (Room 102)',
+        name: 'Canteen',
         description: 'Staff lounge and work area providing a comfortable environment for school personnel.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/staff-102.jpg'
     },
     // 19
     {
-        name: 'FACULTY VENUE (Room 102 - Hallway)',
+        name: 'Principal Office',
         description: 'Additional faculty gathering space facilitating communication and teamwork.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/faculty-hallway.jpg'
     },
     // 20
     {
-        name: 'COMPUTER LABORATORY (Room 127)',
+        name: 'Restroom',
         description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
         location: 'Main Building, Floor TBD',
         image: '/images/facilities/room-127.jpg'
     },
-    // 21
+
+     // 21
     {
-        name: 'OFFICE (Room 126)',
-        description: 'Administrative office providing support services and student assistance.',
+        name: 'Sports & Cultural Center',
+        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
         location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-126.jpg'
+        image: '/images/facilities-section/new-gym.png'
     },
-    // 22
+
+      // 22
     {
-        name: 'FACILITY VENUE (Room 128)',
-        description: 'Flexible space accommodating various educational activities and programs.',
+        name: 'Storage Room',
+        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
         location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-128.jpg'
+        image: '/images/facilities-section/new-gym.png'
     },
-    // 23
+
+     // 23
     {
-        name: 'FACILITY VENUE (Room 135)',
-        description: 'Versatile room designed for workshops, seminars, and group activities.',
+        name: 'Entrance/Exit',
+        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
         location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-135.jpg'
+        image: '/images/facilities-section/new-gym.pn'
     },
-    // 24
+
+     // 24
     {
-        name: 'ESAT FACILITY (Room 122)',
-        description: 'Specialized facility for ESAT programs and related educational activities.',
+        name: 'Fire Exit',
+        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
         location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-122.jpg'
+        image: '/images/facilities-section/new-gym.pn'
     },
-    // 25
-    {
-        name: 'CLINIC ESPACIO (Room 137)',
-        description: 'Health and wellness center providing medical care and first aid services to students and staff.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-137.jpg'
-    },
-    // 26
-    {
-        name: 'CANTEEN',
-        description: 'Modern dining facility offering nutritious meals and refreshments in a comfortable environment.',
-        location: 'Main Building, Central Area',
-        image: '/images/facilities-section/canteen.png'
-    },
-    // 27
-    {
-        name: 'FACILITY VENUE (Room 129)',
-        description: 'Additional multi-purpose space for diverse educational and extracurricular uses.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-129.jpg'
-    },
-    // 28
-    {
-        name: 'FACILITY VENUE (Room 134)',
-        description: 'Dedicated venue for special projects and collaborative learning initiatives.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-134.jpg'
-    },
-    // 29
-    {
-        name: 'RESTROOM (Room 135)',
-        description: 'Clean and well-maintained restroom facilities ensuring student comfort and hygiene.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/restroom-135.jpg'
-    },
-    // 30
-    {
-        name: 'FACILITY VENUE (Room 130)',
-        description: 'Functional space supporting various academic and administrative purposes.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-130.jpg'
-    },
-    // 31
-    {
-        name: 'FACILITY VENUE (Room 133)',
-        description: 'Adaptable room for student activities, meetings, and educational programs.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-133.jpg'
-    },
-    // 32
-    {
-        name: 'RESTROOM',
-        description: 'Additional restroom facilities strategically located for convenient access.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/restroom.jpg'
-    },
-    // 33
-    {
-        name: 'FACILITY VENUE (Room 131)',
-        description: 'Multipurpose area designed to accommodate changing educational needs.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-131.jpg'
-    },
-    // 34
-    {
-        name: 'FACILITY VENUE (Room 132)',
-        description: 'Flexible learning space equipped for various teaching methodologies.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-132.jpg'
-    },
-    // 35
-    {
-        name: 'RESTROOM',
-        description: 'Well-maintained sanitary facilities with modern fixtures and amenities.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/restroom-2.jpg'
-    },
-    // 36
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 148)',
-        description: 'Specialized classroom for senior high school programs with advanced learning resources.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-148.jpg'
-    },
-    // 37
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 147)',
-        description: 'Modern classroom environment supporting senior high school academic excellence.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-147.jpg'
-    },
-    // 38
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 146)',
-        description: 'Well-equipped space for senior high school students pursuing specialized tracks.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-146.jpg'
-    },
-    // 39
-    {
-        name: 'STORAGE',
-        description: 'Secure storage area for school supplies, equipment, and educational materials.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/storage.jpg'
-    },
-    // 40
-    {
-        name: 'FACULTY & STORAGE (Room 146)',
-        description: 'Combined faculty workspace and storage facility for efficient resource management.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/faculty-storage-146.jpg'
-    },
-    // 41
-    {
-        name: 'RESTROOM (East Wing)',
-        description: 'Conveniently located restroom facilities serving the east wing area.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/restroom-east.jpg'
-    },
-    // 42
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 1',
-        description: 'Dedicated senior high school classroom with modern educational technology.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-1.jpg'
-    },
-    // 43
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 2',
-        description: 'Additional senior high school classroom promoting interactive learning.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-2.jpg'
-    },
-    // 44
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 3',
-        description: 'Comfortable classroom space designed for senior high school academic programs.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-3.jpg'
-    },
-    // 45
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 4',
-        description: 'Modern learning environment equipped for specialized senior high school subjects.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-4.jpg'
-    },
-    // 46
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 5',
-        description: 'Well-appointed classroom facilitating quality education for senior high students.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-5.jpg'
-    },
-    // 47
-    {
-        name: 'SENIOR HIGH SCHOOL (Room 138) - 6',
-        description: 'Spacious classroom providing an optimal learning atmosphere for senior high school.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/room-138-6.jpg'
-    },
-    // 48
-    {
-        name: 'RESTROOM (Room 138 Area)',
-        description: 'Accessible restroom facilities maintaining high standards of cleanliness.',
-        location: 'East Wing, Floor TBD',
-        image: '/images/facilities/restroom-138.jpg'
-    },
-    // 49
-    {
-        name: 'FACILITY UNDER CONSTRUCTION',
-        description: 'New facility currently under development to expand educational capabilities and student services.',
-        location: 'South Area',
-        image: '/images/facilities/under-construction.jpg'
-    }
 ];
 
     // Pan and Zoom functionality
@@ -826,10 +659,65 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // FIXED SEARCH: Immediately filters without changing all colors first
+    function handleSearch(searchTerm) {
+        searchTerm = searchTerm.toLowerCase().trim();
+
+        if (searchTerm === '') {
+            // Reset all facilities to normal state - FORCE REMOVAL
+            facilityAreas.forEach(area => {
+                area.classList.remove('facility-matched');
+                area.classList.remove('facility-dimmed');
+            });
+            return;
+        }
+
+        // IMMEDIATE FILTERING: Process each facility with forced class updates
+        facilityAreas.forEach((area) => {
+            const facilityIndex = parseInt(area.getAttribute('data-facility'));
+            const facilityData = facilityMapData[facilityIndex];
+
+            // ALWAYS remove both classes first to reset state
+            area.classList.remove('facility-matched');
+            area.classList.remove('facility-dimmed');
+
+            if (!facilityData) {
+                // If no data, immediately dim it
+                area.classList.add('facility-dimmed');
+                return;
+            }
+
+            const searchableText = `${facilityData.name} ${facilityData.description} ${facilityData.location}`.toLowerCase();
+
+            if (searchableText.includes(searchTerm)) {
+                // Match found - add matched class
+                area.classList.add('facility-matched');
+            } else {
+                // No match - add dimmed class IMMEDIATELY
+                area.classList.add('facility-dimmed');
+            }
+        });
+    }
+
+    // Attach search to both search inputs
+    if (facilitySearch) {
+        facilitySearch.addEventListener('input', function(e) {
+            handleSearch(e.target.value);
+        });
+    }
+
+    if (mapSearch) {
+        mapSearch.addEventListener('input', function(e) {
+            handleSearch(e.target.value);
+        });
+    }
+
     // Tooltip functionality
     facilityAreas.forEach((area, index) => {
         const facilityIndex = parseInt(area.getAttribute('data-facility'));
         const facilityData = facilityMapData[facilityIndex];
+
+        if (!facilityData) return;
 
         area.addEventListener('mouseenter', (e) => {
             const tooltipTitle = document.getElementById('tooltipTitle');
@@ -885,5 +773,3 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 //END VICINITY MAP
-
-
