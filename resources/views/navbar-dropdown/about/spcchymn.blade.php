@@ -200,232 +200,138 @@
         </span>
     </button>
 
-    <script>
-        // ====================================
-        // HYMN DATA - Edit lyrics here!
-        // Each verse is on separate lines for easy editing
-        // ====================================
-        const hymns = {
-            'caloocan': {
-                title: 'SPCC Hymn',
-                audio: '/audio/spcc-hymn.mp3',
-                video: '/videos/spcc-hymn.mp4',
-                lyrics: [
-                    // Verse 1
-                    `Your vision in our hearts
-                    Will shine forevermore
-                    We'll walk the halls of Systems Plus
-                    Until we give our all`,
-                    
-                    // Verse 2
-                    `The value of your guidance
-                    The wisdom of your light
-                    And we will be the children
-                    Who will live in loyalty`,
-                    
-                    // Verse 3
-                    `Commitment to excellence
-                    That has turned the key
-                    The promises we made
-                    Are the dreams we'll (ever make 2x)`,
-                    
-                    // Verse 4
-                    `Your vision in our hearts
-                    Will shine forevermore
-                    We'll walk in strength and character
-                    And love will be at sight`,
-                    
-                    // Verse 5
-                    `The value of your guidance
-                    The wisdom of your light
-                    And we will be the children
-                    We will be the children (2x)
-                    Who will teach loyalty`
-                ]
-            },
-            'spcf': {
-                title: 'SPCF Hymn',
-                audio: '/audio/spcf-hymn.mp3',
-                video: '/videos/spcf-hymn.mp4',
-                lyrics: [
-                    // Verse 1
-                    `Your vision in our hearts
-                    Will shine forevermore
-                    We'll walk the halls of Systems Plus
-                    Until we give our all`,
-                    
-                    // Verse 2
-                    `The value of your guidance
-                    The wisdom of your light
-                    And we will be the children
-                    Who will live in loyalty`,
-                    
-                    // Verse 3
-                    `Commitment to excellence
-                    That has turned the key
-                    The promises we made
-                    Are the dreams we'll (ever make 2x)`,
-                    
-                    // Verse 4
-                    `Your vision in our hearts
-                    Will shine forevermore
-                    We'll walk in strength and character
-                    And love will be at sight`,
-                    
-                    // Verse 5
-                    `The value of your guidance
-                    The wisdom of your light
-                    And we will be the children
-                    We will be the children (2x)
-                    Who will teach loyalty`
-                ]
-            }
-        };
+// Replace the ENTIRE script section with this corrected version:
 
-        // Audio player elements
-        const audio = document.getElementById('hymnAudio');
-        const audioSource = document.getElementById('audioSource');
-        const video = document.getElementById('hymnVideo');
-        const thumbnail = document.getElementById('hymnThumbnail');
-        const playOverlay = document.getElementById('playOverlay');
-        const stickyPlayer = document.getElementById('stickyPlayer');
-        const stickyPlayIcon = document.getElementById('stickyPlayIcon');
-        const stickyPauseIcon = document.getElementById('stickyPauseIcon');
-        const stickyProgressBar = document.getElementById('stickyProgressBar');
-        const stickyCurrentTime = document.getElementById('stickyCurrentTime');
-        const stickyDuration = document.getElementById('stickyDuration');
-        const miniPlayerBtn = document.getElementById('miniPlayerBtn');
-        const miniPlayIcon = document.getElementById('miniPlayIcon');
-        const miniPauseIcon = document.getElementById('miniPauseIcon');
-        const progressContainer = document.getElementById('stickyProgressContainer');
-        const progressHandle = document.getElementById('progressHandle');
-        const videoContainer = document.getElementById('videoContainer');
-        
-        let isRepeat = false;
-        let isPlayerVisible = false;
-        let isSeeking = false;
-
-        // Initialize with default hymn
-        changeVersion();
-
-        // Video container click handler
-        videoContainer.addEventListener('click', function(e) {
-            if (e.target === videoContainer || e.target === thumbnail || e.target === video || 
-                e.target.closest('#playOverlay')) {
-                toggleVideoPlayback();
-            }
-        });
-
-        function toggleVideoPlayback() {
-            if (audio.paused) {
-                playFromVideo();
-            } else {
-                audio.pause();
-                video.pause();
-                stickyPlayIcon.classList.remove('hidden');
-                stickyPauseIcon.classList.add('hidden');
-                thumbnail.style.display = 'block';
-                thumbnail.style.opacity = '1';
-                playOverlay.style.display = 'flex';
-                playOverlay.style.opacity = '1';
-                updateMiniPlayer();
-            }
+<script>
+    // ====================================
+    // HYMN DATA
+    // ====================================
+    const hymns = {
+        'caloocan': {
+            title: 'SPCC Hymn',
+            audio: '/audio/spcc-hymn.mp3',
+            video: '/videos/spcc-hymn.mp4',
+            lyrics: [
+                `Your vision in our hearts
+                Will shine forevermore
+                We'll walk the halls of Systems Plus
+                Until we give our all`,
+                
+                `The value of your guidance
+                The wisdom of your light
+                And we will be the children
+                Who will live in loyalty`,
+                
+                `Commitment to excellence
+                That has turned the key
+                The promises we made
+                Are the dreams we'll (ever make 2x)`,
+                
+                `Your vision in our hearts
+                Will shine forevermore
+                We'll walk in strength and character
+                And love will be at sight`,
+                
+                `The value of your guidance
+                The wisdom of your light
+                And we will be the children
+                We will be the children (2x)
+                Who will teach loyalty`
+            ]
+        },
+        'spcf': {
+            title: 'SPCF Hymn',
+            audio: '/audio/spcf-hymn.mp3',
+            video: '/videos/spcf-hymn.mp4',
+            lyrics: [
+                `Your vision in our hearts
+                Will shine forevermore
+                We'll walk the halls of Systems Plus
+                Until we give our all`,
+                
+                `The value of your guidance
+                The wisdom of your light
+                And we will be the children
+                Who will live in loyalty`,
+                
+                `Commitment to excellence
+                That has turned the key
+                The promises we made
+                Are the dreams we'll (ever make 2x)`,
+                
+                `Your vision in our hearts
+                Will shine forevermore
+                We'll walk in strength and character
+                And love will be at sight`,
+                
+                `The value of your guidance
+                The wisdom of your light
+                And we will be the children
+                We will be the children (2x)
+                Who will teach loyalty`
+            ]
         }
+    };
 
-        function playFromVideo() {
-            if (!isPlayerVisible) {
-                stickyPlayer.style.transform = 'translateY(0)';
-                isPlayerVisible = true;
-            }
-            
-            const audioPromise = audio.play();
-            const videoPromise = video.play();
-            
-            Promise.all([audioPromise, videoPromise])
-                .then(() => {
-                    stickyPlayIcon.classList.add('hidden');
-                    stickyPauseIcon.classList.remove('hidden');
-                    thumbnail.style.opacity = '0';
-                    playOverlay.style.opacity = '0';
-                    setTimeout(() => {
-                        thumbnail.style.display = 'none';
-                        playOverlay.style.display = 'none';
-                    }, 300);
-                    updateMiniPlayer();
-                })
-                .catch(error => console.error('Play error:', error));
+    // Elements
+    const audio = document.getElementById('hymnAudio');
+    const audioSource = document.getElementById('audioSource');
+    const video = document.getElementById('hymnVideo');
+    const thumbnail = document.getElementById('hymnThumbnail');
+    const playOverlay = document.getElementById('playOverlay');
+    const stickyPlayer = document.getElementById('stickyPlayer');
+    const stickyPlayIcon = document.getElementById('stickyPlayIcon');
+    const stickyPauseIcon = document.getElementById('stickyPauseIcon');
+    const stickyProgressBar = document.getElementById('stickyProgressBar');
+    const stickyCurrentTime = document.getElementById('stickyCurrentTime');
+    const stickyDuration = document.getElementById('stickyDuration');
+    const miniPlayerBtn = document.getElementById('miniPlayerBtn');
+    const miniPlayIcon = document.getElementById('miniPlayIcon');
+    const miniPauseIcon = document.getElementById('miniPauseIcon');
+    const progressContainer = document.getElementById('stickyProgressContainer');
+    const progressHandle = document.getElementById('progressHandle');
+    const videoContainer = document.getElementById('videoContainer');
+    
+    let isRepeat = false;
+    let isPlayerVisible = false;
+    let isDragging = false;
+    let wasPlayingBeforeSeek = false;
+
+    // Initialize
+    changeVersion();
+
+    // Video click
+    videoContainer.addEventListener('click', function(e) {
+        if (e.target === videoContainer || e.target === thumbnail || e.target === video || 
+            e.target.closest('#playOverlay')) {
+            toggleVideoPlayback();
         }
+    });
 
-        function hidePlayer() {
-            stickyPlayer.style.transform = 'translateY(100%)';
-            isPlayerVisible = false;
-            updateMiniPlayer();
-        }
-
-        function showPlayer() {
-            stickyPlayer.style.transform = 'translateY(0)';
-            isPlayerVisible = true;
-            updateMiniPlayer();
-        }
-
-        function updateMiniPlayer() {
-            if (!isPlayerVisible && !audio.paused) {
-                miniPlayerBtn.classList.remove('hidden');
-                miniPlayIcon.classList.add('hidden');
-                miniPauseIcon.classList.remove('hidden');
-            } else {
-                miniPlayerBtn.classList.add('hidden');
-            }
-        }
-
-        function changeVersion() {
-            const select = document.getElementById('versionSelect');
-            const selectedHymn = hymns[select.value];
-            
-            document.getElementById('hymnTitle').textContent = selectedHymn.title;
-            document.getElementById('stickyTitle').textContent = selectedHymn.title;
-            
-            // Convert line breaks to <br> tags for HTML display
-            const lyricsContainer = document.getElementById('lyricsContainer');
-            lyricsContainer.innerHTML = selectedHymn.lyrics.map(verse => 
-                `<div><p class="text-gray-700 leading-relaxed whitespace-pre-line">${verse}</p></div>`
-            ).join('');
-            
-            const wasPlaying = !audio.paused;
-            audioSource.src = selectedHymn.audio;
-            audio.load();
-            
-            video.src = selectedHymn.video;
-            video.load();
-            
+    function toggleVideoPlayback() {
+        if (audio.paused) {
+            playFromVideo();
+        } else {
+            audio.pause();
+            video.pause();
+            stickyPlayIcon.classList.remove('hidden');
+            stickyPauseIcon.classList.add('hidden');
             thumbnail.style.display = 'block';
             thumbnail.style.opacity = '1';
             playOverlay.style.display = 'flex';
             playOverlay.style.opacity = '1';
-            
-            document.getElementById('downloadLink').href = selectedHymn.audio;
-            document.getElementById('downloadLink').download = `${selectedHymn.title.replace(/ /g, '-')}.mp3`;
-            
-            if (isPlayerVisible && wasPlaying) {
-                audio.play();
-                video.play();
-                thumbnail.style.opacity = '0';
-                playOverlay.style.opacity = '0';
-                setTimeout(() => {
-                    thumbnail.style.display = 'none';
-                    playOverlay.style.display = 'none';
-                }, 300);
-            } else {
-                stickyPlayIcon.classList.remove('hidden');
-                stickyPauseIcon.classList.add('hidden');
-            }
-            stickyProgressBar.style.width = '0%';
+            updateMiniPlayer();
         }
+    }
 
-        function toggleAudio() {
-            if (audio.paused) {
-                audio.play();
-                video.play();
+    function playFromVideo() {
+        if (!isPlayerVisible) {
+            stickyPlayer.style.transform = 'translateY(0)';
+            isPlayerVisible = true;
+        }
+        
+        Promise.all([audio.play(), video.play()])
+            .then(() => {
                 stickyPlayIcon.classList.add('hidden');
                 stickyPauseIcon.classList.remove('hidden');
                 thumbnail.style.opacity = '0';
@@ -434,184 +340,309 @@
                     thumbnail.style.display = 'none';
                     playOverlay.style.display = 'none';
                 }, 300);
-            } else {
-                audio.pause();
-                video.pause();
-                stickyPlayIcon.classList.remove('hidden');
-                stickyPauseIcon.classList.add('hidden');
+                updateMiniPlayer();
+            })
+            .catch(error => console.error('Play error:', error));
+    }
+
+    function hidePlayer() {
+        stickyPlayer.style.transform = 'translateY(100%)';
+        isPlayerVisible = false;
+        updateMiniPlayer();
+    }
+
+    function showPlayer() {
+        stickyPlayer.style.transform = 'translateY(0)';
+        isPlayerVisible = true;
+        updateMiniPlayer();
+    }
+
+    function updateMiniPlayer() {
+        if (!isPlayerVisible && !audio.paused) {
+            miniPlayerBtn.classList.remove('hidden');
+            miniPlayIcon.classList.add('hidden');
+            miniPauseIcon.classList.remove('hidden');
+        } else {
+            miniPlayerBtn.classList.add('hidden');
+        }
+    }
+
+    function changeVersion() {
+        const select = document.getElementById('versionSelect');
+        const selectedHymn = hymns[select.value];
+        
+        document.getElementById('hymnTitle').textContent = selectedHymn.title;
+        document.getElementById('stickyTitle').textContent = selectedHymn.title;
+        
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        lyricsContainer.innerHTML = selectedHymn.lyrics.map(verse => 
+            `<div><p class="text-gray-700 leading-relaxed whitespace-pre-line">${verse}</p></div>`
+        ).join('');
+        
+        const wasPlaying = !audio.paused;
+        audioSource.src = selectedHymn.audio;
+        audio.load();
+        
+        video.src = selectedHymn.video;
+        video.load();
+        
+        thumbnail.style.display = 'block';
+        thumbnail.style.opacity = '1';
+        playOverlay.style.display = 'flex';
+        playOverlay.style.opacity = '1';
+        
+        document.getElementById('downloadLink').href = selectedHymn.audio;
+        document.getElementById('downloadLink').download = `${selectedHymn.title.replace(/ /g, '-')}.mp3`;
+        
+        if (isPlayerVisible && wasPlaying) {
+            audio.play();
+            video.play();
+            thumbnail.style.opacity = '0';
+            playOverlay.style.opacity = '0';
+            setTimeout(() => {
+                thumbnail.style.display = 'none';
+                playOverlay.style.display = 'none';
+            }, 300);
+        } else {
+            stickyPlayIcon.classList.remove('hidden');
+            stickyPauseIcon.classList.add('hidden');
+        }
+        stickyProgressBar.style.width = '0%';
+        stickyCurrentTime.textContent = '0:00';
+    }
+
+    function toggleAudio() {
+        if (audio.paused) {
+            audio.play();
+            video.play();
+            stickyPlayIcon.classList.add('hidden');
+            stickyPauseIcon.classList.remove('hidden');
+            thumbnail.style.opacity = '0';
+            playOverlay.style.opacity = '0';
+            setTimeout(() => {
+                thumbnail.style.display = 'none';
+                playOverlay.style.display = 'none';
+            }, 300);
+        } else {
+            audio.pause();
+            video.pause();
+            stickyPlayIcon.classList.remove('hidden');
+            stickyPauseIcon.classList.add('hidden');
+        }
+        updateMiniPlayer();
+    }
+
+    // FIXED: Seek function with UI update
+    function seek(clientX) {
+        const rect = progressContainer.getBoundingClientRect();
+        const pos = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const time = pos * audio.duration;
+        
+        if (time >= 0 && time <= audio.duration) {
+            audio.currentTime = time;
+            video.currentTime = time;
+            
+            // UPDATE UI IMMEDIATELY
+            stickyProgressBar.style.width = (pos * 100) + '%';
+            stickyCurrentTime.textContent = formatTime(time);
+        }
+    }
+
+    // Progress bar interaction - DESKTOP
+    progressContainer.addEventListener('mousedown', function(e) {
+        if (!audio.duration) return;
+        
+        e.preventDefault();
+        isDragging = true;
+        wasPlayingBeforeSeek = !audio.paused;
+        progressHandle.style.opacity = '1';
+        
+        // Pause during seek
+        if (wasPlayingBeforeSeek) {
+            audio.pause();
+            video.pause();
+        }
+        
+        // Seek immediately
+        seek(e.clientX);
+        
+        function onMouseMove(e) {
+            if (isDragging) {
+                seek(e.clientX);
             }
+        }
+        
+        function onMouseUp() {
+            isDragging = false;
+            progressHandle.style.opacity = '0';
+            
+            // Resume if was playing
+            if (wasPlayingBeforeSeek) {
+                setTimeout(() => {
+                    audio.play();
+                    video.play();
+                }, 100);
+            }
+            
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        }
+        
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+    });
+
+    // Progress bar interaction - MOBILE
+    progressContainer.addEventListener('touchstart', function(e) {
+        if (!audio.duration) return;
+        
+        e.preventDefault();
+        isDragging = true;
+        wasPlayingBeforeSeek = !audio.paused;
+        progressHandle.style.opacity = '1';
+        
+        // Pause during seek
+        if (wasPlayingBeforeSeek) {
+            audio.pause();
+            video.pause();
+        }
+        
+        // Seek immediately
+        const touch = e.touches[0];
+        seek(touch.clientX);
+        
+        function onTouchMove(e) {
+            if (isDragging && e.touches[0]) {
+                e.preventDefault();
+                seek(e.touches[0].clientX);
+            }
+        }
+        
+        function onTouchEnd() {
+            isDragging = false;
+            progressHandle.style.opacity = '0';
+            
+            // Resume if was playing
+            if (wasPlayingBeforeSeek) {
+                setTimeout(() => {
+                    audio.play();
+                    video.play();
+                }, 100);
+            }
+            
+            document.removeEventListener('touchmove', onTouchMove);
+            document.removeEventListener('touchend', onTouchEnd);
+        }
+        
+        document.addEventListener('touchmove', onTouchMove, { passive: false });
+        document.addEventListener('touchend', onTouchEnd);
+    }, { passive: false });
+
+    // Hover effects
+    progressContainer.addEventListener('mouseenter', () => {
+        progressHandle.style.opacity = '1';
+    });
+    
+    progressContainer.addEventListener('mouseleave', () => {
+        if (!isDragging) progressHandle.style.opacity = '0';
+    });
+
+    function changeVolume(value) {
+        audio.volume = value / 100;
+        updateVolumeIcon(value);
+    }
+
+    function toggleMute() {
+        const volumeSlider = document.getElementById('stickyVolume');
+        if (audio.volume > 0) {
+            audio.dataset.previousVolume = audio.volume;
+            audio.volume = 0;
+            volumeSlider.value = 0;
+        } else {
+            const previousVolume = audio.dataset.previousVolume || 0.7;
+            audio.volume = previousVolume;
+            volumeSlider.value = previousVolume * 100;
+        }
+        updateVolumeIcon(audio.volume * 100);
+    }
+
+    function updateVolumeIcon(value) {
+        const volumeIcon = document.getElementById('volumeIcon');
+        const muteIcon = document.getElementById('muteIcon');
+        if (value == 0) {
+            volumeIcon.classList.add('hidden');
+            muteIcon.classList.remove('hidden');
+        } else {
+            volumeIcon.classList.remove('hidden');
+            muteIcon.classList.add('hidden');
+        }
+    }
+
+    function toggleRepeat() {
+        isRepeat = !isRepeat;
+        const repeatBtn = document.getElementById('repeatBtn');
+        if (isRepeat) {
+            repeatBtn.classList.remove('text-gray-400');
+            repeatBtn.classList.add('text-blue-500');
+            audio.loop = true;
+        } else {
+            repeatBtn.classList.remove('text-blue-500');
+            repeatBtn.classList.add('text-gray-400');
+            audio.loop = false;
+        }
+    }
+
+    function formatTime(seconds) {
+        if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    // Initial volume
+    audio.volume = 0.7;
+
+    // Sync video with audio
+    audio.addEventListener('play', () => video.play().catch(() => {}));
+    audio.addEventListener('pause', () => video.pause());
+
+    // Update progress - ONLY when not dragging
+    audio.addEventListener('timeupdate', function() {
+        if (!isDragging && !isNaN(audio.duration) && isFinite(audio.duration)) {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            stickyProgressBar.style.width = progress + '%';
+            stickyCurrentTime.textContent = formatTime(audio.currentTime);
+            
+            // Sync video
+            if (Math.abs(video.currentTime - audio.currentTime) > 0.3) {
+                video.currentTime = audio.currentTime;
+            }
+        }
+    });
+
+    // Update duration display
+    audio.addEventListener('loadedmetadata', function() {
+        stickyDuration.textContent = formatTime(audio.duration);
+    });
+
+    // Handle end
+    audio.addEventListener('ended', function() {
+        if (!isRepeat) {
+            stickyPlayIcon.classList.remove('hidden');
+            stickyPauseIcon.classList.add('hidden');
+            stickyProgressBar.style.width = '0%';
+            stickyCurrentTime.textContent = '0:00';
+            audio.currentTime = 0;
+            video.currentTime = 0;
+            video.pause();
+            thumbnail.style.display = 'block';
+            thumbnail.style.opacity = '1';
+            playOverlay.style.display = 'flex';
+            playOverlay.style.opacity = '1';
             updateMiniPlayer();
         }
-
-        function seekToPosition(clientX) {
-            if (!audio.duration || isNaN(audio.duration) || !isFinite(audio.duration)) {
-                return;
-            }
-            
-            const rect = progressContainer.getBoundingClientRect();
-            const percent = Math.max(0, Math.min((clientX - rect.left) / rect.width, 1));
-            const newTime = percent * audio.duration;
-            
-            audio.currentTime = newTime;
-            video.currentTime = newTime;
-            updateProgressDisplay();
-        }
-
-        function updateProgressDisplay() {
-            if (!isNaN(audio.duration) && isFinite(audio.duration)) {
-                const progress = (audio.currentTime / audio.duration) * 100;
-                stickyProgressBar.style.width = progress + '%';
-                stickyCurrentTime.textContent = formatTime(audio.currentTime);
-            }
-        }
-
-        progressContainer.addEventListener('mousedown', function(e) {
-            isSeeking = true;
-            progressHandle.style.opacity = '1';
-            seekToPosition(e.clientX);
-            
-            const handleMouseMove = (moveEvent) => {
-                if (isSeeking) {
-                    seekToPosition(moveEvent.clientX);
-                    updateProgressDisplay();
-                }
-            };
-            
-            const handleMouseUp = () => {
-                isSeeking = false;
-                progressHandle.style.opacity = '0';
-                document.removeEventListener('mousemove', handleMouseMove);
-                document.removeEventListener('mouseup', handleMouseUp);
-            };
-            
-            document.addEventListener('mousemove', handleMouseMove);
-            document.addEventListener('mouseup', handleMouseUp);
-            
-            e.preventDefault();
-            e.stopPropagation();
-        });
-
-        progressContainer.addEventListener('mouseenter', () => {
-            if (!isSeeking) progressHandle.style.opacity = '1';
-        });
-        
-        progressContainer.addEventListener('mouseleave', () => {
-            if (!isSeeking) progressHandle.style.opacity = '0';
-        });
-
-        progressContainer.addEventListener('touchstart', function(e) {
-            isSeeking = true;
-            progressHandle.style.opacity = '1';
-            
-            const touch = e.touches[0];
-            seekToPosition(touch.clientX);
-            
-            const handleTouchMove = (moveEvent) => {
-                if (isSeeking && moveEvent.touches[0]) {
-                    seekToPosition(moveEvent.touches[0].clientX);
-                    updateProgressDisplay();
-                }
-            };
-            
-            const handleTouchEnd = () => {
-                isSeeking = false;
-                progressHandle.style.opacity = '0';
-                document.removeEventListener('touchmove', handleTouchMove);
-                document.removeEventListener('touchend', handleTouchEnd);
-            };
-            
-            document.addEventListener('touchmove', handleTouchMove, { passive: false });
-            document.addEventListener('touchend', handleTouchEnd);
-            
-            e.preventDefault();
-        });
-
-        function changeVolume(value) {
-            audio.volume = value / 100;
-            updateVolumeIcon(value);
-        }
-
-        function toggleMute() {
-            const volumeSlider = document.getElementById('stickyVolume');
-            if (audio.volume > 0) {
-                audio.dataset.previousVolume = audio.volume;
-                audio.volume = 0;
-                volumeSlider.value = 0;
-            } else {
-                const previousVolume = audio.dataset.previousVolume || 0.7;
-                audio.volume = previousVolume;
-                volumeSlider.value = previousVolume * 100;
-            }
-            updateVolumeIcon(audio.volume * 100);
-        }
-
-        function updateVolumeIcon(value) {
-            const volumeIcon = document.getElementById('volumeIcon');
-            const muteIcon = document.getElementById('muteIcon');
-            if (value == 0) {
-                volumeIcon.classList.add('hidden');
-                muteIcon.classList.remove('hidden');
-            } else {
-                volumeIcon.classList.remove('hidden');
-                muteIcon.classList.add('hidden');
-            }
-        }
-
-        function toggleRepeat() {
-            isRepeat = !isRepeat;
-            const repeatBtn = document.getElementById('repeatBtn');
-            if (isRepeat) {
-                repeatBtn.classList.remove('text-gray-400');
-                repeatBtn.classList.add('text-blue-500');
-                audio.loop = true;
-            } else {
-                repeatBtn.classList.remove('text-blue-500');
-                repeatBtn.classList.add('text-gray-400');
-                audio.loop = false;
-            }
-        }
-
-        function formatTime(seconds) {
-            if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return mins + ':' + (secs < 10 ? '0' : '') + secs;
-        }
-
-        audio.volume = 0.7;
-
-        audio.addEventListener('play', () => video.play());
-        audio.addEventListener('pause', () => video.pause());
-
-        audio.addEventListener('timeupdate', function() {
-            if (!isSeeking) {
-                updateProgressDisplay();
-                if (Math.abs(video.currentTime - audio.currentTime) > 0.3) {
-                    video.currentTime = audio.currentTime;
-                }
-            }
-        });
-
-        audio.addEventListener('loadedmetadata', function() {
-            stickyDuration.textContent = formatTime(audio.duration);
-        });
-
-        audio.addEventListener('ended', function() {
-            if (!isRepeat) {
-                stickyPlayIcon.classList.remove('hidden');
-                stickyPauseIcon.classList.add('hidden');
-                stickyProgressBar.style.width = '0%';
-                audio.currentTime = 0;
-                video.currentTime = 0;
-                video.pause();
-                thumbnail.style.display = 'block';
-                thumbnail.style.opacity = '1';
-                playOverlay.style.display = 'flex';
-                playOverlay.style.opacity = '1';
-                updateMiniPlayer();
-            }
-        });
-    </script>
+    });
+</script>
 
     <script>
 (function() {

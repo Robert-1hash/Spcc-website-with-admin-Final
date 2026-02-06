@@ -1,4 +1,4 @@
-<div class="relative w-full min-h-screen flex items-start lg:items-center bg-cover bg-center bg-no-repeat pt-20 sm:pt-24 lg:pt-28" style="background-image: url('/images/hero-section/SPCC-bg.png');">
+<div class="snap-section full-height relative w-full min-h-screen flex items-start lg:items-center bg-cover bg-center bg-no-repeat pt-20 sm:pt-24 lg:pt-28" style="background-image: url('/images/hero-section/SPCC-bg.png');">
    <div class="w-full flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 lg:gap-12 mx-4 lg:mx-18 mt-8 lg:mt-0">
         <div class="flex justify-center lg:justify-start">
             <img src="/images/hero-section/spcc-logo-2.png" alt="SPCC Logo" class="w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px]">

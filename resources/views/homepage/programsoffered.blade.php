@@ -1,4 +1,4 @@
-<div class="w-full">
+<div class="snap-section">
     <div class="bg-[#D1D1D1] py-2 shadow-md">
     <h1
         class="font-bebas text-center text-black
@@ -10,12 +10,13 @@
     </h1>
 </div>
 
-    <div class="flex h-[400px] md:h-[450px] lg:h-[500px]" id="accordion-container">
+    <div class="flex h-[calc(100vh-140px)]" id="accordion-container">
         <!-- PRE-SCHOOL TO JUNIOR HIGH -->
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="kinder"
              data-title="Pre-School to Grade School"
-             data-bg-color="#5A5A5A"
+             data-bg-color="#2563EB"
+             style="background: radial-gradient(circle, #60A5FA 0%, #2563EB 100%);"
              data-text-color="white"
              data-description="From Kinder to Junior High, we provide a structured path for growth. We begin with foundational literacy and social skills, transition into mastery of core academic subjects, and culminate in developing the critical thinking and independence needed for the future."
              data-mobile-image="/images/program-section/preschool-model1.png"
@@ -57,15 +58,15 @@
                     </p>
                 </div>
             </div>
-            <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#D0D0D0] flex items-center justify-center">
-                <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap text-center">
+            <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#2563EB] flex items-center justify-center">
+                <h2 class="text-white text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap text-center">
                     PRE-SCHOOL TO <br>  GRADE SCHOOL
                 </h2>
             </div>
-            <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#D0D0D0]">
+            <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#2563EB]">
                 <div class="flex justify-between items-start mb-4">
-                    <h2 class="text-xl md:text-2xl font-bold text-black">PRE-SCHOOL TO GRADE SCHOOL</h2>
-                    <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-black hover:text-gray-600 text-2xl font-bold leading-none">
+                    <h2 class="text-xl md:text-2xl font-bold text-white">PRE-SCHOOL TO GRADE SCHOOL</h2>
+                    <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-white hover:text-gray-300 text-2xl font-bold leading-none">
                         ×
                     </button>
                 </div>
@@ -100,7 +101,8 @@
         <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
              data-program="senior"
              data-title="Junior to Senior High School"
-             data-bg-color="#59A7FF"
+             data-bg-color="#F59E0B"
+             style="background: radial-gradient(circle, #FCD34D 0%, #D97706 100%);"
              data-text-color="white"
              data-description="Our Senior High School program prepares students for college and career success through specialized tracks and comprehensive academic preparation."
              data-mobile-image="/images/program-section/seniorhigh-model1.png"
@@ -140,16 +142,16 @@
                 </div>
             </div>
 
-            <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#59A7FF] flex items-center justify-center">
-                <h2 class="text-black text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap text-center">
+            <div class="squished-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 bg-[#F59E0B] flex items-center justify-center">
+                <h2 class="text-white text-xl md:text-2xl font-bold tracking-wider transform rotate-90 whitespace-nowrap text-center">
                      JUNIOR TO <br> SENIOR HIGH SCHOOL
                 </h2>
             </div>
 
-            <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#59A7FF]">
+            <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#F59E0B]">
                 <div class="flex justify-between items-start mb-4">
-                    <h2 class="text-xl md:text-2xl font-bold text-black">JUNIOR TO SENIOR HIGH SCHOOL</h2>
-                    <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-black hover:text-gray-600 text-2xl font-bold leading-none">
+                    <h2 class="text-xl md:text-2xl font-bold text-white">JUNIOR TO SENIOR HIGH SCHOOL</h2>
+                    <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-white hover:text-gray-300 text-2xl font-bold leading-none">
                         ×
                     </button>
                 </div>
@@ -197,6 +199,7 @@
              data-program="college"
              data-title="College Level"
              data-bg-color="#05173B"
+             style="background: radial-gradient(circle, #1E3A8A 0%, #05173B 100%);"
              data-text-color="white"
              data-description="Our college programs offer comprehensive degree courses designed to prepare students for professional success and leadership in their chosen fields."
              data-mobile-image="/images/program-section/college-model1.png"
@@ -249,7 +252,7 @@
             <div class="expanded-view absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 flex flex-col px-20 py-8 bg-[#05173B]">
                 <div class="flex justify-between items-start mb-4">
                     <h2 class="text-xl md:text-2xl font-bold text-white">COLLEGE LEVEL</h2>
-                    <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-white hover:text-gray-600 text-2xl font-bold leading-none">
+                    <button onclick="event.stopPropagation(); toggleCard(this.closest('.program-card'));" class="text-white hover:text-gray-300 text-2xl font-bold leading-none">
                         ×
                     </button>
                 </div>
@@ -505,6 +508,26 @@ window.addEventListener('resize', () => {
 </script>
 
 <style>
+/* Enable scroll snapping on parent container (if needed) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* If your page has a scroll container, add this class to it */
+.snap-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    height: 100vh;
+}
+
+.snap-start {
+    scroll-snap-align: start;
+}
+
+.snap-always {
+    scroll-snap-stop: always;
+}
+
 .font-bebas {
     font-family: 'Bebas Neue', sans-serif;
 }
@@ -618,7 +641,7 @@ window.addEventListener('resize', () => {
     }
 
     .program-card {
-        height: 300px !important; /* Increased from 250px to 300px */
+        height: 300px !important;
         flex: none !important;
     }
 
@@ -631,20 +654,19 @@ window.addEventListener('resize', () => {
         display: block !important;
     }
 
-    /* Center images properly for mobile - show the full composition */
+    /* Center images properly for mobile - ADJUSTED: show more of students, lighter overlay */
     .mobile-slideshow .slide {
         object-fit: cover !important;
-        object-position: center 35% !important; /* Adjust to show more of upper body */
+        object-position: center 20% !important;
     }
 
-    /* Adjust overlay for mobile */
+    /* Adjust overlay for mobile - LIGHTER to match reference image */
     .program-card .absolute.inset-0.bg-black\/20 {
-        background: rgba(0, 0, 0, 0.35) !important;
+        background: rgba(0, 0, 0, 0.10) !important;
     }
 
     /* IMPROVED RESPONSIVE TEXT - works across different phone screens */
     .program-card .text-programoffer {
-        /* Use vw units for more consistent sizing across devices */
         font-size: clamp(28px, 8.5vw, 40px) !important;
         line-height: 1.1 !important;
         text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
@@ -682,4 +704,6 @@ window.addEventListener('resize', () => {
         font-size: clamp(26px, 9vw, 36px) !important;
     }
 }
+
+
 </style>

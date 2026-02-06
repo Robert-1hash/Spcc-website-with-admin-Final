@@ -1,4 +1,4 @@
-<div class="w-full min-h-screen bg-gray-400 flex flex-col gap-5">
+<div class="snap-section full-height w-full min-h-screen bg-gray-400 flex flex-col gap-5">
 
 <!-- SPCNIAN BUGLE Header Section -->
 <div class="w-full bg-gradient-to-b from-gray-400 to-gray-200 border-b-4 border-[#071E4F] border-t-4">
@@ -50,15 +50,17 @@
     </div>
 </div>
 
-<!-- Hero Image Section -->
-<div class="content-container mt-5">
-    <div class="relative h-[200px] sm:h-[300px] md:h-[400px] lg:h-[500px] overflow-hidden shadow-xl">
+<!-- Hero Image Section - Separated Container -->
+<div class="hero-image-wrapper mt-5 px-4 sm:px-6 lg:px-30">
+    <div class="relative h-[180px] sm:h-[250px] md:h-[350px] lg:h-[450px] overflow-hidden shadow-xl">
         <img src="/images/spccbugle-section/students-hero.png" alt="Students" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
     </div>
+</div>
 
-    <!-- Content Wrapper with Padding -->
-    <div class="px-4 sm:px-6 lg:px-30">
+
+<!-- Content Wrapper with Padding - Separated from Hero -->
+<div class="content-container px-4 sm:px-6 lg:px-30">
     <!-- Announcements Section -->
     <section class="w-full mt-10 sm:mt-16 lg:mt-20">
         <div class="flex items-start justify-between gap-4 mb-6 sm:mb-8">
