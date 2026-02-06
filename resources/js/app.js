@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const nextSlide = document.getElementById('nextSlide');
     const dotsContainer = document.getElementById('dotsContainer');
     const locationBtn = document.getElementById('locationBtn');
-    
+
     // Mobile elements
     const backgroundsMobile = document.querySelectorAll('.facility-bg-mobile');
     const facilityItemsMobile = document.querySelectorAll('.facility-item-mobile');
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const nextSlideMobile = document.getElementById('nextSlideMobile');
     const dotsContainerMobile = document.getElementById('dotsContainerMobile');
     const locationBtnMobile = document.getElementById('locationBtnMobile');
-    
+
     // Shared elements
     const mapModal = document.getElementById('mapModal');
     const closeMapBtn = document.getElementById('closeMapBtn');
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentCarouselSlide = 0;
     let currentSelectedImage = 0;
     let currentFacilityIndex = 0;
-    
+
     // Mobile state
     let currentCarouselSlideMobile = 0;
     let currentSelectedImageMobile = 0;
@@ -159,19 +159,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== MODAL FUNCTIONS ====================
     let scrollPosition = 0;
-    
+
     function openMapModal() {
         if (!mapModal) return;
-        
+
         // Save current scroll position
         scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-        
+
         mapModal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         document.body.style.position = 'fixed';
         document.body.style.width = '100%';
         document.body.style.top = `-${scrollPosition}px`;
-        
+
         requestAnimationFrame(() => {
             mapModal.classList.remove('opacity-0');
             setTimeout(() => {
@@ -185,18 +185,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function closeMapModal() {
         if (!mapModal || !mapModalContent) return;
-        
+
         mapModalContent.classList.remove('scale-100', 'opacity-100');
         mapModalContent.classList.add('scale-95', 'opacity-0');
         mapModal.classList.add('opacity-0');
-        
+
         setTimeout(() => {
             mapModal.classList.add('hidden');
             document.body.style.overflow = '';
             document.body.style.position = '';
             document.body.style.width = '';
             document.body.style.top = '';
-            
+
             // Restore scroll position
             window.scrollTo(0, scrollPosition);
         }, 300);
@@ -218,11 +218,11 @@ document.addEventListener('DOMContentLoaded', function() {
     if (locationBtnMobile) {
         let touchStartY = 0;
         let touchEndY = 0;
-        
+
         locationBtnMobile.addEventListener('touchstart', function(e) {
             touchStartY = e.touches[0].clientY;
         }, { passive: true });
-        
+
         locationBtnMobile.addEventListener('touchend', function(e) {
             touchEndY = e.changedTouches[0].clientY;
             // Only trigger if it's a tap (not a scroll)
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 openMapModal();
             }
         });
-        
+
         // Fallback for desktop testing
         locationBtnMobile.addEventListener('click', function(e) {
             e.preventDefault();
@@ -243,11 +243,11 @@ document.addEventListener('DOMContentLoaded', function() {
     if (closeMapBtn) {
         let touchStartY = 0;
         let touchEndY = 0;
-        
+
         closeMapBtn.addEventListener('touchstart', function(e) {
             touchStartY = e.touches[0].clientY;
         }, { passive: true });
-        
+
         closeMapBtn.addEventListener('touchend', function(e) {
             touchEndY = e.changedTouches[0].clientY;
             if (Math.abs(touchEndY - touchStartY) < 10) {
@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 closeMapModal();
             }
         });
-        
+
         closeMapBtn.addEventListener('click', function(e) {
             e.preventDefault();
             closeMapModal();
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // ==================== DESKTOP CAROUSEL FUNCTIONS ====================
     function loadFacilityCarousel(facilityIndex) {
         if (!carouselTrack || !dotsContainer) return;
-        
+
         const facility = facilityData[facilityIndex];
         const images = facility.images;
         const totalSlides = Math.ceil(images.length / 3);
@@ -394,7 +394,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateCarousel(slideIndex) {
         if (!carouselTrack) return;
-        
+
         carouselTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
         const carouselDots = document.querySelectorAll('.carousel-dot');
         carouselDots.forEach((dot, i) => {
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // ==================== MOBILE CAROUSEL FUNCTIONS ====================
     function loadFacilityCarouselMobile(facilityIndex) {
         if (!carouselTrackMobile || !dotsContainerMobile) return;
-        
+
         const facility = facilityData[facilityIndex];
         const images = facility.images;
         const totalSlides = Math.ceil(images.length / 3);
@@ -537,10 +537,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateCarouselMobile(slideIndex) {
         if (!carouselTrackMobile) return;
-        
+
         const slideWidth = 104; // 96px width + 8px gap
         carouselTrackMobile.style.transform = `translateX(-${slideIndex * slideWidth * 3}px)`;
-        
+
         const dots = dotsContainerMobile.querySelectorAll('div');
         dots.forEach((dot, i) => {
             if (i === slideIndex) {
@@ -630,11 +630,11 @@ document.addEventListener('DOMContentLoaded', function() {
     if (dropdownToggleMobile && facilityDropdownMobile && dropdownIconMobile) {
         let touchStartY = 0;
         let touchEndY = 0;
-        
+
         dropdownToggleMobile.addEventListener('touchstart', function(e) {
             touchStartY = e.touches[0].clientY;
         }, { passive: true });
-        
+
         dropdownToggleMobile.addEventListener('touchend', function(e) {
             touchEndY = e.changedTouches[0].clientY;
             if (Math.abs(touchEndY - touchStartY) < 10) {
@@ -650,7 +650,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         });
-        
+
         // Fallback for desktop
         dropdownToggleMobile.addEventListener('click', function(e) {
             e.preventDefault();
@@ -823,200 +823,512 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // VICINITY MAP
 document.addEventListener('DOMContentLoaded', function() {
-    const svg = document.getElementById('interactiveMap');
+    // Map elements
+    const firstFloorMap = document.getElementById('interactiveMap');
+    const secondFloorMap = document.getElementById('secondFloorMap');
     const tooltip = document.getElementById('facilityTooltip');
-    const facilityAreas = document.querySelectorAll('.facility-area');
     const svgContainer = document.getElementById('svgMapContainer');
+
+    // Controls
+    const toggleFloorBtn = document.getElementById('toggleFloor');
+    const floorIndicator = document.getElementById('floorIndicator');
     const zoomInBtn = document.getElementById('zoomIn');
     const zoomOutBtn = document.getElementById('zoomOut');
     const resetViewBtn = document.getElementById('resetView');
 
-    // Get both search inputs (one in main view, one in modal)
+    // Search inputs
     const facilitySearch = document.getElementById('facilitySearch');
     const mapSearch = document.getElementById('mapSearch');
 
-    // Facility data matching your existing facility system
+    // Current floor state
+    let currentFloor = 1;
+
+    // Facility data for both floors (keeping your existing data array)
     const facilityMapData = [
-    // 0
-    {
-        name: 'Management Conference Room (Room 115)',
-        description: 'Dedicated classroom for junior high school students, equipped with modern learning tools and comfortable seating arrangements.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-115.jpg'
-    },
-    // 1
-    {
-        name: 'ITS & NCLA Office (Room 113)',
-        description: 'Spacious classroom designed for interactive junior high school education with multimedia capabilities.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-116.jpg'
-    },
-    // 2
-    {
-        name: 'COMLAB 2 (Room 114)',
-        description: 'Well-lit classroom environment fostering collaborative learning for junior high school students.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-117.jpg'
-    },
-    // 3
-    {
-        name: 'SCHOOL CLASSROOM (Room 115-120)',
-        description: 'Modern classroom space with ergonomic furniture and advanced teaching aids for junior high school.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-118.jpg'
-    },
-    // 4
-    {
-        name: 'Guidance Office (Room 122)',
-        description: 'Comfortable learning environment equipped with essential educational resources for junior high students.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-119.jpg'
-    },
-    // 5
-    {
-        name: 'CIT Room (Room 126)',
-        description: 'Versatile classroom designed to accommodate various teaching methods and learning styles.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-125.jpg'
-    },
-    // 6
-    {
-        name: 'CIT Computer Laboratory (Room 127)',
-        description: 'Bright and welcoming classroom space optimized for student engagement and academic success.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-124.jpg'
-    },
-    // 7
-    {
-        name: 'Human Resources',
-        description: 'Well-equipped educational space promoting active learning and student participation.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-123.jpg'
-    },
-    // 8
-    {
-        name: 'Accounting Office (Room 102)',
-        description: 'Administrative support office providing assistance and coordination for school operations.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-109.jpg'
-    },
-    // 9
-    {
-        name: 'Registrars Office (Room 108)',
-        description: 'Information and Communication Technology hub managing digital infrastructure and technical support.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-108.jpg'
-    },
-    // 10
-    {
-        name: 'CIT Room (Room 109-107)',
-        description: 'General administrative office space for staff and faculty coordination.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-107.jpg'
-    },
-    // 11
-    {
-        name: 'ITSA Office (Room 106)',
-        description: 'Presidential office serving as the central administrative command center.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-106.jpg'
-    },
-    // 12
-    {
-        name: 'Marketing Office',
-        description: 'Multi-purpose venue suitable for events, gatherings, and special school activities.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-101.jpg'
-    },
-    // 13
-    {
-        name: 'OSSA Office',
-        description: 'Professional office space for administrative meetings and consultations.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-113.jpg'
-    },
-    // 14
-    {
-        name: 'Library',
-        description: 'Comfort room facilities maintained to high hygiene standards for student and staff use.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-114.jpg'
-    },
-    // 15
-    {
-        name: 'Multimedia and Communication Dept. Office (Room 131)',
-        description: 'Advanced classroom equipped for senior high school academic programs and specialized subjects.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-120.jpg'
-    },
-    // 16
-    {
-        name: 'BED Faculty (Room 136)',
-        description: 'Finance and accounting department managing school fiscal operations and budgeting.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-102.jpg'
-    },
-    // 17
-    {
-        name: 'Clinic Room (Room 137)',
-        description: 'Dedicated space for faculty meetings, collaboration, and professional development.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/faculty-102.jpg'
-    },
-    // 18
-    {
-        name: 'Canteen',
-        description: 'Staff lounge and work area providing a comfortable environment for school personnel.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/staff-102.jpg'
-    },
-    // 19
-    {
-        name: 'Principal Office',
-        description: 'Additional faculty gathering space facilitating communication and teamwork.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/faculty-hallway.jpg'
-    },
-    // 20
-    {
-        name: 'Restroom',
-        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities/room-127.jpg'
-    },
+        // Floor 1 facilities (0-24)
+        {
+            name: 'Management Conference Room (Room 115)',
+            description: 'Dedicated classroom for junior high school students, equipped with modern learning tools and comfortable seating arrangements.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-115.jpg'
+        },
+        {
+            name: 'ITS & NCLA Office (Room 113)',
+            description: 'Spacious classroom designed for interactive junior high school education with multimedia capabilities.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-116.jpg'
+        },
+        {
+            name: 'COMLAB 2 (Room 114)',
+            description: 'Well-lit classroom environment fostering collaborative learning for junior high school students.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-117.jpg'
+        },
+        {
+            name: 'SCHOOL CLASSROOM (Room 115-120)',
+            description: 'Modern classroom space with ergonomic furniture and advanced teaching aids for junior high school.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-118.jpg'
+        },
+        {
+            name: 'Guidance Office (Room 122)',
+            description: 'Comfortable learning environment equipped with essential educational resources for junior high students.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-119.jpg'
+        },
+        {
+            name: 'CIT Room (Room 126)',
+            description: 'Versatile classroom designed to accommodate various teaching methods and learning styles.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-125.jpg'
+        },
+        {
+            name: 'CIT Computer Laboratory (Room 127)',
+            description: 'Bright and welcoming classroom space optimized for student engagement and academic success.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-124.jpg'
+        },
+        {
+            name: 'Human Resources',
+            description: 'Well-equipped educational space promoting active learning and student participation.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-123.jpg'
+        },
+        {
+            name: 'Accounting Office (Room 102)',
+            description: 'Administrative support office providing assistance and coordination for school operations.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-109.jpg'
+        },
+        {
+            name: 'Registrars Office (Room 108)',
+            description: 'Information and Communication Technology hub managing digital infrastructure and technical support.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-108.jpg'
+        },
+        {
+            name: 'CIT Room (Room 109-107)',
+            description: 'General administrative office space for staff and faculty coordination.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-107.jpg'
+        },
+        {
+            name: 'ITSA Office (Room 106)',
+            description: 'Presidential office serving as the central administrative command center.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-106.jpg'
+        },
+        {
+            name: 'Marketing Office',
+            description: 'Multi-purpose venue suitable for events, gatherings, and special school activities.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-101.jpg'
+        },
+        {
+            name: 'OSSA Office',
+            description: 'Professional office space for administrative meetings and consultations.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-113.jpg'
+        },
+        {
+            name: 'Library',
+            description: 'Comfort room facilities maintained to high hygiene standards for student and staff use.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-114.jpg'
+        },
+        {
+            name: 'Multimedia and Communication Dept. Office (Room 131)',
+            description: 'Advanced classroom equipped for senior high school academic programs and specialized subjects.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-120.jpg'
+        },
+        {
+            name: 'BED Faculty (Room 136)',
+            description: 'Finance and accounting department managing school fiscal operations and budgeting.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-102.jpg'
+        },
+        {
+            name: 'Clinic Room (Room 137)',
+            description: 'Dedicated space for faculty meetings, collaboration, and professional development.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/faculty-102.jpg'
+        },
+        {
+            name: 'Canteen',
+            description: 'Staff lounge and work area providing a comfortable environment for school personnel.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/staff-102.jpg'
+        },
+        {
+            name: 'Principal Office',
+            description: 'Additional faculty gathering space facilitating communication and teamwork.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/faculty-hallway.jpg'
+        },
+        {
+            name: 'Restroom',
+            description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities/room-127.jpg'
+        },
+        {
+            name: 'Sports & Cultural Center',
+            description: 'Multi-purpose sports and cultural facility for athletics and events.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities-section/new-gym.png'
+        },
+        {
+            name: 'Storage Room',
+            description: 'Secure storage facility for equipment and supplies.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities-section/new-gym.png'
+        },
+        {
+            name: 'Entrance/Exit',
+            description: 'Main entrance and exit points for building access.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities-section/new-gym.png'
+        },
+        {
+            name: 'Fire Exit',
+            description: 'Emergency exit for fire safety compliance.',
+            location: '1st Floor, Main Building',
+            image: '/images/facilities-section/new-gym.png'
+        },
 
-     // 21
-    {
-        name: 'Sports & Cultural Center',
-        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities-section/new-gym.png'
-    },
-
-      // 22
-    {
-        name: 'Storage Room',
-        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities-section/new-gym.png'
-    },
-
-     // 23
-    {
-        name: 'Entrance/Exit',
-        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities-section/new-gym.pn'
-    },
-
-     // 24
-    {
-        name: 'Fire Exit',
-        description: 'State-of-the-art computer lab with modern workstations for digital literacy and technology education.',
-        location: 'Main Building, Floor TBD',
-        image: '/images/facilities-section/new-gym.pn'
-    },
-];
+        // Floor 2 facilities (25-74) - Matching the data-facility attributes
+        {
+            name: 'CAS Faculty (Room 201)',
+            description: 'College of Arts and Sciences faculty workspace with modern amenities.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-201.jpg'
+        },
+        {
+            name: 'CAS Room (Room 202)',
+            description: 'Classroom for College of Arts and Sciences students.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-202.jpg'
+        },
+        {
+            name: 'CAS Room (Room 203)',
+            description: 'Additional CAS classroom space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-203.jpg'
+        },
+        {
+            name: 'Room 204',
+            description: 'Multi-purpose classroom.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-204.jpg'
+        },
+        {
+            name: 'Room 205',
+            description: 'Standard classroom facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-205.jpg'
+        },
+        {
+            name: 'Room 206',
+            description: 'Educational space for various programs.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-206.jpg'
+        },
+        {
+            name: 'Room 207',
+            description: 'Classroom with multimedia capabilities.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-207.jpg'
+        },
+        {
+            name: 'Room 208',
+            description: 'Modern learning environment.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-208.jpg'
+        },
+        {
+            name: 'Room 209',
+            description: 'Spacious classroom for group activities.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-209.jpg'
+        },
+        {
+            name: 'CAS Dean (Room 210)',
+            description: 'Office of the College of Arts and Sciences Dean.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-210.jpg'
+        },
+        {
+            name: 'Room 211',
+            description: 'Academic classroom space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-211.jpg'
+        },
+        {
+            name: 'Room 212',
+            description: 'Teaching and learning space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-212.jpg'
+        },
+        {
+            name: 'Room 213',
+            description: 'Classroom facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-213.jpg'
+        },
+        {
+            name: 'Room 214',
+            description: 'Educational classroom.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-214.jpg'
+        },
+        {
+            name: 'Room 215',
+            description: 'Multi-purpose room.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-215.jpg'
+        },
+        {
+            name: 'Room 216',
+            description: 'Academic space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-216.jpg'
+        },
+        {
+            name: 'Room 217',
+            description: 'Classroom facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-217.jpg'
+        },
+        {
+            name: 'Room 218',
+            description: 'Teaching space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-218.jpg'
+        },
+        {
+            name: 'Room 219',
+            description: 'Learning environment.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-219.jpg'
+        },
+        {
+            name: 'Room 220',
+            description: 'Office space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-220.jpg'
+        },
+        {
+            name: 'Room 221',
+            description: 'Administrative office.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-221.jpg'
+        },
+        {
+            name: 'Room 222',
+            description: 'Support office.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-222.jpg'
+        },
+        {
+            name: 'Room 223',
+            description: 'Classroom space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-223.jpg'
+        },
+        {
+            name: 'Room 224',
+            description: 'Academic room.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-224.jpg'
+        },
+        {
+            name: 'Room 225',
+            description: 'Learning space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-225.jpg'
+        },
+        {
+            name: 'Room 226',
+            description: 'Teaching facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-226.jpg'
+        },
+        {
+            name: 'Room 227',
+            description: 'Multi-purpose area.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-227.jpg'
+        },
+        {
+            name: 'Room 228',
+            description: 'Educational space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-228.jpg'
+        },
+        {
+            name: 'Room 229',
+            description: 'Classroom facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-229.jpg'
+        },
+        {
+            name: 'Room 230',
+            description: 'Learning environment.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-230.jpg'
+        },
+        {
+            name: 'Room 231',
+            description: 'Academic classroom.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-231.jpg'
+        },
+        {
+            name: 'Room 232',
+            description: 'Teaching space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-232.jpg'
+        },
+        {
+            name: 'Room 233',
+            description: 'Educational facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-233.jpg'
+        },
+        {
+            name: 'Room 234',
+            description: 'Classroom area.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-234.jpg'
+        },
+        {
+            name: 'Room 235',
+            description: 'Learning space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-235.jpg'
+        },
+        {
+            name: 'CTE Faculty (Room 236)',
+            description: 'College of Teacher Education faculty room.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-236.jpg'
+        },
+        {
+            name: 'Room 237',
+            description: 'Academic space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-237.jpg'
+        },
+        {
+            name: 'CITE Dean (Room 238)',
+            description: 'Office of the College of Information Technology Education Dean.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-238.jpg'
+        },
+        {
+            name: 'Room 239',
+            description: 'Classroom facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-239.jpg'
+        },
+        {
+            name: 'Room 240',
+            description: 'Teaching room.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-240.jpg'
+        },
+        {
+            name: 'Room 241',
+            description: 'Educational space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-241.jpg'
+        },
+        {
+            name: 'Vice Principal (Room 242)',
+            description: 'Vice Principal\'s administrative office.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-242.jpg'
+        },
+        {
+            name: 'Room 243',
+            description: 'Academic classroom.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-243.jpg'
+        },
+        {
+            name: 'Room 244',
+            description: 'Learning environment.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-244.jpg'
+        },
+        {
+            name: 'Room 245',
+            description: 'Teaching space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-245.jpg'
+        },
+        {
+            name: 'Room 246',
+            description: 'Classroom facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-246.jpg'
+        },
+        {
+            name: 'Room 247',
+            description: 'Educational room.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-247.jpg'
+        },
+        {
+            name: 'Room 248',
+            description: 'Academic space.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-248.jpg'
+        },
+        {
+            name: 'Room 249',
+            description: 'Multi-purpose classroom.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/room-249.jpg'
+        },
+        {
+            name: 'Restroom (2nd Floor)',
+            description: 'Clean restroom facilities.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/restroom.jpg'
+        },
+        {
+            name: 'Canteen (2nd Floor)',
+            description: 'Dining area and food service.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/canteen.jpg'
+        },
+        {
+            name: 'Sports & Cultural Center',
+            description: 'Athletic and cultural activities center.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/sports-center.jpg'
+        },
+        {
+            name: 'Storage (2nd Floor)',
+            description: 'Storage facility.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/storage.jpg'
+        },
+        {
+            name: 'Exit (2nd Floor)',
+            description: 'Emergency exit.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/exit.jpg'
+        },
+        {
+            name: 'Fire Exit (2nd Floor)',
+            description: 'Fire safety exit.',
+            location: '2nd Floor, Main Building',
+            image: '/images/facilities/fire-exit.jpg'
+        }
+    ];
 
     // Pan and Zoom functionality
     let isPanning = false;
@@ -1026,7 +1338,83 @@ document.addEventListener('DOMContentLoaded', function() {
     const maxScale = 3;
 
     function updateTransform() {
-        svg.style.transform = `translate(${currentTransform.x}px, ${currentTransform.y}px) scale(${currentTransform.scale})`;
+        const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
+        if (activeMap) {
+            // Only apply transform if scale is not 1 or if there's panning
+            if (currentTransform.scale !== 1 || currentTransform.x !== 0 || currentTransform.y !== 0) {
+                activeMap.style.transform = `translate(calc(-50% + ${currentTransform.x}px), calc(-50% + ${currentTransform.y}px)) scale(${currentTransform.scale})`;
+                activeMap.style.transformOrigin = 'center center';
+            } else {
+                // Reset to CSS centering
+                activeMap.style.transform = '';
+            }
+        }
+    }
+
+    // Floor switching functionality
+    function switchFloor(floor) {
+        currentFloor = floor;
+
+        if (floor === 1) {
+            // Show 1st floor, hide 2nd floor
+            if (firstFloorMap) {
+                firstFloorMap.classList.remove('hidden');
+                firstFloorMap.style.opacity = '1';
+            }
+
+            if (secondFloorMap) {
+                secondFloorMap.style.opacity = '0';
+                setTimeout(() => {
+                    secondFloorMap.classList.add('hidden');
+                }, 300);
+            }
+
+            floorIndicator.textContent = '1st Floor';
+        } else {
+            // Show 2nd floor, hide 1st floor
+            if (secondFloorMap) {
+                secondFloorMap.classList.remove('hidden');
+                // Force a reflow to ensure proper rendering
+                void secondFloorMap.offsetHeight;
+                secondFloorMap.style.opacity = '1';
+            }
+
+            if (firstFloorMap) {
+                firstFloorMap.style.opacity = '0';
+                setTimeout(() => {
+                    firstFloorMap.classList.add('hidden');
+                }, 300);
+            }
+
+            floorIndicator.textContent = '2nd Floor';
+        }
+
+        // Reset transform when switching floors
+        currentTransform = { x: 0, y: 0, scale: 1 };
+
+        // Clear any inline transform styles to let CSS handle centering
+        if (firstFloorMap) {
+            firstFloorMap.style.transform = '';
+        }
+        if (secondFloorMap) {
+            secondFloorMap.style.transform = '';
+        }
+
+        // Ensure the container scroll is reset
+        if (svgContainer) {
+            svgContainer.scrollTop = 0;
+            svgContainer.scrollLeft = 0;
+        }
+
+        // Re-initialize facility areas for the new floor
+        initializeFacilityAreas();
+    }
+
+    // Toggle floor button
+    if (toggleFloorBtn) {
+        toggleFloorBtn.addEventListener('click', () => {
+            switchFloor(currentFloor === 1 ? 2 : 1);
+        });
     }
 
     // Mouse pan
@@ -1050,31 +1438,39 @@ document.addEventListener('DOMContentLoaded', function() {
         svgContainer.classList.remove('panning');
     });
 
-    svgContainer.addEventListener('mouseleave', () => {
-        if (!isPanning) {
-            svgContainer.classList.add('pannable');
-        }
-    });
-
     // Zoom controls
-    zoomInBtn.addEventListener('click', () => {
-        if (currentTransform.scale < maxScale) {
-            currentTransform.scale = Math.min(currentTransform.scale * 1.2, maxScale);
-            updateTransform();
-        }
-    });
+    if (zoomInBtn) {
+        zoomInBtn.addEventListener('click', () => {
+            if (currentTransform.scale < maxScale) {
+                currentTransform.scale = Math.min(currentTransform.scale * 1.2, maxScale);
+                updateTransform();
+            }
+        });
+    }
 
-    zoomOutBtn.addEventListener('click', () => {
-        if (currentTransform.scale > minScale) {
-            currentTransform.scale = Math.max(currentTransform.scale / 1.2, minScale);
-            updateTransform();
-        }
-    });
+    if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', () => {
+            if (currentTransform.scale > minScale) {
+                currentTransform.scale = Math.max(currentTransform.scale / 1.2, minScale);
+                updateTransform();
+            }
+        });
+    }
 
-    resetViewBtn.addEventListener('click', () => {
-        currentTransform = { x: 0, y: 0, scale: 1 };
-        updateTransform();
-    });
+    if (resetViewBtn) {
+        resetViewBtn.addEventListener('click', () => {
+            currentTransform = { x: 0, y: 0, scale: 1 };
+            const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
+            if (activeMap) {
+                activeMap.style.transform = '';
+            }
+            // Reset scroll position
+            if (svgContainer) {
+                svgContainer.scrollTop = 0;
+                svgContainer.scrollLeft = 0;
+            }
+        });
+    }
 
     // Mouse wheel zoom
     svgContainer.addEventListener('wheel', (e) => {
@@ -1094,12 +1490,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // FIXED SEARCH: Immediately filters without changing all colors first
+    // Search functionality
     function handleSearch(searchTerm) {
         searchTerm = searchTerm.toLowerCase().trim();
+        const facilityAreas = document.querySelectorAll(`.facility-area[data-floor="${currentFloor}"]`);
 
         if (searchTerm === '') {
-            // Reset all facilities to normal state - FORCE REMOVAL
             facilityAreas.forEach(area => {
                 area.classList.remove('facility-matched');
                 area.classList.remove('facility-dimmed');
@@ -1107,17 +1503,14 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        // IMMEDIATE FILTERING: Process each facility with forced class updates
         facilityAreas.forEach((area) => {
             const facilityIndex = parseInt(area.getAttribute('data-facility'));
             const facilityData = facilityMapData[facilityIndex];
 
-            // ALWAYS remove both classes first to reset state
             area.classList.remove('facility-matched');
             area.classList.remove('facility-dimmed');
 
             if (!facilityData) {
-                // If no data, immediately dim it
                 area.classList.add('facility-dimmed');
                 return;
             }
@@ -1125,16 +1518,14 @@ document.addEventListener('DOMContentLoaded', function() {
             const searchableText = `${facilityData.name} ${facilityData.description} ${facilityData.location}`.toLowerCase();
 
             if (searchableText.includes(searchTerm)) {
-                // Match found - add matched class
                 area.classList.add('facility-matched');
             } else {
-                // No match - add dimmed class IMMEDIATELY
                 area.classList.add('facility-dimmed');
             }
         });
     }
 
-    // Attach search to both search inputs
+    // Attach search to both inputs
     if (facilitySearch) {
         facilitySearch.addEventListener('input', function(e) {
             handleSearch(e.target.value);
@@ -1147,64 +1538,77 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Tooltip functionality
-    facilityAreas.forEach((area, index) => {
-        const facilityIndex = parseInt(area.getAttribute('data-facility'));
-        const facilityData = facilityMapData[facilityIndex];
+    // Initialize facility areas (tooltips and clicks)
+    function initializeFacilityAreas() {
+        const facilityAreas = document.querySelectorAll(`.facility-area[data-floor="${currentFloor}"]`);
 
-        if (!facilityData) return;
-
-        area.addEventListener('mouseenter', (e) => {
-            const tooltipTitle = document.getElementById('tooltipTitle');
-            const tooltipImage = document.getElementById('tooltipImage');
-            const tooltipDescription = document.getElementById('tooltipDescription');
-            const tooltipLocation = document.getElementById('tooltipLocation');
-
-            tooltipTitle.textContent = facilityData.name;
-            tooltipImage.src = facilityData.image;
-            tooltipImage.alt = facilityData.name;
-            tooltipDescription.textContent = facilityData.description;
-            tooltipLocation.textContent = facilityData.location;
-
-            tooltip.classList.remove('hidden');
+        // Remove old event listeners by cloning and replacing
+        facilityAreas.forEach((area) => {
+            const newArea = area.cloneNode(true);
+            area.parentNode.replaceChild(newArea, area);
         });
 
-        area.addEventListener('mousemove', (e) => {
-            const tooltipRect = tooltip.getBoundingClientRect();
-            let left = e.clientX + 20;
-            let top = e.clientY - tooltipRect.height / 2;
+        // Re-query after replacement
+        const newFacilityAreas = document.querySelectorAll(`.facility-area[data-floor="${currentFloor}"]`);
 
-            // Keep tooltip within viewport
-            if (left + tooltipRect.width > window.innerWidth) {
-                left = e.clientX - tooltipRect.width - 20;
-            }
-            if (top < 0) {
-                top = 10;
-            }
-            if (top + tooltipRect.height > window.innerHeight) {
-                top = window.innerHeight - tooltipRect.height - 10;
-            }
+        newFacilityAreas.forEach((area) => {
+            const facilityIndex = parseInt(area.getAttribute('data-facility'));
+            const facilityData = facilityMapData[facilityIndex];
 
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${top}px`;
-        });
+            if (!facilityData) return;
 
-        area.addEventListener('mouseleave', () => {
-            tooltip.classList.add('hidden');
-        });
+            area.addEventListener('mouseenter', (e) => {
+                const tooltipTitle = document.getElementById('tooltipTitle');
+                const tooltipImage = document.getElementById('tooltipImage');
+                const tooltipDescription = document.getElementById('tooltipDescription');
+                const tooltipLocation = document.getElementById('tooltipLocation');
 
-        // Click to view facility details (integrates with your existing facility system)
-        area.addEventListener('click', () => {
-            if (window.changeFacility) {
-                window.changeFacility(facilityIndex);
-                // Close modal if in modal
-                const mapModal = document.getElementById('mapModal');
-                if (mapModal && !mapModal.classList.contains('hidden')) {
-                    closeMapModal();
+                tooltipTitle.textContent = facilityData.name;
+                tooltipImage.src = facilityData.image;
+                tooltipImage.alt = facilityData.name;
+                tooltipDescription.textContent = facilityData.description;
+                tooltipLocation.textContent = facilityData.location;
+
+                tooltip.classList.remove('hidden');
+            });
+
+            area.addEventListener('mousemove', (e) => {
+                const tooltipRect = tooltip.getBoundingClientRect();
+                let left = e.clientX + 20;
+                let top = e.clientY - tooltipRect.height / 2;
+
+                if (left + tooltipRect.width > window.innerWidth) {
+                    left = e.clientX - tooltipRect.width - 20;
                 }
-            }
+                if (top < 0) {
+                    top = 10;
+                }
+                if (top + tooltipRect.height > window.innerHeight) {
+                    top = window.innerHeight - tooltipRect.height - 10;
+                }
+
+                tooltip.style.left = `${left}px`;
+                tooltip.style.top = `${top}px`;
+            });
+
+            area.addEventListener('mouseleave', () => {
+                tooltip.classList.add('hidden');
+            });
+
+            area.addEventListener('click', () => {
+                if (window.changeFacility) {
+                    window.changeFacility(facilityIndex);
+                    const mapModal = document.getElementById('mapModal');
+                    if (mapModal && !mapModal.classList.contains('hidden')) {
+                        closeMapModal();
+                    }
+                }
+            });
         });
-    });
+    }
+
+    // Initialize on load
+    initializeFacilityAreas();
 });
 
 //END VICINITY MAP

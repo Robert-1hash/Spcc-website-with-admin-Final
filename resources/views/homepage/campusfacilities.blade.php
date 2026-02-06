@@ -316,7 +316,7 @@
     <div class="relative w-full bg-black">
         {{-- Gradient Overlay at Top --}}
         <div class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-black/0 via-black/100 to-black pointer-events-none -mt-20 z-10"></div>
-        
+
         {{-- Content --}}
         <div class="relative  pb-8 px-4">
             {{-- Panther Logo, Title & Description --}}
@@ -426,7 +426,7 @@
 
         {{-- Interactive SVG Map Container --}}
         <div class="flex-1 border-2 border-white/10 backdrop-blur-sm bg-white/5 rounded-xl overflow-hidden">
-            @include('homepage.map.svg-map')
+            @include('homepage.map.main-map')
         </div>
     </div>
 </div>

@@ -169,117 +169,67 @@ body, html {
 
 
 /* VICINITY MAP */
-
-.facility-area:hover .facility-fill {
-    fill: #4ade80 !important;
-    opacity: 0.8 !important;
+#svgMapContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
 }
 
-.facility-area:hover .facility-stroke {
-    stroke: #22c55e !important;
-    stroke-width: 15px !important;
+/* Ensure both SVG maps are centered and take full space */
+#interactiveMap,
+#secondFloorMap {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    transition: opacity 0.3s ease;
 }
 
-.facility-area {
-    transition: all 0.3s ease;
+/* Panning cursor */
+.panning {
+    cursor: grabbing !important;
 }
 
-.facility-area:hover {
-    filter: drop-shadow(0 0 20px rgba(74, 222, 128, 0.6));
-}
-
-/* Smooth tooltip animation */
-#facilityTooltip {
-    animation: tooltipFadeIn 0.2s ease-out;
-}
-
-@keyframes tooltipFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* SVG Pan/Zoom cursor */
-#svgMapContainer.panning {
-    cursor: grabbing;
-}
-
-#svgMapContainer.pannable {
+#svgMapContainer:not(.panning) {
     cursor: grab;
 }
 
-/* Matched facilities - Dark black/gray, NO ANIMATION - HIGHEST PRIORITY */
-.facility-matched {
-    z-index: 100 !important;
-    opacity: 1 !important; /* Force full opacity */
-    filter: drop-shadow(0 0 20px rgba(31, 41, 55, 0.8)) !important;
-    transition: all 0.2s ease !important; /* Faster transition */
+/* Facility interactions */
+.facility-area {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
 }
 
-.facility-matched rect {
-    fill: #1f2937 !important; /* Dark gray-black */
-    stroke: #000000 !important; /* Pure black border */
-    stroke-width: 12px !important;
-    transition: all 0.2s ease !important;
+.facility-area:hover .facility-fill {
+    opacity: 0.8;
+    filter: brightness(1.1);
 }
 
-.facility-matched path {
-    fill: #1f2937 !important;
-    stroke: #000000 !important;
-    stroke-width: 12px !important;
-    transition: all 0.2s ease !important;
+/* Search highlighting */
+.facility-matched .facility-fill {
+    filter: brightness(1.2) drop-shadow(0 0 8px rgba(88, 255, 27, 0.6));
+    animation: pulse-highlight 1.5s ease-in-out infinite;
 }
 
-.facility-matched text {
-    font-weight: 700 !important;
-    fill: #ffffff !important; /* White text for contrast on black */
-    transition: all 0.2s ease !important;
-}
-
-/* Dimmed non-matching facilities - IMMEDIATE SHIFT BACK - HIGHEST PRIORITY */
 .facility-dimmed {
-    opacity: 0.2 !important; /* Force low opacity */
-    filter: grayscale(0.6) blur(0.8px) !important;
-    transform-origin: center !important;
-    transition: all 0.2s ease !important; /* Faster transition for immediate response */
-    z-index: 1 !important; /* Lower than matched */
+    opacity: 0.3;
 }
 
-.facility-dimmed rect {
-    transition: all 0.2s ease !important;
+@keyframes pulse-highlight {
+    0%, 100% {
+        filter: brightness(1.2) drop-shadow(0 0 8px rgba(88, 255, 27, 0.6));
+    }
+    50% {
+        filter: brightness(1.3) drop-shadow(0 0 12px rgba(88, 255, 27, 0.8));
+    }
 }
-
-.facility-dimmed path {
-    transition: all 0.2s ease !important;
-}
-
-.facility-dimmed text {
-    transition: all 0.2s ease !important;
-}
-
-.facility-dimmed:hover {
-    opacity: 0.4 !important;
-    filter: grayscale(0.4) blur(0px) !important;
-}
-
-/* CRITICAL: Override any default facility styles when dimmed or matched */
-.facility-area.facility-dimmed rect,
-.facility-area.facility-dimmed path {
-    fill: inherit !important;
-    stroke: inherit !important;
-}
-
-.facility-area.facility-matched rect,
-.facility-area.facility-matched path {
-    fill: #1f2937 !important;
-    stroke: #000000 !important;
-}
-
 /* END VICINITY MAP */
 
 
