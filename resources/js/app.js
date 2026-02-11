@@ -54,15 +54,15 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'CULTURAL AND SPORTS CENTER',
             description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat',
             images: [
-                '/images/facilities-section/new-gym.png',
-                '/images/facilities-section/new-gym2.png',
-                '/images/facilities/gym-3.jpg',
-                '/images/facilities/gym-4.jpg',
-                '/images/facilities/gym-5.jpg',
-                '/images/facilities/gym-6.jpg',
-                '/images/facilities/gym-7.jpg',
-                '/images/facilities/gym-8.jpg',
-                '/images/facilities/gym-9.jpg'
+                '/images/facilities-section/sports/casc1.png',
+                '/images/facilities-section/sports/casc2.png',
+                '/images/facilities-section/sports/casc3.jpg',
+                '/images/facilities-section/sports/casc4.jpg',
+                '/images/facilities-section/sports/casc5.jpg',
+                '/images/facilities-section/sports/casc6.jpg',
+                '/images/facilities-section/sports/casc7.jpg',
+                '/images/facilities-section/sports/casc8.jpg',
+                '/images/facilities-section/sports/casc9.jpg'
             ]
         },
         {
@@ -81,48 +81,48 @@ document.addEventListener('DOMContentLoaded', function() {
             ]
         },
         {
-            title: "PRINCIPAL'S OFFICE",
+            title: "LIBRARY",
             description: 'The administrative hub of the school where leadership decisions are made. A professional space designed for meetings, consultations, and school management.',
             images: [
-                '/images/facilities/principal-1.jpg',
-                '/images/facilities/principal-2.jpg',
-                '/images/facilities/principal-3.jpg',
-                '/images/facilities/principal-4.jpg',
-                '/images/facilities/principal-5.jpg',
-                '/images/facilities/principal-6.jpg',
-                '/images/facilities/principal-7.jpg',
-                '/images/facilities/principal-8.jpg',
-                '/images/facilities/principal-9.jpg'
+                '/images/facilities-section/library/lib1.jpeg',
+                '/images/facilities-section/library/lib2.jpeg',
+                '/images/facilities-section/library/lib3.jpeg',
+                '/images/facilities-section/library/lib4.jpeg',
+                '/images/facilities-section/library/lib5.jpeg',
+                '/images/facilities-section/library/lib6.jpeg',
+                '/images/facilities-section/library/lib7.jpeg',
+                '/images/facilities-section/library/lib8.jpeg',
+                '/images/facilities-section/library/lib9.jpeg'
             ]
         },
         {
-            title: 'AUDIO VISUAL ROOM',
+            title: 'CLASSROOM',
             description: 'State-of-the-art multimedia facility equipped with modern audio and visual technology for presentations, lectures, and interactive learning experiences.',
             images: [
-                '/images/facilities/avr-1.jpg',
-                '/images/facilities/avr-2.jpg',
-                '/images/facilities/avr-3.jpg',
-                '/images/facilities/avr-4.jpg',
-                '/images/facilities/avr-5.jpg',
-                '/images/facilities/avr-6.jpg',
-                '/images/facilities/avr-7.jpg',
-                '/images/facilities/avr-8.jpg',
-                '/images/facilities/avr-9.jpg'
+                '/images/facilities-section/classroom/room1.jpeg',
+                '/images/facilities-section/classroom/room2.jpeg',
+                '/images/facilities-section/classroom/room3.jpeg',
+                '/images/facilities-section/classroom/room4.jpeg',
+                '/images/facilities-section/classroom/room5.jpeg',
+                '/images/facilities-section/classroom/room6.jpeg',
+                '/images/facilities-section/classroom/room7.jpeg',
+                '/images/facilities-section/classroom/room8.jpeg',
+                '/images/facilities-section/classroom/room9.jpeg'
             ]
         },
         {
-            title: 'BAHAY NI SHE',
+            title: 'CLINIC',
             description: 'A dedicated facility space designed for special programs and activities. Provides a comfortable and functional environment for various school initiatives.',
             images: [
-                '/images/facilities/she-1.jpg',
-                '/images/facilities/she-2.jpg',
-                '/images/facilities/she-3.jpg',
-                '/images/facilities/she-4.jpg',
-                '/images/facilities/she-5.jpg',
-                '/images/facilities/she-6.jpg',
-                '/images/facilities/she-7.jpg',
-                '/images/facilities/she-8.jpg',
-                '/images/facilities/she-9.jpg'
+                '/images/facilities-section/clinic/clinic1.png',
+                '/images/facilities-section/clinic/clinic2.jpeg',
+                '/images/facilities-section/clinic/clinic3.jpeg',
+                '/images/facilities-section/clinic/clinic4.jpeg',
+                '/images/facilities-section/clinic/clinic5.jpeg',
+                '/images/facilities-section/clinic/clinic6.jpeg',
+                '/images/facilities-section/clinic/clinic7.jpeg',
+                '/images/facilities-section/clinic/clinic8.jpeg',
+                '/images/facilities-section/clinic/clinic9.jpeg'
             ]
         },
         {
@@ -158,52 +158,86 @@ document.addEventListener('DOMContentLoaded', function() {
     ];
 
     // ==================== MODAL FUNCTIONS ====================
-    let scrollPosition = 0;
 
-    function openMapModal() {
-        if (!mapModal) return;
 
-        // Save current scroll position
-        scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+let scrollPosition = 0;
 
-        mapModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        document.body.style.position = 'fixed';
-        document.body.style.width = '100%';
-        document.body.style.top = `-${scrollPosition}px`;
+function openMapModal() {
+    if (!mapModal) return;
 
-        requestAnimationFrame(() => {
-            mapModal.classList.remove('opacity-0');
-            setTimeout(() => {
-                if (mapModalContent) {
-                    mapModalContent.classList.remove('scale-95', 'opacity-0');
-                    mapModalContent.classList.add('scale-100', 'opacity-100');
-                }
-            }, 50);
-        });
+    // Save current scroll position
+    scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+
+    // Calculate scrollbar width BEFORE hiding it
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    mapModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.width = '100%';
+    document.body.style.top = `-${scrollPosition}px`;
+
+    // Add padding to body to compensate for removed scrollbar
+    if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+
+        // IMPORTANT: Also add padding to the navbar
+        const navbar = document.getElementById('navbar');
+        if (navbar) {
+            navbar.style.paddingRight = `${scrollbarWidth}px`;
+        }
     }
 
-    function closeMapModal() {
-        if (!mapModal || !mapModalContent) return;
-
-        mapModalContent.classList.remove('scale-100', 'opacity-100');
-        mapModalContent.classList.add('scale-95', 'opacity-0');
-        mapModal.classList.add('opacity-0');
-
+    requestAnimationFrame(() => {
+        mapModal.classList.remove('opacity-0');
         setTimeout(() => {
-            mapModal.classList.add('hidden');
-            document.body.style.overflow = '';
-            document.body.style.position = '';
-            document.body.style.width = '';
-            document.body.style.top = '';
+            if (mapModalContent) {
+                mapModalContent.classList.remove('scale-95', 'opacity-0');
+                mapModalContent.classList.add('scale-100', 'opacity-100');
+            }
+        }, 50);
+    });
+}
 
-            // Restore scroll position
-            window.scrollTo(0, scrollPosition);
-        }, 300);
-    }
+function closeMapModal() {
+    if (!mapModal || !mapModalContent) return;
 
-    // Make closeMapModal available globally for SVG map
-    window.closeMapModal = closeMapModal;
+    mapModalContent.classList.remove('scale-100', 'opacity-100');
+    mapModalContent.classList.add('scale-95', 'opacity-0');
+    mapModal.classList.add('opacity-0');
+
+    setTimeout(() => {
+        mapModal.classList.add('hidden');
+
+        // Store the scroll position temporarily
+        const savedScroll = scrollPosition;
+
+        // Remove body styles
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+
+        // IMPORTANT: Also remove padding from navbar
+        const navbar = document.getElementById('navbar');
+        if (navbar) {
+            navbar.style.paddingRight = '';
+        }
+
+        // Use requestAnimationFrame to ensure scroll happens after DOM updates
+        requestAnimationFrame(() => {
+            window.scrollTo({
+                top: savedScroll,
+                left: 0,
+                behavior: 'instant'
+            });
+        });
+    }, 300);
+}
+
+// Make closeMapModal available globally for SVG map
+window.closeMapModal = closeMapModal;
 
     // Desktop location button
     if (locationBtn) {
