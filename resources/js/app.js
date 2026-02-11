@@ -842,16 +842,20 @@ window.closeMapModal = closeMapModal;
         });
     }
 
-    // ==================== INITIALIZATION ====================
-    // Load desktop carousel if elements exist
-    if (carouselTrack && dotsContainer) {
-        loadFacilityCarousel(0);
-    }
+// ==================== INITIALIZATION ====================
+// Set default facility name in search bars
+if (searchInput) searchInput.value = facilityData[0].title;
+if (searchInputMobile) searchInputMobile.value = facilityData[0].title;
 
-    // Load mobile carousel if elements exist
-    if (carouselTrackMobile && dotsContainerMobile) {
-        loadFacilityCarouselMobile(0);
-    }
+// Load desktop carousel if elements exist
+if (carouselTrack && dotsContainer) {
+    loadFacilityCarousel(0);
+}
+
+// Load mobile carousel if elements exist
+if (carouselTrackMobile && dotsContainerMobile) {
+    loadFacilityCarouselMobile(0);
+}
 });
 //END CAMPUS FACILITIES
 

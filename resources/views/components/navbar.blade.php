@@ -12,14 +12,14 @@
         </a>
 
         {{-- Hamburger Button (Right) --}}
-        <button id="mobile-menu-toggle" class="p-2 text-white hover:bg-white/20 rounded transition-colors">
+        <div id="mobile-menu-toggle" class="p-2 text-white hover:bg-white/20 rounded transition-colors cursor-pointer">
             <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
             <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
-        </button>
+        </div>
     </div>
 
     {{-- Mobile Sidebar Overlay --}}
@@ -30,81 +30,81 @@
         <div class="pt-20 pb-6 px-4">
             {{-- Academics Accordion --}}
             <div class="mb-2">
-                <button class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between">
+                <div class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between cursor-pointer">
                     <span>Academics</span>
                     <svg class="mobile-dropdown-arrow w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"/>
                     </svg>
-                </button>
+                </div>
                 <div class="mobile-dropdown-content hidden pl-4">
-                    <a href="{{ route('preschool') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Basic Education</a>
-                    <a href="{{route('BSIT')}}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">College</a>
+                    <a href="{{ route('preschool') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Basic Education</a>
+                    <a href="{{route('BSIT')}}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">College</a>
                 </div>
             </div>
 
             {{-- Admissions Accordion --}}
             <div class="mb-2">
-                <button class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between">
+                <div class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between cursor-pointer">
                     <span>Admissions</span>
                     <svg class="mobile-dropdown-arrow w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"/>
                     </svg>
-                </button>
+                </div>
                 <div class="mobile-dropdown-content hidden pl-4">
-                    <a href="{{ route('admissionenrollment') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Enrollment Procedure</a>
-                    <a href="{{ route('admissionrequirements') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Requirements</a>
+                    <a href="{{ route('admissionenrollment') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Enrollment Procedure</a>
+                    <a href="{{ route('admissionrequirements') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Requirements</a>
                 </div>
             </div>
 
             {{-- About Accordion --}}
             <div class="mb-2">
-                <button class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between">
+                <div class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between cursor-pointer">
                     <span>About</span>
                     <svg class="mobile-dropdown-arrow w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"/>
                     </svg>
-                </button>
+                </div>
                 <div class="mobile-dropdown-content hidden pl-4">
-                    <a href="{{ route('abouthistory') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">History</a>
-                    <a href="{{ route('aboutmvp') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Philosophy Mission Vision</a>
-                    <a href="{{ route('aboutspcchymn') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">SPCC Hymn</a>
-                    <a href="/" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">School Administrators</a>
+                    <a href="{{ route('abouthistory') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">History</a>
+                    <a href="{{ route('aboutmvp') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Philosophy Mission Vision</a>
+                    <a href="{{ route('aboutspcchymn') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">SPCC Hymn</a>
+                    <a href="/" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">School Administrators</a>
                 </div>
             </div>
 
             {{-- Contact Accordion --}}
             <div class="mb-2">
-                <button class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between">
+                <div class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between cursor-pointer">
                     <span>Contact</span>
                     <svg class="mobile-dropdown-arrow w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"/>
                     </svg>
-                </button>
+                </div>
                 <div class="mobile-dropdown-content hidden pl-4">
-                    <a href="{{route('contactINQUIRIES')}}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Inquiries</a>
-                    <a href="{{ route('contactSPCC') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Contact SPCC</a>
+                    <a href="{{route('contactINQUIRIES')}}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Inquiries</a>
+                    <a href="{{ route('contactSPCC') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Contact SPCC</a>
                 </div>
             </div>
 
             {{-- Campus Life Accordion --}}
             <div class="mb-2">
-                <button class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between">
+                <div class="mobile-dropdown-btn w-full text-left text-white px-4 py-3 hover:bg-white/10 rounded transition flex items-center justify-between cursor-pointer">
                     <span>Campus Life</span>
                     <svg class="mobile-dropdown-arrow w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"/>
                     </svg>
-                </button>
+                </div>
                 <div class="mobile-dropdown-content hidden pl-4">
-                    <a href="/campus-life/facilities" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Facilities</a>
-                    <a href="/campus-life/student-organizations" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">SPCC Stories</a>
-                    <a href="/campus-life/events-news" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Events & News</a>
-                    <a href="{{ route('campusOrg') }}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Student Organizations</a>
-                    <a href="{{route ('campusCalendar')}}" class="block text-white px-4 py-2 hover:bg-white/10 rounded transition">Campus Calendar</a>
+                    <a href="/campus-life/facilities" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Facilities</a>
+                    <a href="/campus-life/student-organizations" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">SPCC Stories</a>
+                    <a href="/campus-life/events-news" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Events & News</a>
+                    <a href="{{ route('campusOrg') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Student Organizations</a>
+                    <a href="{{route ('campusCalendar')}}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Campus Calendar</a>
                 </div>
             </div>
 
             {{-- Student Portal --}}
-            <a href="https://student.spcc.edu.ph/sign-in" target="_blank" rel="noopener noreferrer" class="block text-white px-4 py-3 hover:bg-white/10 rounded transition">
+            <a href="https://student.spcc.edu.ph/sign-in" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block text-white px-4 py-3 hover:bg-white/10 rounded transition">
                 <span>Student Portal</span>
             </a>
         </div>
@@ -128,108 +128,77 @@
         <div class="container mx-auto py-1 flex justify-center space-x-6 gap-[42px] transition-all duration-300 ease-in-out">
 
             {{-- Academics Dropdown --}}
-            <div class="relative group">
-                <button class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+            <div class="desktop-dropdown relative">
+                <div class="desktop-dropdown-btn  hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
                     <span>Academics</span>
-                    <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
-                </button>
-                <div class="absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <a href="{{ route('preschool') }}" class="block px-4 py-3 hover:bg-[#d5d5d5] hover:text-black transition-colors active:bg-[#848484]">
-                        Basic Education
-                    </a>
-                    <a href="{{route('BSIT')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black transition-colors active:bg-[#848484] border-t-1 border-b-1 border-black">
-                        College
-                    </a>
+                </div>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{ route('preschool') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('preschool') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Basic Education</a>
+                    <a href="{{route('BSIT')}}" class="block px-4 py-3 transition-colors {{ request()->routeIs('BSIT') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">College</a>
                 </div>
             </div>
 
             {{-- Admissions Dropdown --}}
-            <div class="relative group">
-                <button class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+            <div class="desktop-dropdown relative">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
                     <span>Admissions</span>
-                    <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
-                </button>
-                <div class="absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <a href="{{ route('admissionenrollment') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] transition-colors">
-                        Enrollment Procedure
-                    </a>
-                    <a href="{{ route('admissionrequirements') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
-                        Requirements
-                    </a>
+                </div>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{ route('admissionenrollment') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('admissionenrollment') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Enrollment Procedure</a>
+                    <a href="{{ route('admissionrequirements') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('admissionrequirements') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Requirements</a>
                 </div>
             </div>
 
             {{-- About Dropdown --}}
-            <div class="relative group">
-                <button class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+            <div class="desktop-dropdown relative">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
                     <span>About</span>
-                    <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
-                </button>
-                <div class="absolute left-0 top-full mt-1 w-64 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <a href="{{ route('abouthistory') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] transition-colors">
-                        History
-                    </a>
-                    <a href="{{ route('aboutmvp') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        Philosophy Mission Vision
-                    </a>
-                    <a href="{{ route('aboutspcchymn') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        SPCC Hymn
-                    </a>
-                    <a href="/" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        School Administrators
-                    </a>
+                </div>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-64 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{ route('abouthistory') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('abouthistory') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">History</a>
+                    <a href="{{ route('aboutmvp') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('aboutmvp') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Philosophy Mission Vision</a>
+                    <a href="{{ route('aboutspcchymn') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('aboutspcchymn') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">SPCC Hymn</a>
+                    <a href="/" class="block px-4 py-3 transition-colors {{ request()->routeIs('') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">School Administrators</a>
                 </div>
             </div>
 
             {{-- Contact Dropdown --}}
-            <div class="relative group">
-                <button class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+            <div class="desktop-dropdown relative">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
                     <span>Contact</span>
-                    <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
-                </button>
-                <div class="absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <a href="{{route('contactINQUIRIES')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
-                        Inquiries
-                    </a>
-                    <a href="{{ route('contactSPCC') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        Contact SPCC
-                    </a>
-
+                </div>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{route('contactINQUIRIES')}}" class="block px-4 py-3 transition-colors {{ request()->routeIs('preschool') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Inquiries</a>
+                    <a href="{{ route('contactSPCC') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('preschool') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black ">Contact SPCC</a>
                 </div>
             </div>
 
             {{-- Campus Life Dropdown --}}
-            <div class="relative group">
-                <button class="group-hover:text-[#EFB402] group-hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+            <div class="desktop-dropdown relative">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
                     <span>Campus Life</span>
-                    <svg class="w-3 h-3 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
-                </button>
-                <div class="absolute left-0 top-full mt-1 w-60 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                    <a href="/campus-life/facilities" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        Facilities
-                    </a>
-                    <a href="/campus-life/student-organizations" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        SPCC Stories
-                    </a>
-                    <a href="/campus-life/events-news" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        Events & News
-                    </a>
-                    <a href="{{ route('campusOrg') }}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-black transition-colors">
-                        Student Organizations
-                    </a>
-                    <a href="{{route ('campusCalendar')}}" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t-1 border-b-1 border-black transition-colors">
-                        Campus Calendar
-                    </a>
+                </div>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-60 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="/campus-life/facilities" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] transition-colors">Facilities</a>
+                    <a href="/campus-life/student-organizations" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t border-black transition-colors">SPCC Stories</a>
+                    <a href="/campus-life/events-news" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black active:bg-[#848484] border-t border-black transition-colors">Events & News</a>
+                    <a href="{{ route('campusOrg') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('campusOrg') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Student Organizations</a>
+                    <a href="{{route ('campusCalendar')}}" class="block px-4 py-3 transition-colors {{ request()->routeIs('campusCalendar') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Campus Calendar</a>
                 </div>
             </div>
 
@@ -273,6 +242,23 @@
         margin-top: 0.5rem;
     }
 
+    /* Desktop dropdown — JS-driven, no group-hover race condition */
+    .desktop-dropdown-menu {
+        pointer-events: none;
+    }
+    .desktop-dropdown-menu.is-open {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto;
+    }
+    .desktop-dropdown-btn.is-active {
+        color: #EFB402;
+        background-color: rgba(255,255,255,0.2);
+    }
+    .desktop-dropdown-btn.is-active svg {
+        transform: rotate(180deg);
+    }
+
     /* Scrolled state (Desktop) */
     .navbar-scrolled #logo-container {
         margin-top: 0 !important;
@@ -299,7 +285,6 @@
 
     /* Mobile styles */
     @media (max-width: 1024px) {
-        /* Hide the desktop logo container on mobile */
         #logo-container {
             display: none !important;
         }
@@ -334,12 +319,10 @@
             text-align: left !important;
         }
 
-        /* Mobile scrolled state */
         .navbar-scrolled #logo-container {
             margin-top: 0 !important;
             width: 10px;
-            height:40px;
-
+            height: 40px;
         }
 
         .navbar-scrolled #logo-content {
@@ -364,7 +347,7 @@
 </style>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const navbar = document.getElementById('navbar');
         const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
         const mobileSidebar = document.getElementById('mobile-sidebar');
@@ -373,21 +356,22 @@
         const closeIcon = document.getElementById('close-icon');
         const isLandingPage = window.location.pathname === '/' || window.location.pathname === '/home' || window.location.pathname === '';
 
-        // Mobile menu toggle
-        mobileMenuToggle.addEventListener('click', function() {
-            const isOpen = mobileSidebar.classList.contains('translate-x-0');
+        // ==================== MOBILE MENU OPEN/CLOSE ====================
+        function closeMobileSidebar() {
+            mobileSidebar.classList.remove('translate-x-0');
+            mobileSidebar.classList.add('-translate-x-full');
+            mobileOverlay.classList.remove('opacity-100', 'visible');
+            mobileOverlay.classList.add('opacity-0', 'invisible');
+            hamburgerIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
 
+        mobileMenuToggle.addEventListener('click', function () {
+            const isOpen = mobileSidebar.classList.contains('translate-x-0');
             if (isOpen) {
-                // Close menu
-                mobileSidebar.classList.remove('translate-x-0');
-                mobileSidebar.classList.add('-translate-x-full');
-                mobileOverlay.classList.remove('opacity-100', 'visible');
-                mobileOverlay.classList.add('opacity-0', 'invisible');
-                hamburgerIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-                document.body.style.overflow = '';
+                closeMobileSidebar();
             } else {
-                // Open menu
                 mobileSidebar.classList.remove('-translate-x-full');
                 mobileSidebar.classList.add('translate-x-0');
                 mobileOverlay.classList.remove('opacity-0', 'invisible');
@@ -398,25 +382,14 @@
             }
         });
 
-        // Close menu when clicking overlay
-        mobileOverlay.addEventListener('click', function() {
-            mobileSidebar.classList.remove('translate-x-0');
-            mobileSidebar.classList.add('-translate-x-full');
-            mobileOverlay.classList.remove('opacity-100', 'visible');
-            mobileOverlay.classList.add('opacity-0', 'invisible');
-            hamburgerIcon.classList.remove('hidden');
-            closeIcon.classList.add('hidden');
-            document.body.style.overflow = '';
-        });
+        mobileOverlay.addEventListener('click', closeMobileSidebar);
 
-        // Mobile dropdown functionality
-        const mobileDropdownBtns = document.querySelectorAll('.mobile-dropdown-btn');
-        mobileDropdownBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
+        // ==================== MOBILE ACCORDION ====================
+        document.querySelectorAll('.mobile-dropdown-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
                 const content = this.nextElementSibling;
                 const arrow = this.querySelector('.mobile-dropdown-arrow');
                 const isOpen = !content.classList.contains('hidden');
-
                 if (isOpen) {
                     content.classList.add('hidden');
                     arrow.classList.remove('rotate-180');
@@ -427,30 +400,79 @@
             });
         });
 
-        // Close sidebar when clicking on links
-        const sidebarLinks = mobileSidebar.querySelectorAll('a');
-        sidebarLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                mobileSidebar.classList.remove('translate-x-0');
-                mobileSidebar.classList.add('-translate-x-full');
-                mobileOverlay.classList.remove('opacity-100', 'visible');
-                mobileOverlay.classList.add('opacity-0', 'invisible');
-                hamburgerIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-                document.body.style.overflow = '';
+        // ==================== MOBILE NAV LINKS ====================
+        // Use mousedown so navigation fires before any layout shift from closing the sidebar
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+            link.addEventListener('mousedown', function () {
+                closeMobileSidebar();
             });
         });
 
-        // If not on landing page, apply scrolled state immediately
+        // ==================== DESKTOP DROPDOWNS ====================
+        // Replaced CSS group-hover with JS so the dropdown stays open while
+        // the mouse travels from the button into the menu (no disappearing race condition).
+        let activeDropdown = null;
+        let closeTimer = null;
+
+        function openDropdown(wrapper) {
+            if (activeDropdown && activeDropdown !== wrapper) {
+                closeDropdownImmediate(activeDropdown);
+            }
+            clearTimeout(closeTimer);
+            const menu = wrapper.querySelector('.desktop-dropdown-menu');
+            const btn  = wrapper.querySelector('.desktop-dropdown-btn');
+            menu.classList.add('is-open');
+            btn.classList.add('is-active');
+            activeDropdown = wrapper;
+        }
+
+        function scheduleClose(wrapper) {
+            clearTimeout(closeTimer);
+            closeTimer = setTimeout(function () {
+                closeDropdownImmediate(wrapper);
+            }, 120); // small delay so mouse can travel button → menu
+        }
+
+        function closeDropdownImmediate(wrapper) {
+            const menu = wrapper.querySelector('.desktop-dropdown-menu');
+            const btn  = wrapper.querySelector('.desktop-dropdown-btn');
+            menu.classList.remove('is-open');
+            btn.classList.remove('is-active');
+            if (activeDropdown === wrapper) activeDropdown = null;
+        }
+
+        document.querySelectorAll('.desktop-dropdown').forEach(function (wrapper) {
+            wrapper.addEventListener('mouseenter', function () { openDropdown(wrapper); });
+            wrapper.addEventListener('mouseleave', function () { scheduleClose(wrapper); });
+
+            // Button click also toggles (for keyboard / touch on desktop)
+            wrapper.querySelector('.desktop-dropdown-btn').addEventListener('click', function () {
+                const menu = wrapper.querySelector('.desktop-dropdown-menu');
+                if (menu.classList.contains('is-open')) {
+                    closeDropdownImmediate(wrapper);
+                } else {
+                    openDropdown(wrapper);
+                }
+            });
+        });
+
+        // Close desktop dropdowns when clicking anywhere outside
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.desktop-dropdown')) {
+                document.querySelectorAll('.desktop-dropdown').forEach(function (wrapper) {
+                    closeDropdownImmediate(wrapper);
+                });
+            }
+        });
+
+        // ==================== SCROLL / STICKY BEHAVIOUR ====================
         if (!isLandingPage) {
             navbar.classList.add('navbar-scrolled');
             navbar.style.backgroundColor = '#071E4F';
             navbar.classList.add('shadow-lg');
         } else {
-            // On landing page, use scroll listener
-            window.addEventListener('scroll', function() {
+            window.addEventListener('scroll', function () {
                 const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
                 if (scrollTop > 50) {
                     navbar.classList.add('navbar-scrolled');
                     navbar.style.backgroundColor = '#071E4F';
@@ -463,17 +485,10 @@
             });
         }
 
-        // Handle window resize
-        window.addEventListener('resize', function() {
+        // ==================== RESIZE ====================
+        window.addEventListener('resize', function () {
             if (window.innerWidth >= 1024) {
-                // Close mobile menu on desktop
-                mobileSidebar.classList.remove('translate-x-0');
-                mobileSidebar.classList.add('-translate-x-full');
-                mobileOverlay.classList.remove('opacity-100', 'visible');
-                mobileOverlay.classList.add('opacity-0', 'invisible');
-                hamburgerIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-                document.body.style.overflow = '';
+                closeMobileSidebar();
             }
         });
     });

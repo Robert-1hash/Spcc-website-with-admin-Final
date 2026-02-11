@@ -9,6 +9,7 @@
 </head>
 <body class="bg-gray-100">
 
+
     @include('components.navbar')
 
     <!-- Breadcrumbs -->
