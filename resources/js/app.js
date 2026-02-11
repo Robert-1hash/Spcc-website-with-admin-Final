@@ -168,6 +168,23 @@ function openMapModal() {
     // Save current scroll position
     scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
 
+    // ✨ NEW: Disable navbar transitions before changing body position
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+        navbar.style.transition = 'none';
+        const logoContainer = document.getElementById('logo-container');
+        const logoContent = document.getElementById('logo-content');
+        const logoImg = document.getElementById('logo-img');
+        const logoText = document.getElementById('logo-text');
+        const navMenu = document.getElementById('nav-menu');
+        
+        if (logoContainer) logoContainer.style.transition = 'none';
+        if (logoContent) logoContent.style.transition = 'none';
+        if (logoImg) logoImg.style.transition = 'none';
+        if (logoText) logoText.style.transition = 'none';
+        if (navMenu) navMenu.style.transition = 'none';
+    }
+
     // Calculate scrollbar width BEFORE hiding it
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
@@ -181,8 +198,6 @@ function openMapModal() {
     if (scrollbarWidth > 0) {
         document.body.style.paddingRight = `${scrollbarWidth}px`;
 
-        // IMPORTANT: Also add padding to the navbar
-        const navbar = document.getElementById('navbar');
         if (navbar) {
             navbar.style.paddingRight = `${scrollbarWidth}px`;
         }
@@ -190,6 +205,25 @@ function openMapModal() {
 
     requestAnimationFrame(() => {
         mapModal.classList.remove('opacity-0');
+        
+        // ✨ Re-enable transitions after body position is set
+        setTimeout(() => {
+            if (navbar) {
+                navbar.style.transition = '';
+                const logoContainer = document.getElementById('logo-container');
+                const logoContent = document.getElementById('logo-content');
+                const logoImg = document.getElementById('logo-img');
+                const logoText = document.getElementById('logo-text');
+                const navMenu = document.getElementById('nav-menu');
+                
+                if (logoContainer) logoContainer.style.transition = '';
+                if (logoContent) logoContent.style.transition = '';
+                if (logoImg) logoImg.style.transition = '';
+                if (logoText) logoText.style.transition = '';
+                if (navMenu) navMenu.style.transition = '';
+            }
+        }, 50);
+        
         setTimeout(() => {
             if (mapModalContent) {
                 mapModalContent.classList.remove('scale-95', 'opacity-0');
@@ -202,6 +236,41 @@ function openMapModal() {
 function closeMapModal() {
     if (!mapModal || !mapModalContent) return;
 
+    const navbar = document.getElementById('navbar');
+    const currentPath = window.location.pathname;
+    const isLandingPage = currentPath === '/' || currentPath === '/home' || currentPath === '';
+    
+    // ✨ Disable navbar transitions temporarily
+    if (navbar) {
+        navbar.style.transition = 'none';
+        const logoContainer = document.getElementById('logo-container');
+        const logoContent = document.getElementById('logo-content');
+        const logoImg = document.getElementById('logo-img');
+        const logoText = document.getElementById('logo-text');
+        const navMenu = document.getElementById('nav-menu');
+        
+        if (logoContainer) logoContainer.style.transition = 'none';
+        if (logoContent) logoContent.style.transition = 'none';
+        if (logoImg) logoImg.style.transition = 'none';
+        if (logoText) logoText.style.transition = 'none';
+        if (navMenu) navMenu.style.transition = 'none';
+    }
+
+    window.isRestoringScroll = true;
+
+    // Apply navbar state immediately
+    if (!isLandingPage) {
+        navbar.classList.add('navbar-scrolled');
+        navbar.style.backgroundColor = '#071E4F';
+        navbar.classList.add('shadow-lg');
+    } else {
+        if (scrollPosition > 50) {
+            navbar.classList.add('navbar-scrolled');
+            navbar.style.backgroundColor = '#071E4F';
+            navbar.classList.add('shadow-lg');
+        }
+    }
+
     mapModalContent.classList.remove('scale-100', 'opacity-100');
     mapModalContent.classList.add('scale-95', 'opacity-0');
     mapModal.classList.add('opacity-0');
@@ -209,7 +278,6 @@ function closeMapModal() {
     setTimeout(() => {
         mapModal.classList.add('hidden');
 
-        // Store the scroll position temporarily
         const savedScroll = scrollPosition;
 
         // Remove body styles
@@ -219,22 +287,41 @@ function closeMapModal() {
         document.body.style.overflow = '';
         document.body.style.paddingRight = '';
 
-        // IMPORTANT: Also remove padding from navbar
-        const navbar = document.getElementById('navbar');
         if (navbar) {
             navbar.style.paddingRight = '';
         }
 
-        // Use requestAnimationFrame to ensure scroll happens after DOM updates
+        // Restore scroll
         requestAnimationFrame(() => {
             window.scrollTo({
                 top: savedScroll,
                 left: 0,
                 behavior: 'instant'
             });
+
+            // ✨ Re-enable transitions after everything is done
+            requestAnimationFrame(() => {
+                if (navbar) {
+                    navbar.style.transition = '';
+                    const logoContainer = document.getElementById('logo-container');
+                    const logoContent = document.getElementById('logo-content');
+                    const logoImg = document.getElementById('logo-img');
+                    const logoText = document.getElementById('logo-text');
+                    const navMenu = document.getElementById('nav-menu');
+                    
+                    if (logoContainer) logoContainer.style.transition = '';
+                    if (logoContent) logoContent.style.transition = '';
+                    if (logoImg) logoImg.style.transition = '';
+                    if (logoText) logoText.style.transition = '';
+                    if (navMenu) navMenu.style.transition = '';
+                }
+                
+                window.isRestoringScroll = false;
+            });
         });
     }, 300);
 }
+
 
 // Make closeMapModal available globally for SVG map
 window.closeMapModal = closeMapModal;
