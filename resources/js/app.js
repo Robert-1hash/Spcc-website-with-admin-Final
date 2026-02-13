@@ -485,10 +485,27 @@ document.addEventListener('DOMContentLoaded', function() {
     // Make closeMapModal available globally for SVG map
     window.closeMapModal = closeMapModal;
 
+    // Helper function to handle touch vs click events
+    function addTouchClickListener(element, handler) {
+        let touchHandled = false;
+        
+        element.addEventListener('touchend', function(e) {
+            e.preventDefault();
+            touchHandled = true;
+            handler.call(this, e);
+            setTimeout(() => { touchHandled = false; }, 300);
+        });
+        
+        element.addEventListener('click', function(e) {
+            if (touchHandled) return;
+            e.preventDefault();
+            handler.call(this, e);
+        });
+    }
+
     // Desktop location button
     if (locationBtn) {
-        locationBtn.addEventListener('click', function(e) {
-            e.preventDefault();
+        addTouchClickListener(locationBtn, function(e) {
             e.stopPropagation();
             openMapModal();
         });
@@ -496,60 +513,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Mobile location button
     if (locationBtnMobile) {
-        let touchStartY = 0;
-        let touchEndY = 0;
-
-        locationBtnMobile.addEventListener('touchstart', function(e) {
-            touchStartY = e.touches[0].clientY;
-        }, { passive: true });
-
-        locationBtnMobile.addEventListener('touchend', function(e) {
-            touchEndY = e.changedTouches[0].clientY;
-            if (Math.abs(touchEndY - touchStartY) < 10) {
-                e.preventDefault();
-                openMapModal();
-            }
-        });
-
-        locationBtnMobile.addEventListener('click', function(e) {
-            e.preventDefault();
+        addTouchClickListener(locationBtnMobile, function(e) {
             openMapModal();
         });
     }
 
     // Close button
     if (closeMapBtn) {
-        let touchStartY = 0;
-        let touchEndY = 0;
-
-        closeMapBtn.addEventListener('touchstart', function(e) {
-            touchStartY = e.touches[0].clientY;
-        }, { passive: true });
-
-        closeMapBtn.addEventListener('touchend', function(e) {
-            touchEndY = e.changedTouches[0].clientY;
-            if (Math.abs(touchEndY - touchStartY) < 10) {
-                e.preventDefault();
-                closeMapModal();
-            }
-        });
-
-        closeMapBtn.addEventListener('click', function(e) {
-            e.preventDefault();
+        addTouchClickListener(closeMapBtn, function(e) {
             closeMapModal();
         });
     }
 
     // Modal backdrop
     if (mapModal) {
-        mapModal.addEventListener('click', (e) => {
+        addTouchClickListener(mapModal, function(e) {
             if (e.target === mapModal) {
-                closeMapModal();
-            }
-        });
-        mapModal.addEventListener('touchend', (e) => {
-            if (e.target === mapModal) {
-                e.preventDefault();
                 closeMapModal();
             }
         });
@@ -624,13 +603,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function attachCarouselImageListeners() {
         const carouselImages = document.querySelectorAll('.carousel-image-wrapper');
         carouselImages.forEach(img => {
-            img.addEventListener('click', function(e) {
-                e.preventDefault();
-                const imgIndex = parseInt(this.getAttribute('data-img-index'));
-                selectCarouselImage(imgIndex);
-            });
-            img.addEventListener('touchend', function(e) {
-                e.preventDefault();
+            addTouchClickListener(img, function(e) {
                 const imgIndex = parseInt(this.getAttribute('data-img-index'));
                 selectCarouselImage(imgIndex);
             });
@@ -640,14 +613,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function attachDotListeners() {
         const carouselDots = document.querySelectorAll('.carousel-dot');
         carouselDots.forEach(dot => {
-            dot.addEventListener('click', (e) => {
-                e.preventDefault();
-                const slideIndex = parseInt(dot.dataset.slide);
-                updateCarousel(slideIndex);
-            });
-            dot.addEventListener('touchend', (e) => {
-                e.preventDefault();
-                const slideIndex = parseInt(dot.dataset.slide);
+            addTouchClickListener(dot, function(e) {
+                const slideIndex = parseInt(this.dataset.slide);
                 updateCarousel(slideIndex);
             });
         });
@@ -776,13 +743,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function attachCarouselImageListenersMobile() {
         const carouselImages = carouselTrackMobile.querySelectorAll('img');
         carouselImages.forEach(img => {
-            img.addEventListener('click', function(e) {
-                e.preventDefault();
-                const imgIndex = parseInt(this.getAttribute('data-mobile-img-index'));
-                selectCarouselImageMobile(imgIndex);
-            });
-            img.addEventListener('touchend', function(e) {
-                e.preventDefault();
+            addTouchClickListener(img, function(e) {
                 const imgIndex = parseInt(this.getAttribute('data-mobile-img-index'));
                 selectCarouselImageMobile(imgIndex);
             });
@@ -792,14 +753,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function attachDotListenersMobile() {
         const dots = dotsContainerMobile.querySelectorAll('div');
         dots.forEach(dot => {
-            dot.addEventListener('click', (e) => {
-                e.preventDefault();
-                const slideIndex = parseInt(dot.dataset.mobileSlide);
-                updateCarouselMobile(slideIndex);
-            });
-            dot.addEventListener('touchend', (e) => {
-                e.preventDefault();
-                const slideIndex = parseInt(dot.dataset.mobileSlide);
+            addTouchClickListener(dot, function(e) {
+                const slideIndex = parseInt(this.dataset.mobileSlide);
                 updateCarouselMobile(slideIndex);
             });
         });
@@ -866,8 +821,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== DESKTOP DROPDOWN ====================
     if (dropdownToggle && facilityDropdown && dropdownIcon) {
-        const toggleDropdown = (e) => {
-            e.preventDefault();
+        addTouchClickListener(dropdownToggle, function(e) {
             e.stopPropagation();
             const isHidden = facilityDropdown.classList.contains('hidden');
             if (isHidden) {
@@ -877,9 +831,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 facilityDropdown.classList.add('hidden');
                 dropdownIcon.style.transform = 'rotate(0deg)';
             }
-        };
-
-        dropdownToggle.addEventListener('click', toggleDropdown);
+        });
     }
 
     document.addEventListener('click', (e) => {
@@ -893,16 +845,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     facilityItems.forEach((item, index) => {
-        const selectFacility = (e) => {
-            e.preventDefault();
+        addTouchClickListener(item, function(e) {
             changeFacility(index);
             if (facilityDropdown) facilityDropdown.classList.add('hidden');
             if (dropdownIcon) dropdownIcon.style.transform = 'rotate(0deg)';
             if (searchInput) searchInput.value = item.querySelector('span').textContent;
-        };
-
-        item.addEventListener('click', selectFacility);
-        item.addEventListener('touchend', selectFacility);
+        });
     });
 
     if (searchInput) {
@@ -919,31 +867,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== MOBILE DROPDOWN ====================
     if (dropdownToggleMobile && facilityDropdownMobile && dropdownIconMobile) {
-        let touchStartY = 0;
-        let touchEndY = 0;
-
-        dropdownToggleMobile.addEventListener('touchstart', function(e) {
-            touchStartY = e.touches[0].clientY;
-        }, { passive: true });
-
-        dropdownToggleMobile.addEventListener('touchend', function(e) {
-            touchEndY = e.changedTouches[0].clientY;
-            if (Math.abs(touchEndY - touchStartY) < 10) {
-                e.preventDefault();
-                e.stopPropagation();
-                const isHidden = facilityDropdownMobile.classList.contains('hidden');
-                if (isHidden) {
-                    facilityDropdownMobile.classList.remove('hidden');
-                    dropdownIconMobile.style.transform = 'rotate(180deg)';
-                } else {
-                    facilityDropdownMobile.classList.add('hidden');
-                    dropdownIconMobile.style.transform = 'rotate(0deg)';
-                }
-            }
-        });
-
-        dropdownToggleMobile.addEventListener('click', function(e) {
-            e.preventDefault();
+        addTouchClickListener(dropdownToggleMobile, function(e) {
             e.stopPropagation();
             const isHidden = facilityDropdownMobile.classList.contains('hidden');
             if (isHidden) {
@@ -977,16 +901,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     facilityItemsMobile.forEach((item, index) => {
-        const selectFacilityMobile = (e) => {
-            e.preventDefault();
+        addTouchClickListener(item, function(e) {
             changeFacilityMobile(index);
             if (facilityDropdownMobile) facilityDropdownMobile.classList.add('hidden');
             if (dropdownIconMobile) dropdownIconMobile.style.transform = 'rotate(0deg)';
             if (searchInputMobile) searchInputMobile.value = item.querySelector('span').textContent;
-        };
-
-        item.addEventListener('click', selectFacilityMobile);
-        item.addEventListener('touchend', selectFacilityMobile);
+        });
     });
 
     if (searchInputMobile) {
@@ -1014,55 +934,43 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== CAROUSEL NAVIGATION ====================
     if (prevSlide) {
-        const prevHandler = (e) => {
-            e.preventDefault();
+        addTouchClickListener(prevSlide, function(e) {
             if (dotsContainer) {
                 const totalSlides = dotsContainer.children.length;
                 const newSlide = currentCarouselSlide === 0 ? totalSlides - 1 : currentCarouselSlide - 1;
                 updateCarousel(newSlide);
             }
-        };
-        prevSlide.addEventListener('click', prevHandler);
-        prevSlide.addEventListener('touchend', prevHandler);
+        });
     }
 
     if (nextSlide) {
-        const nextHandler = (e) => {
-            e.preventDefault();
+        addTouchClickListener(nextSlide, function(e) {
             if (dotsContainer) {
                 const totalSlides = dotsContainer.children.length;
                 const newSlide = (currentCarouselSlide + 1) % totalSlides;
                 updateCarousel(newSlide);
             }
-        };
-        nextSlide.addEventListener('click', nextHandler);
-        nextSlide.addEventListener('touchend', nextHandler);
+        });
     }
 
     if (prevSlideMobile) {
-        const prevHandlerMobile = (e) => {
-            e.preventDefault();
+        addTouchClickListener(prevSlideMobile, function(e) {
             if (dotsContainerMobile) {
                 const totalSlides = dotsContainerMobile.children.length;
                 const newSlide = currentCarouselSlideMobile === 0 ? totalSlides - 1 : currentCarouselSlideMobile - 1;
                 updateCarouselMobile(newSlide);
             }
-        };
-        prevSlideMobile.addEventListener('click', prevHandlerMobile);
-        prevSlideMobile.addEventListener('touchend', prevHandlerMobile);
+        });
     }
 
     if (nextSlideMobile) {
-        const nextHandlerMobile = (e) => {
-            e.preventDefault();
+        addTouchClickListener(nextSlideMobile, function(e) {
             if (dotsContainerMobile) {
                 const totalSlides = dotsContainerMobile.children.length;
                 const newSlide = (currentCarouselSlideMobile + 1) % totalSlides;
                 updateCarouselMobile(newSlide);
             }
-        };
-        nextSlideMobile.addEventListener('click', nextHandlerMobile);
-        nextSlideMobile.addEventListener('touchend', nextHandlerMobile);
+        });
     }
 
     // ==================== MAP SEARCH ====================
