@@ -48,19 +48,23 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentSlide = 0;
     let currentCarouselSlide = 0;
     let currentSelectedImage = 0;
-    let currentFacilityIndex = 0;
+    let currentFacilityIndex = null; // Set to null for default state
+    let slideshowInterval = null;
+    let inactivityTimer = null; // Timer for auto-return to slideshow
 
     // Mobile state
     let currentCarouselSlideMobile = 0;
     let currentSelectedImageMobile = 0;
-    let currentFacilityIndexMobile = 0;
+    let currentFacilityIndexMobile = null; // Set to null for default state
+    let slideshowIntervalMobile = null;
+    let inactivityTimerMobile = null; // Timer for auto-return to slideshow
 
     const facilityData = [
            {
             title: 'UPCOMING BUILDING',
             description: 'A multipurpose facility supporting various educational and extracurricular activities. Designed to accommodate different learning and engagement opportunities.',
             images: [
-                '/images/facilities/brix-1.jpg',
+                 '/images/facilities-section/new-building/newbuild.png',
                 '/images/facilities/brix-2.jpg',
                 '/images/facilities/brix-3.jpg',
                 '/images/facilities/brix-4.jpg',
@@ -90,15 +94,13 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'CANTEEN',
             description: 'A modern dining facility offering nutritious meals and refreshments for students and staff. Features comfortable seating and a clean, welcoming environment.',
             images: [
-                '/images/facilities-section/canteen.png',
-                '/images/facilities/canteen-2.jpg',
-                '/images/facilities/canteen-3.jpg',
-                '/images/facilities/canteen-4.jpg',
-                '/images/facilities/canteen-5.jpg',
-                '/images/facilities/canteen-6.jpg',
-                '/images/facilities/canteen-7.jpg',
-                '/images/facilities/canteen-8.jpg',
-                '/images/facilities/canteen-9.jpg'
+                '/images/facilities-section/canteen/canteen1.png',
+                '/images/facilities-section/canteen/canteen2.png',
+                '/images/facilities-section/canteen/canteen3.png',
+                '/images/facilities-section/canteen/canteen4.png',
+                '/images/facilities-section/canteen/canteen5.png',
+                '/images/facilities-section/canteen/canteen6.png',
+                '/images/facilities-section/canteen/canteen7.png',
             ]
         },
         {
@@ -148,36 +150,273 @@ document.addEventListener('DOMContentLoaded', function() {
         },
 
         {
-            title: 'BAHAY NI BRIX',
+            title: 'COMPUTER LABORATORY',
             description: 'A multipurpose facility supporting various educational and extracurricular activities. Designed to accommodate different learning and engagement opportunities.',
             images: [
-                '/images/facilities/brix-1.jpg',
-                '/images/facilities/brix-2.jpg',
-                '/images/facilities/brix-3.jpg',
-                '/images/facilities/brix-4.jpg',
-                '/images/facilities/brix-5.jpg',
-                '/images/facilities/brix-6.jpg',
-                '/images/facilities/brix-7.jpg',
-                '/images/facilities/brix-8.jpg',
-                '/images/facilities/brix-9.jpg'
+                '/images/facilities-section/comlab/comlab1.jpeg',
+                '/images/facilities-section/comlab/comlab2.jpeg',
+                '/images/facilities-section/comlab/comlab3.jpeg',
+                '/images/facilities-section/comlab/comlab4.jpeg',
+                '/images/facilities-section/comlab/comlab5.jpeg',
+                '/images/facilities-section/comlab/comlab6.jpeg',
+                '/images/facilities-section/comlab/comlab7.jpeg',
+                '/images/facilities-section/comlab/comlab8.jpeg',
+                '/images/facilities-section/comlab/comlab9.jpeg',
             ]
         },
         {
-            title: 'BAHAY NI BERT',
+            title: 'KITCHEN LABORATORY',
             description: 'A versatile space equipped for diverse educational purposes. Features flexible arrangements to support different teaching and learning activities.',
             images: [
-                '/images/facilities/bert-1.jpg',
-                '/images/facilities/bert-2.jpg',
-                '/images/facilities/bert-3.jpg',
-                '/images/facilities/bert-4.jpg',
-                '/images/facilities/bert-5.jpg',
-                '/images/facilities/bert-6.jpg',
-                '/images/facilities/bert-7.jpg',
-                '/images/facilities/bert-8.jpg',
-                '/images/facilities/bert-9.jpg'
+                '/images/facilities-section/kitchenlab/kitchen1.jpeg',
+                '/images/facilities-section/kitchenlab/kitchen2.jpeg',
+                '/images/facilities-section/kitchenlab/kitchen3.jpeg',
+                '/images/facilities-section/kitchenlab/kitchen4.jpeg',
+                '/images/facilities-section/kitchenlab/kitchen5.jpeg',
+                '/images/facilities-section/kitchenlab/kitchen6.jpeg',
+                '/images/facilities-section/kitchenlab/kitchen7.jpeg',
             ]
         }
+
     ];
+
+    // Collect one representative image per facility for default slideshow
+    const getAllFacilityImages = () => {
+        const allImages = [];
+        facilityData.forEach(facility => {
+            // Only take the first image from each facility
+            if (facility.images.length > 0) {
+                allImages.push(facility.images[0]);
+            }
+        });
+        return allImages;
+    };
+
+    // ==================== INACTIVITY AUTO-RETURN FUNCTIONS ====================
+    function startInactivityTimer() {
+        // Clear existing timer
+        if (inactivityTimer) {
+            clearTimeout(inactivityTimer);
+        }
+
+        // Start new timer for 5 seconds
+        inactivityTimer = setTimeout(() => {
+            // Return to default slideshow
+            currentFacilityIndex = null;
+            if (searchInput) searchInput.value = 'Select a Facility';
+
+            // Remove selection highlight from all items
+            facilityItems.forEach(item => {
+                item.classList.remove('bg-white/5');
+            });
+
+            // Start slideshow
+            startDefaultSlideshow();
+        }, 5000); // 5 seconds
+    }
+
+    function resetInactivityTimer() {
+        // Clear and restart timer
+        startInactivityTimer();
+    }
+
+    function stopInactivityTimer() {
+        if (inactivityTimer) {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = null;
+        }
+    }
+
+    // Mobile versions
+    function startInactivityTimerMobile() {
+        if (inactivityTimerMobile) {
+            clearTimeout(inactivityTimerMobile);
+        }
+
+        inactivityTimerMobile = setTimeout(() => {
+            currentFacilityIndexMobile = null;
+            if (searchInputMobile) searchInputMobile.value = 'Select a Facility';
+
+            facilityItemsMobile.forEach(item => {
+                item.classList.remove('bg-white/5');
+            });
+
+            startDefaultSlideshowMobile();
+        }, 5000);
+    }
+
+    function resetInactivityTimerMobile() {
+        startInactivityTimerMobile();
+    }
+
+    function stopInactivityTimerMobile() {
+        if (inactivityTimerMobile) {
+            clearTimeout(inactivityTimerMobile);
+            inactivityTimerMobile = null;
+        }
+    }
+
+    // ==================== DEFAULT SLIDESHOW FUNCTIONS ====================
+    function startDefaultSlideshow() {
+        const allImages = getAllFacilityImages();
+        let currentImageIndex = 0;
+
+        // Stop any existing interval
+        if (slideshowInterval) {
+            clearInterval(slideshowInterval);
+        }
+
+        // Stop inactivity timer when slideshow starts
+        stopInactivityTimer();
+
+        // Hide the entire bottom content section (parent container)
+        const bottomContent = document.querySelector('.hidden.md\\:block .absolute.bottom-0');
+        if (bottomContent) {
+            bottomContent.style.display = 'none';
+        }
+
+        // Hide title, description, and carousel
+        if (facilityTitle) facilityTitle.style.display = 'none';
+        if (facilityDescription) facilityDescription.style.display = 'none';
+        if (carouselTrack && carouselTrack.parentElement) {
+            carouselTrack.parentElement.parentElement.style.display = 'none';
+        }
+
+        // Set initial image
+        if (backgrounds.length > 0) {
+            backgrounds.forEach((bg, i) => {
+                if (i === 0) {
+                    bg.style.backgroundImage = `url('${allImages[0]}')`;
+                    bg.classList.add('active');
+                    bg.classList.remove('opacity-0');
+                } else {
+                    bg.classList.add('opacity-0');
+                    bg.classList.remove('active');
+                }
+            });
+        }
+
+        // Start slideshow
+        slideshowInterval = setInterval(() => {
+            currentImageIndex = (currentImageIndex + 1) % allImages.length;
+
+            if (backgrounds.length > 0) {
+                // Find currently active background
+                const activeIndex = Array.from(backgrounds).findIndex(bg => bg.classList.contains('active'));
+                const nextIndex = (activeIndex + 1) % backgrounds.length;
+
+                // Update next background image
+                backgrounds[nextIndex].style.backgroundImage = `url('${allImages[currentImageIndex]}')`;
+
+                // Fade transition
+                backgrounds[activeIndex].classList.add('opacity-0');
+                backgrounds[activeIndex].classList.remove('active');
+                backgrounds[nextIndex].classList.remove('opacity-0');
+                backgrounds[nextIndex].classList.add('active');
+            }
+        }, 3000); // Change image every 3 seconds
+    }
+
+    function stopDefaultSlideshow() {
+        if (slideshowInterval) {
+            clearInterval(slideshowInterval);
+            slideshowInterval = null;
+        }
+
+        // Show the entire bottom content section (parent container)
+        const bottomContent = document.querySelector('.hidden.md\\:block .absolute.bottom-0');
+        if (bottomContent) {
+            bottomContent.style.display = 'block';
+        }
+
+        // Show title, description, and carousel
+        if (facilityTitle) facilityTitle.style.display = 'block';
+        if (facilityDescription) facilityDescription.style.display = 'block';
+        if (carouselTrack && carouselTrack.parentElement) {
+            carouselTrack.parentElement.parentElement.style.display = 'block';
+        }
+
+        // Start inactivity timer
+        startInactivityTimer();
+    }
+
+    // Mobile slideshow
+    function startDefaultSlideshowMobile() {
+        const allImages = getAllFacilityImages();
+        let currentImageIndex = 0;
+
+        if (slideshowIntervalMobile) {
+            clearInterval(slideshowIntervalMobile);
+        }
+
+        // Stop inactivity timer when slideshow starts
+        stopInactivityTimerMobile();
+
+        // Hide the entire mobile content section (parent container)
+        const mobileContent = document.querySelector('.md\\:hidden .relative.w-full.bg-black');
+        if (mobileContent) {
+            mobileContent.style.display = 'none';
+        }
+
+        // Hide title, description, and carousel
+        if (facilityTitleMobile) facilityTitleMobile.style.display = 'none';
+        if (facilityDescriptionMobile) facilityDescriptionMobile.style.display = 'none';
+        if (carouselTrackMobile && carouselTrackMobile.parentElement) {
+            carouselTrackMobile.parentElement.parentElement.style.display = 'none';
+        }
+
+        // Set initial image
+        if (backgroundsMobile.length > 0) {
+            backgroundsMobile.forEach((bg, i) => {
+                if (i === 0) {
+                    bg.style.backgroundImage = `url('${allImages[0]}')`;
+                    bg.classList.add('active');
+                    bg.classList.remove('opacity-0');
+                } else {
+                    bg.classList.add('opacity-0');
+                    bg.classList.remove('active');
+                }
+            });
+        }
+
+        slideshowIntervalMobile = setInterval(() => {
+            currentImageIndex = (currentImageIndex + 1) % allImages.length;
+
+            if (backgroundsMobile.length > 0) {
+                const activeIndex = Array.from(backgroundsMobile).findIndex(bg => bg.classList.contains('active'));
+                const nextIndex = (activeIndex + 1) % backgroundsMobile.length;
+
+                backgroundsMobile[nextIndex].style.backgroundImage = `url('${allImages[currentImageIndex]}')`;
+
+                backgroundsMobile[activeIndex].classList.add('opacity-0');
+                backgroundsMobile[activeIndex].classList.remove('active');
+                backgroundsMobile[nextIndex].classList.remove('opacity-0');
+                backgroundsMobile[nextIndex].classList.add('active');
+            }
+        }, 3000);
+    }
+
+    function stopDefaultSlideshowMobile() {
+        if (slideshowIntervalMobile) {
+            clearInterval(slideshowIntervalMobile);
+            slideshowIntervalMobile = null;
+        }
+
+        // Show the entire mobile content section (parent container)
+        const mobileContent = document.querySelector('.md\\:hidden .relative.w-full.bg-black');
+        if (mobileContent) {
+            mobileContent.style.display = 'block';
+        }
+
+        if (facilityTitleMobile) facilityTitleMobile.style.display = 'block';
+        if (facilityDescriptionMobile) facilityDescriptionMobile.style.display = 'block';
+        if (carouselTrackMobile && carouselTrackMobile.parentElement) {
+            carouselTrackMobile.parentElement.parentElement.style.display = 'block';
+        }
+
+        // Start inactivity timer
+        startInactivityTimerMobile();
+    }
 
     // ==================== MODAL FUNCTIONS ====================
 
@@ -329,27 +568,27 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const facility = facilityData[facilityIndex];
         const images = facility.images;
-        const totalSlides = Math.ceil(images.length / 3);
+        const totalSlides = Math.ceil(images.length / 3); // Back to 3 images per slide
 
         carouselTrack.innerHTML = '';
         dotsContainer.innerHTML = '';
 
         for (let i = 0; i < totalSlides; i++) {
             const slide = document.createElement('div');
-            slide.className = 'carousel-slide min-w-full flex gap-4';
+            slide.className = 'carousel-slide min-w-full flex gap-3'; // Smaller gap
 
-            for (let j = 0; j < 3; j++) {
+            for (let j = 0; j < 3; j++) { // 3 images per slide
                 const imgIndex = i * 3 + j;
                 if (imgIndex < images.length) {
                     const isFirst = imgIndex === 0;
                     const wrapper = document.createElement('div');
-                    wrapper.className = `carousel-image-wrapper flex-1 aspect-video rounded-lg overflow-hidden border-4 ${isFirst ? 'border-white' : 'border-transparent opacity-50 grayscale'} cursor-pointer transition-all duration-300`;
+                    wrapper.className = `carousel-image-wrapper flex-1 rounded-lg overflow-hidden border-2 ${isFirst ? 'border-white' : 'border-transparent opacity-60 grayscale'} cursor-pointer transition-all duration-300`;
                     wrapper.setAttribute('data-img-index', imgIndex);
 
                     const img = document.createElement('img');
                     img.src = images[imgIndex];
                     img.alt = `${facility.title} ${imgIndex + 1}`;
-                    img.className = 'w-full h-full object-cover';
+                    img.className = 'w-full h-20 object-cover'; // Fixed height for smaller images
 
                     wrapper.appendChild(img);
                     slide.appendChild(wrapper);
@@ -415,6 +654,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function changeFacility(index) {
+        // Stop slideshow when facility is selected
+        stopDefaultSlideshow();
+
         currentFacilityIndex = index;
         if (facilityTitle) facilityTitle.textContent = facilityData[index].title;
         if (facilityDescription) facilityDescription.textContent = facilityData[index].description;
@@ -433,6 +675,9 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateCarousel(slideIndex) {
         if (!carouselTrack) return;
 
+        // Reset inactivity timer on user interaction
+        resetInactivityTimer();
+
         carouselTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
         const carouselDots = document.querySelectorAll('.carousel-dot');
         carouselDots.forEach((dot, i) => {
@@ -448,16 +693,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function selectCarouselImage(imgIndex) {
+        // Reset inactivity timer on user interaction
+        resetInactivityTimer();
+
         const carouselImages = document.querySelectorAll('.carousel-image-wrapper');
 
         carouselImages.forEach(img => {
             img.classList.remove('border-white', 'opacity-100');
-            img.classList.add('border-transparent', 'opacity-50', 'grayscale');
+            img.classList.add('border-transparent', 'opacity-60', 'grayscale');
         });
 
         const selectedImg = document.querySelector(`[data-img-index="${imgIndex}"]`);
         if (selectedImg) {
-            selectedImg.classList.remove('border-transparent', 'opacity-50', 'grayscale');
+            selectedImg.classList.remove('border-transparent', 'opacity-60', 'grayscale');
             selectedImg.classList.add('border-white', 'opacity-100');
         }
 
@@ -558,6 +806,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function changeFacilityMobile(index) {
+        // Stop slideshow when facility is selected
+        stopDefaultSlideshowMobile();
+
         currentFacilityIndexMobile = index;
         if (facilityTitleMobile) facilityTitleMobile.textContent = facilityData[index].title;
         if (facilityDescriptionMobile) facilityDescriptionMobile.textContent = facilityData[index].description;
@@ -574,6 +825,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateCarouselMobile(slideIndex) {
         if (!carouselTrackMobile) return;
+
+        // Reset inactivity timer on user interaction
+        resetInactivityTimerMobile();
 
         const slideWidth = 104;
         carouselTrackMobile.style.transform = `translateX(-${slideIndex * slideWidth * 3}px)`;
@@ -592,6 +846,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function selectCarouselImageMobile(imgIndex) {
+        // Reset inactivity timer on user interaction
+        resetInactivityTimerMobile();
+
         if (backgroundsMobile.length > 0) {
             backgroundsMobile.forEach((bg, i) => {
                 if (i === imgIndex) {
@@ -837,17 +1094,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ==================== INITIALIZATION ====================
-    if (searchInput) searchInput.value = facilityData[0].title;
-    if (searchInputMobile) searchInputMobile.value = facilityData[0].title;
+    // Set placeholder text but don't select any facility
+    if (searchInput) searchInput.value = 'Select a Facility';
+    if (searchInputMobile) searchInputMobile.value = 'Select a Facility';
 
-    if (carouselTrack && dotsContainer) {
-        loadFacilityCarousel(0);
-    }
-
-    if (carouselTrackMobile && dotsContainerMobile) {
-        loadFacilityCarouselMobile(0);
-    }
+    // Start default slideshow for both desktop and mobile
+    startDefaultSlideshow();
+    startDefaultSlideshowMobile();
 });
+
 
 // VICINITY MAP
 document.addEventListener('DOMContentLoaded', function() {
@@ -902,7 +1157,7 @@ document.addEventListener('DOMContentLoaded', function() {
             name: 'SCHOOL CLASSROOM (Room 115-120)',
             description: 'Modern classroom space with ergonomic furniture and advanced teaching aids for junior high school.',
             location: '1st Floor, Main Building',
-            image: '/images/facilities/room-118.jpg'
+            image: '/images/facilities-section/vicinity-map/classroom.jpeg'
         },
         {
             name: 'Guidance Office (Room 122)',
@@ -968,7 +1223,7 @@ document.addEventListener('DOMContentLoaded', function() {
             name: 'Library',
             description: 'Comfort room facilities maintained to high hygiene standards for student and staff use.',
             location: '1st Floor, Main Building',
-            image: '/images/facilities/room-114.jpg'
+            image: '/images/facilities-section/vicinity-map/library.jpeg'
         },
         {
             name: 'Multimedia and Communication Dept. Office (Room 131)',
@@ -986,13 +1241,13 @@ document.addEventListener('DOMContentLoaded', function() {
             name: 'Clinic Room (Room 137)',
             description: 'Dedicated space for faculty meetings, collaboration, and professional development.',
             location: '1st Floor, Main Building',
-            image: '/images/facilities/faculty-102.jpg'
+            image: '/images/facilities-section/vicinity-map/clinic.png'
         },
         {
             name: 'Canteen',
             description: 'Staff lounge and work area providing a comfortable environment for school personnel.',
             location: '1st Floor, Main Building',
-            image: '/images/facilities/staff-102.jpg'
+            image: '/images/facilities-section/vicinity-map/canteen.png'
         },
         {
             name: 'Principal Office',
@@ -1010,7 +1265,7 @@ document.addEventListener('DOMContentLoaded', function() {
             name: 'Sports & Cultural Center',
             description: 'Multi-purpose sports and cultural facility for athletics and events.',
             location: '1st Floor, Main Building',
-            image: '/images/facilities-section/new-gym.png'
+            image: '/images/facilities-section/vicinity-map/sports.jpg'
         },
         {
             name: 'Storage Room',
