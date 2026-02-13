@@ -23,7 +23,7 @@
                 <div class="font-poppins grid grid-cols-1 gap-4 md:gap-6 text-base md:text-lg ml-4 md:ml-10">
                     <div>
                         <h2 class="text-xl md:text-2xl font-bold text-black mb-3 md:mb-5">Education 6.0</h2>
-                        <p class="text-sm md:text-base text-black leading-relaxed mb-3 md:mb-5 ml-4 md:ml-12">
+                        <p class="text-sm md:text-base text-black leading-relaxed mb-3 md:mb-5">
                             With our commitment to Education 6.0, we are proud to integrate technology into
                              every step of the learning process ensuring that your child receives a modern,
                              engaging, and future-ready education.
@@ -39,22 +39,6 @@
                             <li>• Multimedia-aided lessons</li>
                             <li>• A computerized database and digital school records</li>
                             <li>• The SRA Reading Program for literacy excellence</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="text-xl md:text-2xl font-bold text-black mb-3 md:mb-5">Enrollment Requirements:</h2>
-                        <ul class="text-sm md:text-base space-y-1 text-black ml-4 md:ml-12">
-                            <p class="mb-2">To ensure a smooth admission process, kindly prepare the following:</p>
-                            <li>• PSA Birth Certificate</li>
-                            <li>• Learner Reference Number (LRN) for incoming students</li>
-                            <li>• Original Report Card (4th Quarter)</li>
-                            <li>• Form 137</li>
-                            <li>• Good Moral Certificate</li>
-                            <li>• Certificate of Completion</li>
-                            <li>• ESC Certificate (for transferees)</li>
-                            <li>• Updated Medical Certificate</li>
-                            <li>• 2x2 picture (soft and hard copy)</li>
-                            <li>• 1x1 picture (hard copy for school forms)</li>
                         </ul>
                     </div>
                 </div>

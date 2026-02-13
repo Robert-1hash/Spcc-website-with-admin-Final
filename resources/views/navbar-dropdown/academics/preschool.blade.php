@@ -24,7 +24,7 @@
 
         <!-- Content Section -->
         <div>
-            <div class="grid grid-cols-1 gap-6 text-base md:text-lg">
+            <div class="font-poppins grid grid-cols-1 gap-4 md:gap-6 text-base md:text-lg ml-4 md:ml-10">
                 <!-- Why Take Early Childhood Education -->
                 <div>
                     <h2 class="text-lg md:text-xl font-bold text-black mb-4 md:mb-5">

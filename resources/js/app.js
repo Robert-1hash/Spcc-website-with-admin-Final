@@ -33,6 +33,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const dotsContainerMobile = document.getElementById('dotsContainerMobile');
     const locationBtnMobile = document.getElementById('locationBtnMobile');
 
+    // ⭐ EXIT EARLY if facilities elements don't exist on this page
+    if (facilityItems.length === 0 && !facilityDropdown && !carouselTrack) {
+        console.log('Campus Facilities section not found on this page');
+        return;
+    }
+
     // Shared elements
     const mapModal = document.getElementById('mapModal');
     const closeMapBtn = document.getElementById('closeMapBtn');
@@ -851,6 +857,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const tooltip = document.getElementById('facilityTooltip');
     const svgContainer = document.getElementById('svgMapContainer');
 
+    // ⭐ EXIT EARLY if map elements don't exist on this page
+    if (!firstFloorMap && !secondFloorMap && !svgContainer) {
+        console.log('Vicinity map not found on this page');
+        return;
+    }
+
     // Controls
     const toggleFloorBtn = document.getElementById('toggleFloor');
     const floorIndicator = document.getElementById('floorIndicator');
@@ -1362,12 +1374,10 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateTransform() {
         const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
         if (activeMap) {
-            // Only apply transform if scale is not 1 or if there's panning
             if (currentTransform.scale !== 1 || currentTransform.x !== 0 || currentTransform.y !== 0) {
                 activeMap.style.transform = `translate(calc(-50% + ${currentTransform.x}px), calc(-50% + ${currentTransform.y}px)) scale(${currentTransform.scale})`;
                 activeMap.style.transformOrigin = 'center center';
             } else {
-                // Reset to CSS centering
                 activeMap.style.transform = '';
             }
         }
@@ -1391,7 +1401,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }, 300);
             }
 
-            floorIndicator.textContent = '1st Floor';
+            if (floorIndicator) floorIndicator.textContent = '1st Floor';
         } else {
             // Show 2nd floor, hide 1st floor
             if (secondFloorMap) {
@@ -1408,7 +1418,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }, 300);
             }
 
-            floorIndicator.textContent = '2nd Floor';
+            if (floorIndicator) floorIndicator.textContent = '2nd Floor';
         }
 
         // Reset transform when switching floors
@@ -1440,12 +1450,32 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Mouse pan
-    svgContainer.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.facility-area')) return;
-        isPanning = true;
-        startPoint = { x: e.clientX - currentTransform.x, y: e.clientY - currentTransform.y };
-        svgContainer.classList.add('panning');
-    });
+    if (svgContainer) {
+        svgContainer.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.facility-area')) return;
+            isPanning = true;
+            startPoint = { x: e.clientX - currentTransform.x, y: e.clientY - currentTransform.y };
+            svgContainer.classList.add('panning');
+        });
+
+        // Mouse wheel zoom
+        svgContainer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            const newScale = currentTransform.scale * delta;
+
+            if (newScale >= minScale && newScale <= maxScale) {
+                const rect = svgContainer.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                currentTransform.x = x - (x - currentTransform.x) * delta;
+                currentTransform.y = y - (y - currentTransform.y) * delta;
+                currentTransform.scale = newScale;
+                updateTransform();
+            }
+        });
+    }
 
     document.addEventListener('mousemove', (e) => {
         if (!isPanning) return;
@@ -1457,7 +1487,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.addEventListener('mouseup', () => {
         isPanning = false;
-        svgContainer.classList.remove('panning');
+        if (svgContainer) svgContainer.classList.remove('panning');
     });
 
     // Zoom controls
@@ -1493,24 +1523,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-
-    // Mouse wheel zoom
-    svgContainer.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const delta = e.deltaY > 0 ? 0.9 : 1.1;
-        const newScale = currentTransform.scale * delta;
-
-        if (newScale >= minScale && newScale <= maxScale) {
-            const rect = svgContainer.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            currentTransform.x = x - (x - currentTransform.x) * delta;
-            currentTransform.y = y - (y - currentTransform.y) * delta;
-            currentTransform.scale = newScale;
-            updateTransform();
-        }
-    });
 
     // Search functionality
     function handleSearch(searchTerm) {
@@ -1577,7 +1589,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const facilityIndex = parseInt(area.getAttribute('data-facility'));
             const facilityData = facilityMapData[facilityIndex];
 
-            if (!facilityData) return;
+            if (!facilityData || !tooltip) return;
 
             area.addEventListener('mouseenter', (e) => {
                 const tooltipTitle = document.getElementById('tooltipTitle');
@@ -1585,11 +1597,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 const tooltipDescription = document.getElementById('tooltipDescription');
                 const tooltipLocation = document.getElementById('tooltipLocation');
 
-                tooltipTitle.textContent = facilityData.name;
-                tooltipImage.src = facilityData.image;
-                tooltipImage.alt = facilityData.name;
-                tooltipDescription.textContent = facilityData.description;
-                tooltipLocation.textContent = facilityData.location;
+                if (tooltipTitle) tooltipTitle.textContent = facilityData.name;
+                if (tooltipImage) {
+                    tooltipImage.src = facilityData.image;
+                    tooltipImage.alt = facilityData.name;
+                }
+                if (tooltipDescription) tooltipDescription.textContent = facilityData.description;
+                if (tooltipLocation) tooltipLocation.textContent = facilityData.location;
 
                 tooltip.classList.remove('hidden');
             });
@@ -1622,7 +1636,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     window.changeFacility(facilityIndex);
                     const mapModal = document.getElementById('mapModal');
                     if (mapModal && !mapModal.classList.contains('hidden')) {
-                        closeMapModal();
+                        if (window.closeMapModal) window.closeMapModal();
                     }
                 }
             });

@@ -7,7 +7,7 @@
     <span class="px-[1px]">></span>
     <span class="text-gray-800">Admission</span>
     <span class="px-[1px]">></span>
-    <span class="text-gray-800 font-semibold">Enrollment Procedure </span>
+    <span class="text-gray-800 font-semibold">Requirements</span>
 @endsection
 
 @section('content')

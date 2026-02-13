@@ -68,7 +68,7 @@
                     <a href="{{ route('abouthistory') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">History</a>
                     <a href="{{ route('aboutmvp') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">Philosophy Mission Vision</a>
                     <a href="{{ route('aboutspcchymn') }}" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">SPCC Hymn</a>
-                    <a href="/" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">School Administrators</a>
+                    {{-- <a href="/" class="mobile-nav-link block text-white px-4 py-2 hover:bg-white/10 rounded transition">School Administrators</a> --}}
                 </div>
             </div>
 
@@ -167,7 +167,7 @@
                     <a href="{{ route('abouthistory') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('abouthistory') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">History</a>
                     <a href="{{ route('aboutmvp') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('aboutmvp') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Philosophy Mission Vision</a>
                     <a href="{{ route('aboutspcchymn') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('aboutspcchymn') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">SPCC Hymn</a>
-                    <a href="/" class="block px-4 py-3 transition-colors {{ request()->routeIs('') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">School Administrators</a>
+                    {{-- <a href="/" class="block px-4 py-3 transition-colors {{ request()->routeIs('') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">School Administrators</a> --}}
                 </div>
             </div>
 

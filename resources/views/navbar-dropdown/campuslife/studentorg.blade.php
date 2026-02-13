@@ -29,9 +29,7 @@
                 <div class="rounded shadow -mt-4 overflow-hidden">
                     <div class="h-96 bg-gray-300 flex items-center justify-center relative">
                         <img src="/images/studentorg/itsa.png" alt="ITSA">
-                <a href="{{route ('infoitsa')}}" class="absolute bottom-6 right-6 bg-white px-15 py-4 rounded-xl shadow-xl hover:bg-gray-50 font-extrabold text-black tracking-tight transition-all inline-block">
-                    Read More
-                    </a>
+
                     </div>
                 </div>
             </div>
@@ -44,9 +42,6 @@
                 <div class="rounded shadow -mt-4 overflow-hidden">
                     <div class="h-96 bg-gray-300 flex items-center justify-center relative">
                         <span class="text-gray-600 text-xl">Student Council Image</span>
-                <a href="/your-target-page" class="absolute bottom-6 right-6 bg-white px-15 py-4 rounded-xl shadow-xl hover:bg-gray-50 font-extrabold text-black tracking-tight transition-all inline-block">
-                  Read More
-                </a>
                     </div>
                 </div>
             </div>
@@ -59,9 +54,6 @@
                 <div class="rounded shadow -mt-4 overflow-hidden">
                     <div class="h-96 bg-gray-300 flex items-center justify-center relative">
                         <img src="/images/studentorg/panteras.png" alt="PANTERAS">
-                       <a href="/your-target-page" class="absolute bottom-6 right-6 bg-white px-15 py-4 rounded-xl shadow-xl hover:bg-gray-50 font-extrabold text-black tracking-tight transition-all inline-block">
-                        Read More
-                        </a>
                     </div>
                 </div>
             </div>

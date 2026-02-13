@@ -67,7 +67,7 @@
                             8364-2129
                         </p>
                     </div>
-                    <button class="mt-6 border-2 border-yellow-500 text-yellow-500 font-semibold py-2 px-8 rounded hover:bg-yellow-500 hover:text-black transition">Apply now</button>
+                    <a href="http://registration.spcc.edu.ph" target="_blank" class="mt-6 inline-block border-2 border-yellow-500 text-yellow-500 font-semibold py-2 px-8 rounded hover:bg-yellow-500 hover:text-black transition">Apply now</a>
                 </div>
 
                 <div class="text-center">
@@ -230,9 +230,9 @@
                 </div>
 
                 {{-- Apply Now Button --}}
-                <button class="border-2 border-yellow-500 text-yellow-500 font-semibold py-1.5 px-6 rounded text-xs hover:bg-yellow-500 hover:text-black transition">
+                <a href="http://registration.spcc.edu.ph" target="_blank" class="border-2 border-yellow-500 text-yellow-500 font-semibold py-1.5 px-6 rounded text-xs hover:bg-yellow-500 hover:text-black transition text-center">
                     Apply now
-                </button>
+                </a>
             </div>
         </div>
     </div>

@@ -23,18 +23,18 @@
         </div>
 
         <!-- ESC Voucher Section -->
-        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
-            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Be an ESC Voucher Holder</h2>
-            <p class="text-base md:text-base text-black leading-relaxed">
+        <div class="font-poppins grid grid-cols-1 gap-4 md:gap-6 text-base md:text-lg ml-4 md:ml-10">
+            <h2 class="text-xl md:text-2xl font-bold text-black mb-3 md:mb-3">Be an ESC Voucher Holder</h2>
+            <p class="text-xl md:text-base text-black leading-relaxed mb-5">
                 SPCC is a proud Education Service Contracting (ESC) participating school. Incoming Grade 7 students from public elementary schools can automatically qualify for the ESC voucher program, which helps cover tuition fees. Transferees from private ESC schools are also welcome with their ESC certificates!
             </p>
         </div>
 
         <!-- Education 6.0 Section -->
-        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
-            <h2 class="text-xl md:text-xl font-bold text-black mb-3 md:mb-4">Education 6.0</h2>
-            <p class="text-base md:text-base text-black font-semibold mb-2">Integrating Technology in the Learning Process</p>
-            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+        <div class="mb-6 md:mb-8 ml-3 md:ml-10">
+            <h2 class="text-xl md:text-2xl font-bold text-black mb-3 md:mb-5">Education 6.0</h2>
+            <p class="text-lg md:text-base text-black font-semibold mb-2">Integrating Technology in the Learning Process</p>
+            <ul class="text-sm md:text-base space-y-1 text-black ml-4 md:ml-12">
                 <li>• Provides a Competent, Rigorous, & Relevant Curriculum</li>
                 <li>• Enhances Critical Thinking & Problem Solving</li>
                 <li>• Creates Inclusive & Safe Environment</li>
@@ -42,23 +42,6 @@
             </ul>
         </div>
 
-        <!-- Requirements for Enrollment Section -->
-        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
-            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Requirements for Enrollment:</h2>
-            <p class="text-sm md:text-base text-black mb-2">To ensure a smooth admission process, kindly prepare the following:</p>
-            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
-                <li>• PSA Birth Certificate (Photocopy)</li>
-                <li>• Original Report Card with LRN (4th Quarter)</li>
-                <li>• Form 137</li>
-                <li>• Good Moral Certificate</li>
-                <li>• Diploma (For Incoming Grade 7)</li>
-                <li>• ESC Certificate (For Transferees with ESC from Previous School)</li>
-                <li>• Updated Medical Certificate</li>
-                <li>• 2x2 Picture (Soft and Hard Copy)</li>
-                <li>• 1x1 Picture (Hard Copy) for School Forms</li>
-                <li>• Long Brown Envelope</li>
-            </ul>
-        </div>
 
         @php
         $enrollmentFaqs = [
