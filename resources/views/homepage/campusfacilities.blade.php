@@ -70,60 +70,49 @@
                 {{-- Facilities Dropdown List --}}
                 <div id="facilityDropdown"
                     class="absolute top-[70px] right-0 w-[362px] bg-[#1a1a1a]/95 backdrop-blur-sm rounded-xl border border-gray-700 max-h-[224px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-transparent z-50 hidden">
+
                     <button
                         class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50 bg-white/5"
                         data-index="0">
-                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
+                        <span class="text-sm">Upcoming Building
+                        </span>
+                    </button>
+
+                    <button
+                        class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50 bg-white/5"
+                        data-index="1">
+
                         <span class="text-sm">Cultural and Sports Center</span>
                     </button>
 
                     <button class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50"
-                        data-index="1">
-                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
+                        data-index="2">
                         <span class="text-sm">Canteen</span>
                     </button>
 
                     <button class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50"
-                        data-index="2">
-                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
+                        data-index="3">
+
                         <span class="text-sm">Library</span>
                     </button>
 
                     <button class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50"
-                        data-index="3">
-                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
+                        data-index="4">
                         <span class="text-sm">Classroom</span>
                     </button>
 
                     <button class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50"
-                        data-index="4">
-                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
+                        data-index="5">
                         <span class="text-sm">Clinic</span>
                     </button>
 
                     <button class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50"
-                        data-index="5">
-                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
+                        data-index="6">
                         <span class="text-sm">Bahay ni Brix</span>
                     </button>
 
                     <button class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left"
-                        data-index="6">
-                        <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
+                        data-index="8">
                         <span class="text-sm">Bahay ni Bert</span>
                     </button>
                 </div>

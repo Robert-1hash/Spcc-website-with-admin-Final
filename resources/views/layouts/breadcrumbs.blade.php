@@ -9,11 +9,10 @@
 </head>
 <body class="bg-gray-100">
 
-
     @include('components.navbar')
 
     <!-- Breadcrumbs -->
-    <div class="bg-[#E2E2E2] border-b px-4 sm:px-8 md:px-12 lg:px-24 py-2 sticky top-[60px] sm:top-[80px] md:top-[100px] lg:top-[115px] z-40">
+    <div class="bg-[#E2E2E2] border-b px-4 sm:px-8 md:px-12 lg:px-24 py-2 sticky top-0 z-40">
         <nav class="text-xs text-gray-600 flex items-center space-x-1 flex-wrap">
             @yield('breadcrumbs')
         </nav>

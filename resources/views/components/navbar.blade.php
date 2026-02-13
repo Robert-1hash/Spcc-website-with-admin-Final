@@ -473,7 +473,7 @@
         } else {
             window.addEventListener('scroll', function () {
                 const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                if (scrollTop > 50) {
+                if (scrollTop > 150) {
                     navbar.classList.add('navbar-scrolled');
                     navbar.style.backgroundColor = '#071E4F';
                     navbar.classList.add('shadow-lg');

@@ -12,7 +12,7 @@
 
     <div class="flex h-[calc(100vh-140px)]" id="accordion-container">
         <!-- PRE-SCHOOL TO JUNIOR HIGH -->
-        <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
+        <div class="program-card relative group overflow-hidden transition-all duration-700 flex-1"
              data-program="kinder"
              data-title="Pre-School to Grade School"
              data-bg-color="#2563EB"
@@ -98,7 +98,7 @@
         </div>
 
         <!-- SENIOR HIGH SCHOOL -->
-        <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
+        <div class="program-card relative group overflow-hidden transition-all duration-700 flex-1"
              data-program="senior"
              data-title="Junior to Senior High School"
              data-bg-color="#F59E0B"
@@ -195,7 +195,7 @@
         </div>
 
         <!-- COLLEGE LEVEL -->
-        <div class="program-card relative group overflow-hidden cursor-pointer transition-all duration-700 flex-1"
+        <div class="program-card relative group overflow-hidden transition-all duration-700 flex-1"
              data-program="college"
              data-title="College Level"
              data-bg-color="#05173B"
@@ -344,6 +344,17 @@ document.querySelectorAll('.slideshow').forEach(slideshow => {
     }, 3000);
 });
 
+
+document.querySelectorAll('.expanded-view').forEach(view => {
+    view.addEventListener('click', (e) => {
+        // Prevent clicks inside expanded view from closing it
+        // unless it's the close button
+        if (!e.target.closest('button')) {
+            e.stopPropagation();
+        }
+    });
+});
+
 // Slideshow for expanded cards (desktop)
 document.querySelectorAll('.expanded-slideshow').forEach(slideshow => {
     const slides = slideshow.querySelectorAll('.expanded-slide');
@@ -367,7 +378,10 @@ function handleCardClick(el) {
     if (isMobile) {
         openModal(el);
     } else {
-        toggleCard(el);
+        // Only toggle if card is not already expanded
+        if (!el.classList.contains('expanded')) {
+            toggleCard(el);
+        }
     }
 }
 
@@ -425,7 +439,11 @@ function toggleCard(el) {
 // Variable to store modal slideshow interval
 let modalSlideshowInterval = null;
 
-// Mobile modal functions
+function getScrollContainer() {
+    // Adjust this selector to match your actual snap/scroll container
+    return document.querySelector('.snap-container') || document.documentElement || document.body;
+}
+
 function openModal(cardElement) {
     const modal = document.getElementById('mobileModal');
     const modalHeader = document.getElementById('modalHeader');
@@ -433,28 +451,20 @@ function openModal(cardElement) {
     const modalDescription = document.getElementById('modalDescription');
     const modalImageContainer = document.getElementById('modalImageContainer');
 
-    // Get data from card
     const title = cardElement.dataset.title;
     const description = cardElement.dataset.description;
     const bgColor = cardElement.dataset.bgColor;
     const textColor = cardElement.dataset.textColor;
     const slideshowImages = JSON.parse(cardElement.dataset.slideshowImages || '[]');
 
-    // Set modal content
     modalTitle.textContent = title;
     modalDescription.textContent = description;
-
-    // Set header colors
     modalHeader.style.backgroundColor = bgColor;
     modalTitle.style.color = textColor;
 
-    // Clear previous slideshow
     modalImageContainer.innerHTML = '';
-    if (modalSlideshowInterval) {
-        clearInterval(modalSlideshowInterval);
-    }
+    if (modalSlideshowInterval) clearInterval(modalSlideshowInterval);
 
-    // Create slideshow images
     if (slideshowImages.length > 0) {
         slideshowImages.forEach((imageSrc, index) => {
             const img = document.createElement('img');
@@ -465,11 +475,9 @@ function openModal(cardElement) {
             modalImageContainer.appendChild(img);
         });
 
-        // Start slideshow if more than one image
         if (slideshowImages.length > 1) {
             let currentIndex = 0;
             const slides = modalImageContainer.querySelectorAll('.modal-slide');
-            
             modalSlideshowInterval = setInterval(() => {
                 slides[currentIndex].style.opacity = '0';
                 currentIndex = (currentIndex + 1) % slides.length;
@@ -478,8 +486,12 @@ function openModal(cardElement) {
         }
     }
 
+    // ✅ Lock the scroll container (NOT body) — avoids snap jump
+    const scrollEl = getScrollContainer();
+    document.body.dataset.scrollTop = scrollEl.scrollTop;
+    scrollEl.style.overflow = 'hidden';
+
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
 }
 
 function closeModal(event) {
@@ -489,9 +501,13 @@ function closeModal(event) {
 
     const modal = document.getElementById('mobileModal');
     modal.classList.remove('active');
-    document.body.style.overflow = '';
-    
-    // Clear slideshow interval
+
+    // ✅ Restore scroll container — no body position tricks
+    const scrollEl = getScrollContainer();
+    const savedScrollTop = parseInt(document.body.dataset.scrollTop || '0', 10);
+    scrollEl.style.overflow = '';
+    scrollEl.scrollTop = savedScrollTop;
+
     if (modalSlideshowInterval) {
         clearInterval(modalSlideshowInterval);
         modalSlideshowInterval = null;
@@ -553,6 +569,33 @@ html {
 
 .animate-pulse-slow {
     animation: pulse-slow 1.8s ease-in-out infinite;
+}
+
+/* Cursor Management for Program Cards */
+/* Default cursor for cards */
+.program-card {
+    cursor: default;
+}
+
+/* Pointer cursor only when NOT expanded (collapsed state) */
+.program-card:not(.expanded) {
+    cursor: pointer;
+}
+
+/* Default cursor for expanded card */
+.program-card.expanded {
+    cursor: default !important;
+}
+
+/* Default cursor for all elements in expanded view */
+.program-card.expanded .expanded-view,
+.program-card.expanded .expanded-view * {
+    cursor: default !important;
+}
+
+/* Pointer cursor ONLY for buttons in expanded view (X, Apply now, See More) */
+.program-card.expanded .expanded-view button {
+    cursor: pointer !important;
 }
 
 /* Mobile Modal Styles */
@@ -704,6 +747,4 @@ html {
         font-size: clamp(26px, 9vw, 36px) !important;
     }
 }
-
-
 </style>

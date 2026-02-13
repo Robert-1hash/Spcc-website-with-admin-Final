@@ -50,6 +50,21 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentFacilityIndexMobile = 0;
 
     const facilityData = [
+           {
+            title: 'UPCOMING BUILDING',
+            description: 'A multipurpose facility supporting various educational and extracurricular activities. Designed to accommodate different learning and engagement opportunities.',
+            images: [
+                '/images/facilities/brix-1.jpg',
+                '/images/facilities/brix-2.jpg',
+                '/images/facilities/brix-3.jpg',
+                '/images/facilities/brix-4.jpg',
+                '/images/facilities/brix-5.jpg',
+                '/images/facilities/brix-6.jpg',
+                '/images/facilities/brix-7.jpg',
+                '/images/facilities/brix-8.jpg',
+                '/images/facilities/brix-9.jpg'
+            ]
+        },
         {
             title: 'CULTURAL AND SPORTS CENTER',
             description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat',
@@ -125,6 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 '/images/facilities-section/clinic/clinic9.jpeg'
             ]
         },
+
         {
             title: 'BAHAY NI BRIX',
             description: 'A multipurpose facility supporting various educational and extracurricular activities. Designed to accommodate different learning and engagement opportunities.',
@@ -159,172 +175,70 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== MODAL FUNCTIONS ====================
 
+    let scrollPosition = 0;
 
-let scrollPosition = 0;
+    function openMapModal() {
+        if (!mapModal) return;
 
-function openMapModal() {
-    if (!mapModal) return;
+        // Save current scroll position
+        scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
 
-    // Save current scroll position
-    scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+        // Measure scrollbar width before making any changes
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
-    // ✨ NEW: Disable navbar transitions before changing body position
-    const navbar = document.getElementById('navbar');
-    if (navbar) {
-        navbar.style.transition = 'none';
-        const logoContainer = document.getElementById('logo-container');
-        const logoContent = document.getElementById('logo-content');
-        const logoImg = document.getElementById('logo-img');
-        const logoText = document.getElementById('logo-text');
-        const navMenu = document.getElementById('nav-menu');
-        
-        if (logoContainer) logoContainer.style.transition = 'none';
-        if (logoContent) logoContent.style.transition = 'none';
-        if (logoImg) logoImg.style.transition = 'none';
-        if (logoText) logoText.style.transition = 'none';
-        if (navMenu) navMenu.style.transition = 'none';
-    }
+        // Store scrollbar width as CSS variable
+        document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth + 'px');
 
-    // Calculate scrollbar width BEFORE hiding it
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        // Prevent body scrolling while keeping scrollbar visible
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${scrollPosition}px`;
+        document.body.style.width = '100%';
+        document.body.style.overflowY = 'scroll'; // Keep scrollbar visible
 
-    mapModal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.width = '100%';
-    document.body.style.top = `-${scrollPosition}px`;
-
-    // Add padding to body to compensate for removed scrollbar
-    if (scrollbarWidth > 0) {
-        document.body.style.paddingRight = `${scrollbarWidth}px`;
-
-        if (navbar) {
-            navbar.style.paddingRight = `${scrollbarWidth}px`;
-        }
-    }
-
-    requestAnimationFrame(() => {
-        mapModal.classList.remove('opacity-0');
-        
-        // ✨ Re-enable transitions after body position is set
-        setTimeout(() => {
-            if (navbar) {
-                navbar.style.transition = '';
-                const logoContainer = document.getElementById('logo-container');
-                const logoContent = document.getElementById('logo-content');
-                const logoImg = document.getElementById('logo-img');
-                const logoText = document.getElementById('logo-text');
-                const navMenu = document.getElementById('nav-menu');
-                
-                if (logoContainer) logoContainer.style.transition = '';
-                if (logoContent) logoContent.style.transition = '';
-                if (logoImg) logoImg.style.transition = '';
-                if (logoText) logoText.style.transition = '';
-                if (navMenu) navMenu.style.transition = '';
-            }
-        }, 50);
-        
-        setTimeout(() => {
+        // Show modal with animation
+        mapModal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            mapModal.classList.remove('opacity-0');
             if (mapModalContent) {
                 mapModalContent.classList.remove('scale-95', 'opacity-0');
                 mapModalContent.classList.add('scale-100', 'opacity-100');
             }
-        }, 50);
-    });
-}
-
-function closeMapModal() {
-    if (!mapModal || !mapModalContent) return;
-
-    const navbar = document.getElementById('navbar');
-    const currentPath = window.location.pathname;
-    const isLandingPage = currentPath === '/' || currentPath === '/home' || currentPath === '';
-    
-    // ✨ Disable navbar transitions temporarily
-    if (navbar) {
-        navbar.style.transition = 'none';
-        const logoContainer = document.getElementById('logo-container');
-        const logoContent = document.getElementById('logo-content');
-        const logoImg = document.getElementById('logo-img');
-        const logoText = document.getElementById('logo-text');
-        const navMenu = document.getElementById('nav-menu');
-        
-        if (logoContainer) logoContainer.style.transition = 'none';
-        if (logoContent) logoContent.style.transition = 'none';
-        if (logoImg) logoImg.style.transition = 'none';
-        if (logoText) logoText.style.transition = 'none';
-        if (navMenu) navMenu.style.transition = 'none';
-    }
-
-    window.isRestoringScroll = true;
-
-    // Apply navbar state immediately
-    if (!isLandingPage) {
-        navbar.classList.add('navbar-scrolled');
-        navbar.style.backgroundColor = '#071E4F';
-        navbar.classList.add('shadow-lg');
-    } else {
-        if (scrollPosition > 50) {
-            navbar.classList.add('navbar-scrolled');
-            navbar.style.backgroundColor = '#071E4F';
-            navbar.classList.add('shadow-lg');
-        }
-    }
-
-    mapModalContent.classList.remove('scale-100', 'opacity-100');
-    mapModalContent.classList.add('scale-95', 'opacity-0');
-    mapModal.classList.add('opacity-0');
-
-    setTimeout(() => {
-        mapModal.classList.add('hidden');
-
-        const savedScroll = scrollPosition;
-
-        // Remove body styles
-        document.body.style.position = '';
-        document.body.style.width = '';
-        document.body.style.top = '';
-        document.body.style.overflow = '';
-        document.body.style.paddingRight = '';
-
-        if (navbar) {
-            navbar.style.paddingRight = '';
-        }
-
-        // Restore scroll
-        requestAnimationFrame(() => {
-            window.scrollTo({
-                top: savedScroll,
-                left: 0,
-                behavior: 'instant'
-            });
-
-            // ✨ Re-enable transitions after everything is done
-            requestAnimationFrame(() => {
-                if (navbar) {
-                    navbar.style.transition = '';
-                    const logoContainer = document.getElementById('logo-container');
-                    const logoContent = document.getElementById('logo-content');
-                    const logoImg = document.getElementById('logo-img');
-                    const logoText = document.getElementById('logo-text');
-                    const navMenu = document.getElementById('nav-menu');
-                    
-                    if (logoContainer) logoContainer.style.transition = '';
-                    if (logoContent) logoContent.style.transition = '';
-                    if (logoImg) logoImg.style.transition = '';
-                    if (logoText) logoText.style.transition = '';
-                    if (navMenu) navMenu.style.transition = '';
-                }
-                
-                window.isRestoringScroll = false;
-            });
         });
-    }, 300);
-}
+    }
 
+    function closeMapModal() {
+        if (!mapModal || !mapModalContent) return;
 
-// Make closeMapModal available globally for SVG map
-window.closeMapModal = closeMapModal;
+        window.isRestoringScroll = true;
+
+        // Animate out
+        mapModalContent.classList.remove('scale-100', 'opacity-100');
+        mapModalContent.classList.add('scale-95', 'opacity-0');
+        mapModal.classList.add('opacity-0');
+
+        setTimeout(() => {
+            mapModal.classList.add('hidden');
+
+            const savedScroll = scrollPosition;
+
+            // Restore body scrolling
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            document.body.style.overflowY = '';
+
+            // Restore scroll position
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: savedScroll, left: 0, behavior: 'instant' });
+                requestAnimationFrame(() => {
+                    window.isRestoringScroll = false;
+                });
+            });
+        }, 300);
+    }
+
+    // Make closeMapModal available globally for SVG map
+    window.closeMapModal = closeMapModal;
 
     // Desktop location button
     if (locationBtn) {
@@ -346,14 +260,12 @@ window.closeMapModal = closeMapModal;
 
         locationBtnMobile.addEventListener('touchend', function(e) {
             touchEndY = e.changedTouches[0].clientY;
-            // Only trigger if it's a tap (not a scroll)
             if (Math.abs(touchEndY - touchStartY) < 10) {
                 e.preventDefault();
                 openMapModal();
             }
         });
 
-        // Fallback for desktop testing
         locationBtnMobile.addEventListener('click', function(e) {
             e.preventDefault();
             openMapModal();
@@ -510,7 +422,6 @@ window.closeMapModal = closeMapModal;
         currentSlide = index;
     }
 
-    // Make changeFacility available globally for SVG map
     window.changeFacility = changeFacility;
 
     function updateCarousel(slideIndex) {
@@ -653,13 +564,12 @@ window.closeMapModal = closeMapModal;
         loadFacilityCarouselMobile(index);
     }
 
-    // Make changeFacilityMobile available globally
     window.changeFacilityMobile = changeFacilityMobile;
 
     function updateCarouselMobile(slideIndex) {
         if (!carouselTrackMobile) return;
 
-        const slideWidth = 104; // 96px width + 8px gap
+        const slideWidth = 104;
         carouselTrackMobile.style.transform = `translateX(-${slideIndex * slideWidth * 3}px)`;
 
         const dots = dotsContainerMobile.querySelectorAll('div');
@@ -709,7 +619,6 @@ window.closeMapModal = closeMapModal;
         dropdownToggle.addEventListener('click', toggleDropdown);
     }
 
-    // Close desktop dropdown when clicking outside
     document.addEventListener('click', (e) => {
         if (searchInput && facilityDropdown && dropdownIcon) {
             const container = searchInput.closest('.relative');
@@ -720,7 +629,6 @@ window.closeMapModal = closeMapModal;
         }
     });
 
-    // Desktop facility items
     facilityItems.forEach((item, index) => {
         const selectFacility = (e) => {
             e.preventDefault();
@@ -734,7 +642,6 @@ window.closeMapModal = closeMapModal;
         item.addEventListener('touchend', selectFacility);
     });
 
-    // Desktop search input
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             const term = e.target.value.toLowerCase();
@@ -772,7 +679,6 @@ window.closeMapModal = closeMapModal;
             }
         });
 
-        // Fallback for desktop
         dropdownToggleMobile.addEventListener('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -787,7 +693,6 @@ window.closeMapModal = closeMapModal;
         });
     }
 
-    // Close mobile dropdown when clicking outside
     document.addEventListener('click', (e) => {
         if (searchInputMobile && facilityDropdownMobile && dropdownIconMobile) {
             const container = searchInputMobile.closest('.relative');
@@ -808,7 +713,6 @@ window.closeMapModal = closeMapModal;
         }
     });
 
-    // Mobile facility items
     facilityItemsMobile.forEach((item, index) => {
         const selectFacilityMobile = (e) => {
             e.preventDefault();
@@ -822,7 +726,6 @@ window.closeMapModal = closeMapModal;
         item.addEventListener('touchend', selectFacilityMobile);
     });
 
-    // Mobile search input
     if (searchInputMobile) {
         searchInputMobile.addEventListener('input', (e) => {
             const term = e.target.value.toLowerCase();
@@ -847,7 +750,6 @@ window.closeMapModal = closeMapModal;
     }
 
     // ==================== CAROUSEL NAVIGATION ====================
-    // Desktop
     if (prevSlide) {
         const prevHandler = (e) => {
             e.preventDefault();
@@ -874,7 +776,6 @@ window.closeMapModal = closeMapModal;
         nextSlide.addEventListener('touchend', nextHandler);
     }
 
-    // Mobile
     if (prevSlideMobile) {
         const prevHandlerMobile = (e) => {
             e.preventDefault();
@@ -929,22 +830,18 @@ window.closeMapModal = closeMapModal;
         });
     }
 
-// ==================== INITIALIZATION ====================
-// Set default facility name in search bars
-if (searchInput) searchInput.value = facilityData[0].title;
-if (searchInputMobile) searchInputMobile.value = facilityData[0].title;
+    // ==================== INITIALIZATION ====================
+    if (searchInput) searchInput.value = facilityData[0].title;
+    if (searchInputMobile) searchInputMobile.value = facilityData[0].title;
 
-// Load desktop carousel if elements exist
-if (carouselTrack && dotsContainer) {
-    loadFacilityCarousel(0);
-}
+    if (carouselTrack && dotsContainer) {
+        loadFacilityCarousel(0);
+    }
 
-// Load mobile carousel if elements exist
-if (carouselTrackMobile && dotsContainerMobile) {
-    loadFacilityCarouselMobile(0);
-}
+    if (carouselTrackMobile && dotsContainerMobile) {
+        loadFacilityCarouselMobile(0);
+    }
 });
-//END CAMPUS FACILITIES
 
 // VICINITY MAP
 document.addEventListener('DOMContentLoaded', function() {

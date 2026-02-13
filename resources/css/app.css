@@ -128,7 +128,8 @@ body, html {
     font-family: 'bebas neue', sans-serif;
 }
 
-/* CAMPUS FAILITIES */
+
+/* CAMPUS FACILITIES */
 .scrollbar-thin::-webkit-scrollbar { width: 6px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
@@ -165,7 +166,25 @@ body, html {
     opacity: 1;
 }
 
-/* END CAMPUS FAILITIES */
+/* Modal scroll lock */
+html.modal-open {
+    overflow: hidden !important;
+    /* Add padding-right equal to scrollbar width so content doesn't shift */
+    padding-right: var(--scrollbar-width, 0px) !important;
+}
+
+/* Navbar also needs compensation since it's position: fixed */
+html.modal-open #navbar {
+    padding-right: var(--scrollbar-width, 0px) !important;
+}
+
+/* Modal itself should NOT be affected by the padding */
+html.modal-open #mapModal {
+    padding-right: 0 !important;
+}
+
+/* END CAMPUS FACILITIES */
+
 
 
 /* VICINITY MAP */
