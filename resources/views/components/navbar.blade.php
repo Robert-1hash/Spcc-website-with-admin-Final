@@ -27,7 +27,7 @@
     <div id="mobile-overlay" class="lg:hidden fixed inset-0 bg-black/50 z-[45] opacity-0 invisible transition-all duration-300"></div>
 
     {{-- Mobile Sidebar Panel --}}
-    <nav id="mobile-sidebar" class="lg:hidden fixed top-0 left-0 h-full bg-[#071E4F] z-50 transform -translate-x-full transition-transform duration-300 overflow-y-auto shadow-2xl" style="width: 200px; min-width: 200px; max-width: 200px;">
+ <nav id="mobile-sidebar" class="lg:hidden fixed top-0 left-0 h-full bg-[#071E4F] z-[9999] transform -translate-x-full transition-transform duration-300 overflow-y-auto shadow-2xl" style="width: 200px; min-width: 200px; max-width: 200px;">
 
         {{-- Top Logo --}}
         <div class="flex justify-center items-center py-6 border-b border-white/20">
