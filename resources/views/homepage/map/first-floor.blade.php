@@ -1,8 +1,6 @@
-{{-- Interactive SVG Map Component --}}
-<div class="w-full h-full relative bg-[#1a1a1a] rounded-xl overflow-hidden">
 
     {{-- SVG Container --}}
-    <div id="svgMapContainer" class="w-full h-full relative">
+
         <svg id="interactiveMap" class="w-full h-full" viewBox="0 0 12669 8282" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
     {{-- Base Map Structure --}}
     <mask id="path-1-inside-1_1269_8984" fill="white">
@@ -533,9 +531,9 @@
         </clipPath>
     </defs>
 </svg>
-    </div>
+  
 
-</div>
+
 
 
 

@@ -194,6 +194,7 @@ html.modal-open #mapModal {
     justify-content: center;
     overflow: hidden;
     position: relative;
+    touch-action: none;
 }
 
 /* Ensure both SVG maps are centered and take full space */
@@ -249,6 +250,76 @@ html.modal-open #mapModal {
         filter: brightness(1.3) drop-shadow(0 0 12px rgba(88, 255, 27, 0.8));
     }
 }
+
+/* ── MAP CONTROLS: always on top, never clipped ─────────────────── */
+/*
+ * FIX: Controls must sit OUTSIDE the overflow:hidden container OR
+ * be positioned fixed. We use fixed positioning for the controls
+ * wrapper so overflow:hidden on the map container never clips them.
+ * Also, touch-action:none on the SVG container swallows touch events
+ * for child elements — we restore pointer/touch events on the controls.
+ */
+
+/* Controls wrapper — fixed so it's never clipped by the map container */
+#toggleFloor,
+#zoomIn,
+#zoomOut,
+#resetView {
+    /* Ensure touch events reach these buttons even though the parent
+       SVG container has touch-action: none */
+    touch-action: manipulation;
+    position: relative;
+    z-index: 9999;
+    /* Minimum tap target size (Apple HIG / Material: 44px) */
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* The controls div wrapper needs to escape the overflow:hidden map container.
+   Add this class to the controls wrapper div in your Blade template:
+   class="map-controls-wrapper ..." */
+.map-controls-wrapper {
+    position: fixed !important;
+    z-index: 9999 !important;
+    touch-action: manipulation !important;
+    pointer-events: auto !important;
+}
+
+/* Floor indicator — also fixed so it's never clipped */
+.map-floor-indicator {
+    position: fixed !important;
+    z-index: 9999 !important;
+    pointer-events: none;
+}
+
+/* ── MOBILE RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Tooltip must never block button taps on mobile */
+    #facilityTooltip {
+        pointer-events: none;
+        max-width: calc(100vw - 2rem);
+        min-width: unset;
+        width: 90vw;
+        left: 1rem !important;
+    }
+
+    /* On mobile, show tap hint instead of click */
+    #facilityTooltip .text-xs.text-gray-500{
+        font-size: 0;
+    }
+    #facilityTooltip .text-xs.text-gray-500::after {
+        content: 'Tap to view details';
+        font-size: 0.75rem;
+    }
+
+    /* Bigger tap targets on small screens */
+    #toggleFloor,
+    #zoomIn,
+    #zoomOut,
+    #resetView {
+        width: 48px !important;
+        height: 48px !important;
+    }
+}
 /* END VICINITY MAP */
-
-

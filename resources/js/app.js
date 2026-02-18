@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Start slideshow
             startDefaultSlideshow();
-        }, 10000);
+        }, 10000); // 5 seconds
     }
 
     function resetInactivityTimer() {
@@ -1040,7 +1040,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Current floor state
     let currentFloor = 1;
 
-    // Facility data for both floors (keeping your existing data array)
+    // Facility data for both floors
     const facilityMapData = [
         // Floor 1 facilities (0-24)
         {
@@ -1194,7 +1194,7 @@ document.addEventListener('DOMContentLoaded', function() {
             image: '/images/facilities-section/new-gym.png'
         },
 
-        // Floor 2 facilities (25-74) - Matching the data-facility attributes
+        // Floor 2 facilities (25-74)
         {
             name: 'CAS Faculty (Room 201)',
             description: 'College of Arts and Sciences faculty workspace with modern amenities.',
@@ -1527,7 +1527,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     ];
 
-    // Pan and Zoom functionality
+    // ── PAN & ZOOM STATE ────────────────────────────────────────────
     let isPanning = false;
     let startPoint = { x: 0, y: 0 };
     let currentTransform = { x: 0, y: 0, scale: 1 };
@@ -1546,82 +1546,62 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Floor switching functionality
+    // ── FLOOR SWITCHING ─────────────────────────────────────────────
     function switchFloor(floor) {
         currentFloor = floor;
 
         if (floor === 1) {
-            // Show 1st floor, hide 2nd floor
             if (firstFloorMap) {
                 firstFloorMap.classList.remove('hidden');
                 firstFloorMap.style.opacity = '1';
             }
-
             if (secondFloorMap) {
                 secondFloorMap.style.opacity = '0';
-                setTimeout(() => {
-                    secondFloorMap.classList.add('hidden');
-                }, 300);
+                setTimeout(() => secondFloorMap.classList.add('hidden'), 300);
             }
-
             if (floorIndicator) floorIndicator.textContent = '1st Floor';
         } else {
-            // Show 2nd floor, hide 1st floor
             if (secondFloorMap) {
                 secondFloorMap.classList.remove('hidden');
-                // Force a reflow to ensure proper rendering
                 void secondFloorMap.offsetHeight;
                 secondFloorMap.style.opacity = '1';
             }
-
             if (firstFloorMap) {
                 firstFloorMap.style.opacity = '0';
-                setTimeout(() => {
-                    firstFloorMap.classList.add('hidden');
-                }, 300);
+                setTimeout(() => firstFloorMap.classList.add('hidden'), 300);
             }
-
             if (floorIndicator) floorIndicator.textContent = '2nd Floor';
         }
 
         // Reset transform when switching floors
         currentTransform = { x: 0, y: 0, scale: 1 };
-
-        // Clear any inline transform styles to let CSS handle centering
-        if (firstFloorMap) {
-            firstFloorMap.style.transform = '';
-        }
-        if (secondFloorMap) {
-            secondFloorMap.style.transform = '';
-        }
-
-        // Ensure the container scroll is reset
+        if (firstFloorMap) firstFloorMap.style.transform = '';
+        if (secondFloorMap) secondFloorMap.style.transform = '';
         if (svgContainer) {
             svgContainer.scrollTop = 0;
             svgContainer.scrollLeft = 0;
         }
 
-        // Re-initialize facility areas for the new floor
         initializeFacilityAreas();
     }
 
-    // Toggle floor button
     if (toggleFloorBtn) {
         toggleFloorBtn.addEventListener('click', () => {
             switchFloor(currentFloor === 1 ? 2 : 1);
         });
     }
 
-    // Mouse pan
+    // ── MOUSE: PAN ──────────────────────────────────────────────────
     if (svgContainer) {
         svgContainer.addEventListener('mousedown', (e) => {
             if (e.target.closest('.facility-area')) return;
+            if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
             isPanning = true;
             startPoint = { x: e.clientX - currentTransform.x, y: e.clientY - currentTransform.y };
             svgContainer.classList.add('panning');
         });
 
-        // Mouse wheel zoom
+        // ── MOUSE: WHEEL ZOOM ───────────────────────────────────────
         svgContainer.addEventListener('wheel', (e) => {
             e.preventDefault();
             const delta = e.deltaY > 0 ? 0.9 : 1.1;
@@ -1637,7 +1617,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 currentTransform.scale = newScale;
                 updateTransform();
             }
-        });
+        }, { passive: false }); // ← must be false for preventDefault to work
     }
 
     document.addEventListener('mousemove', (e) => {
@@ -1653,7 +1633,68 @@ document.addEventListener('DOMContentLoaded', function() {
         if (svgContainer) svgContainer.classList.remove('panning');
     });
 
-    // Zoom controls
+    // ── TOUCH: PAN + PINCH-TO-ZOOM ──────────────────────────────────
+    let lastPinchDistance = null;
+
+    function getTouchDistance(touches) {
+        const dx = touches[0].clientX - touches[1].clientX;
+        const dy = touches[0].clientY - touches[1].clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    if (svgContainer) {
+        svgContainer.addEventListener('touchstart', (e) => {
+            // Let facility areas and control buttons handle their own touches
+            if (e.target.closest('.facility-area')) return;
+            if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
+
+            if (e.touches.length === 1) {
+                isPanning = true;
+                startPoint = {
+                    x: e.touches[0].clientX - currentTransform.x,
+                    y: e.touches[0].clientY - currentTransform.y
+                };
+            } else if (e.touches.length === 2) {
+                isPanning = false;
+                lastPinchDistance = getTouchDistance(e.touches);
+            }
+        }, { passive: true });
+
+        svgContainer.addEventListener('touchmove', (e) => {
+            e.preventDefault(); // stops the page from scrolling while panning the map
+
+            if (e.touches.length === 1 && isPanning) {
+                currentTransform.x = e.touches[0].clientX - startPoint.x;
+                currentTransform.y = e.touches[0].clientY - startPoint.y;
+                updateTransform();
+
+            } else if (e.touches.length === 2 && lastPinchDistance !== null) {
+                const newDist = getTouchDistance(e.touches);
+                const scaleFactor = newDist / lastPinchDistance;
+                const newScale = Math.min(maxScale, Math.max(minScale, currentTransform.scale * scaleFactor));
+
+                // Zoom centered on the midpoint between both fingers
+                const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                const rect = svgContainer.getBoundingClientRect();
+                const x = midX - rect.left;
+                const y = midY - rect.top;
+
+                currentTransform.x = x - (x - currentTransform.x) * (newScale / currentTransform.scale);
+                currentTransform.y = y - (y - currentTransform.y) * (newScale / currentTransform.scale);
+                currentTransform.scale = newScale;
+                lastPinchDistance = newDist;
+                updateTransform();
+            }
+        }, { passive: false }); // ← must be false to allow preventDefault
+
+        svgContainer.addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) lastPinchDistance = null;
+            if (e.touches.length === 0) isPanning = false;
+        }, { passive: true });
+    }
+
+    // ── ZOOM BUTTONS ────────────────────────────────────────────────
     if (zoomInBtn) {
         zoomInBtn.addEventListener('click', () => {
             if (currentTransform.scale < maxScale) {
@@ -1676,10 +1717,7 @@ document.addEventListener('DOMContentLoaded', function() {
         resetViewBtn.addEventListener('click', () => {
             currentTransform = { x: 0, y: 0, scale: 1 };
             const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
-            if (activeMap) {
-                activeMap.style.transform = '';
-            }
-            // Reset scroll position
+            if (activeMap) activeMap.style.transform = '';
             if (svgContainer) {
                 svgContainer.scrollTop = 0;
                 svgContainer.scrollLeft = 0;
@@ -1687,15 +1725,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Search functionality
+    // ── SEARCH ──────────────────────────────────────────────────────
     function handleSearch(searchTerm) {
         searchTerm = searchTerm.toLowerCase().trim();
         const facilityAreas = document.querySelectorAll(`.facility-area[data-floor="${currentFloor}"]`);
 
         if (searchTerm === '') {
             facilityAreas.forEach(area => {
-                area.classList.remove('facility-matched');
-                area.classList.remove('facility-dimmed');
+                area.classList.remove('facility-matched', 'facility-dimmed');
             });
             return;
         }
@@ -1704,8 +1741,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const facilityIndex = parseInt(area.getAttribute('data-facility'));
             const facilityData = facilityMapData[facilityIndex];
 
-            area.classList.remove('facility-matched');
-            area.classList.remove('facility-dimmed');
+            area.classList.remove('facility-matched', 'facility-dimmed');
 
             if (!facilityData) {
                 area.classList.add('facility-dimmed');
@@ -1713,7 +1749,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             const searchableText = `${facilityData.name} ${facilityData.description} ${facilityData.location}`.toLowerCase();
-
             if (searchableText.includes(searchTerm)) {
                 area.classList.add('facility-matched');
             } else {
@@ -1722,20 +1757,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Attach search to both inputs
     if (facilitySearch) {
-        facilitySearch.addEventListener('input', function(e) {
-            handleSearch(e.target.value);
-        });
+        facilitySearch.addEventListener('input', (e) => handleSearch(e.target.value));
     }
-
     if (mapSearch) {
-        mapSearch.addEventListener('input', function(e) {
-            handleSearch(e.target.value);
-        });
+        mapSearch.addEventListener('input', (e) => handleSearch(e.target.value));
     }
 
-    // Initialize facility areas (tooltips and clicks)
+    // ── FACILITY AREAS: TOOLTIPS + CLICKS ───────────────────────────
     function initializeFacilityAreas() {
         const facilityAreas = document.querySelectorAll(`.facility-area[data-floor="${currentFloor}"]`);
 
@@ -1754,7 +1783,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (!facilityData || !tooltip) return;
 
-            area.addEventListener('mouseenter', (e) => {
+            // Helper to populate tooltip content
+            function showTooltip() {
                 const tooltipTitle = document.getElementById('tooltipTitle');
                 const tooltipImage = document.getElementById('tooltipImage');
                 const tooltipDescription = document.getElementById('tooltipDescription');
@@ -1769,22 +1799,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (tooltipLocation) tooltipLocation.textContent = facilityData.location;
 
                 tooltip.classList.remove('hidden');
-            });
+            }
+
+            // ── MOUSE EVENTS ──
+            area.addEventListener('mouseenter', showTooltip);
 
             area.addEventListener('mousemove', (e) => {
                 const tooltipRect = tooltip.getBoundingClientRect();
                 let left = e.clientX + 20;
                 let top = e.clientY - tooltipRect.height / 2;
 
-                if (left + tooltipRect.width > window.innerWidth) {
-                    left = e.clientX - tooltipRect.width - 20;
-                }
-                if (top < 0) {
-                    top = 10;
-                }
-                if (top + tooltipRect.height > window.innerHeight) {
-                    top = window.innerHeight - tooltipRect.height - 10;
-                }
+                if (left + tooltipRect.width > window.innerWidth) left = e.clientX - tooltipRect.width - 20;
+                if (top < 0) top = 10;
+                if (top + tooltipRect.height > window.innerHeight) top = window.innerHeight - tooltipRect.height - 10;
 
                 tooltip.style.left = `${left}px`;
                 tooltip.style.top = `${top}px`;
@@ -1794,6 +1821,36 @@ document.addEventListener('DOMContentLoaded', function() {
                 tooltip.classList.add('hidden');
             });
 
+            // ── TOUCH EVENTS ──
+            let touchTooltipTimer = null;
+
+            area.addEventListener('touchstart', (e) => {
+                e.stopPropagation(); // prevent map pan from firing
+
+                showTooltip();
+
+                // Position tooltip above the tapped element
+                const rect = area.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                let left = Math.max(8, Math.min(rect.left, window.innerWidth - tooltipRect.width - 8));
+                let top = rect.top - tooltipRect.height - 10;
+                if (top < 8) top = rect.bottom + 10; // flip below if not enough room above
+
+                tooltip.style.left = `${left}px`;
+                tooltip.style.top = `${top}px`;
+
+                // Auto-hide after 2 seconds
+                clearTimeout(touchTooltipTimer);
+                touchTooltipTimer = setTimeout(() => tooltip.classList.add('hidden'), 2000);
+            }, { passive: true });
+
+            area.addEventListener('touchend', () => {
+                // Short delay so the tooltip is visible before the click fires
+                clearTimeout(touchTooltipTimer);
+                touchTooltipTimer = setTimeout(() => tooltip.classList.add('hidden'), 1500);
+            }, { passive: true });
+
+            // ── CLICK (works on both desktop and mobile) ──
             area.addEventListener('click', () => {
                 if (window.changeFacility) {
                     window.changeFacility(facilityIndex);

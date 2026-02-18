@@ -1,4 +1,10 @@
-<svg id="secondFloorMap" class="w-full h-full hidden" style="opacity: 0; transition: opacity 0.3s ease;" viewBox="0 0 13127 7113" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+<svg id="secondFloorMap"
+     class="hidden"
+     style="opacity: 0; transition: opacity 0.3s ease;"
+     viewBox="0 0 13127 7113"
+     fill="none"
+     xmlns="http://www.w3.org/2000/svg"
+     preserveAspectRatio="xMidYMid meet">
 <rect width="13127" height="7113" fill="#A8A8A8"/>
 <rect x="11608" y="6572" width="1389" height="315" fill="#6B6B6B"/>
 <g class="facility-area facility-fill" data-facility="2" data-floor="1" style="cursor: pointer;">

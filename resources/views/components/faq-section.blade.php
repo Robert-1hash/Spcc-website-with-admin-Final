@@ -45,7 +45,7 @@
                         </p>
                     @endif
                         <a
-                        href="{{ $helpLink }}"
+                        href="{{ route('contactSPCC') }}"
                         class="inline-block bg-white border-2 border-gray-900 text-gray-900 font-semibold text-sm py-2.5 px-10 rounded-lg hover:bg-gray-900 hover:text-white transition-colors"
                     >
                         {{ $helpButtonText }}
