@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Start slideshow
             startDefaultSlideshow();
-        }, 5000); // 5 seconds
+        }, 10000);
     }
 
     function resetInactivityTimer() {
@@ -488,14 +488,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // Helper function to handle touch vs click events
     function addTouchClickListener(element, handler) {
         let touchHandled = false;
-        
+
         element.addEventListener('touchend', function(e) {
             e.preventDefault();
             touchHandled = true;
             handler.call(this, e);
             setTimeout(() => { touchHandled = false; }, 300);
         });
-        
+
         element.addEventListener('click', function(e) {
             if (touchHandled) return;
             e.preventDefault();

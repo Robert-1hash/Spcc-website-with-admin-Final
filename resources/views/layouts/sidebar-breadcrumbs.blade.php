@@ -6,7 +6,7 @@
     <title>@yield('title', 'Page')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
+
     <style>
         /* Force mobile layout on small screens */
         @media (max-width: 767px) {
@@ -17,7 +17,7 @@
                 display: none !important;
             }
         }
-        
+
         /* Prevent horizontal scroll */
         body, html {
             overflow-x: hidden;
@@ -29,51 +29,56 @@
 <body class="bg-gray-100 flex flex-col h-screen overflow-hidden">
 
     {{-- Sticky Navbar --}}
-    <div class="sticky top-0 z-50 flex-shrink-0">
+    <div class="flex-shrink-0 z-50">
         @include('components.navbar')
     </div>
 
     {{-- Sticky Breadcrumbs --}}
-    <div class="sticky top-[64px] z-40 bg-[#E2E2E2] border-b px-4 md:px-6 lg:px-8 py-2 flex-shrink-0">
+    <div class="flex-shrink-0 z-40 bg-[#E2E2E2] border-b px-4 md:px-6 lg:px-8 py-2">
         <nav class="text-xs text-gray-600 flex items-center space-x-1 overflow-x-auto whitespace-nowrap">
             @yield('breadcrumbs')
         </nav>
     </div>
 
-    {{-- Main Layout --}}
-    <div class="flex flex-1 min-h-0 overflow-hidden">
+    {{-- Outer scroll container: everything below navbar+breadcrumbs scrolls together --}}
+    <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col">
 
-        {{-- Left Spacer - Desktop Only --}}
-        <div class="desktop-spacer hidden lg:block w-12 xl:w-24 border-r border-black bg-white flex-shrink-0"></div>
+        {{-- Middle row: spacers + sidebar + content --}}
+        <div class="flex flex-1">
 
-        {{-- Desktop Sidebar - HIDDEN ON MOBILE (below 768px) --}}
-        <aside class="desktop-sidebar hidden md:block w-[180px] lg:w-[200px] bg-[#E2E2E2] border-r border-black flex-shrink-0 overflow-y-auto z-30">
-            @include('components.sidebaracademics.sidebar')
-        </aside>
+            {{-- Left Spacer - Desktop Only --}}
+            <div class="desktop-spacer hidden lg:block w-12 xl:w-24 border-r border-black bg-white flex-shrink-0"></div>
 
-        {{-- Content Area - Full Width on Mobile --}}
-        <div class="flex-1 flex flex-col min-w-0 w-full overflow-y-auto overflow-x-hidden">
-            <main class="flex-1 w-full px-4 sm:px-6 md:px-8 py-4 md:py-6">
-                <div class="w-full max-w-full">
-                    @yield('content')
-                </div>
-            </main>
+            {{-- Desktop Sidebar - sticky within the scroll container --}}
+            <aside class="desktop-sidebar hidden md:block w-[180px] lg:w-[200px] bg-[#E2E2E2] flex-shrink-0 self-start sticky top-0 z-30">
+                @include('components.sidebaracademics.sidebar')
+            </aside>
 
-            {{-- Footer --}}
-            <div class="mt-auto w-full">
-                @include('components.footer')
+            {{-- Content Area --}}
+            <div class="flex-1 min-w-0 w-full">
+                <main class="w-full px-4 sm:px-6 md:px-8 py-4 md:py-6 border-l border-black">
+                    <div class="w-full max-w-full">
+                        @yield('content')
+                    </div>
+                </main>
             </div>
+
+            {{-- Right Spacer - Desktop Only --}}
+            <div class="desktop-spacer hidden lg:block w-12 xl:w-24 border-l border-black bg-white flex-shrink-0"></div>
+
         </div>
 
-        {{-- Right Spacer - Desktop Only --}}
-        <div class="desktop-spacer hidden lg:block w-12 xl:w-24 border-l border-black bg-white flex-shrink-0"></div>
+        {{-- Footer - full width, spans sidebar + content --}}
+        <div class="w-full flex-shrink-0">
+            @include('components.footer')
+        </div>
 
     </div>
 
     {{-- Mobile Menu Button - ONLY VISIBLE ON MOBILE --}}
-    <button 
-        onclick="openMobileSidebar()" 
-        id="mobile-menu-btn" 
+    <button
+        onclick="openMobileSidebar()"
+        id="mobile-menu-btn"
         type="button"
         class="md:hidden fixed bottom-4 right-4 bg-blue-600 text-white p-4 rounded-full shadow-2xl hover:bg-blue-700 active:bg-blue-800 transition-all active:scale-90 z-[9999]"
         aria-label="Open menu"
@@ -84,23 +89,23 @@
     </button>
 
     {{-- Mobile Sidebar Overlay --}}
-    <div 
-        id="mobile-sidebar-backdrop" 
+    <div
+        id="mobile-sidebar-backdrop"
         class="md:hidden fixed inset-0 bg-black bg-opacity-50 z-[9998] hidden"
         onclick="closeMobileSidebar()"
     ></div>
 
     {{-- Mobile Sidebar Panel --}}
-    <div 
-        id="mobile-sidebar-panel" 
+    <div
+        id="mobile-sidebar-panel"
         class="md:hidden fixed left-0 top-0 bottom-0 w-64 sm:w-72 max-w-[85vw] bg-[#E2E2E2] shadow-2xl z-[9999] transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto"
     >
         <div class="p-4">
             {{-- Close Button --}}
             <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-400">
                 <h2 class="text-lg font-bold text-gray-800">Menu</h2>
-                <button 
-                    onclick="closeMobileSidebar()" 
+                <button
+                    onclick="closeMobileSidebar()"
                     type="button"
                     class="text-gray-600 hover:text-gray-900 p-2 hover:bg-gray-300 rounded-lg transition"
                     aria-label="Close menu"
@@ -128,17 +133,17 @@
                     <span class="text-sm font-medium text-white">Basic Education</span>
                 </div>
 
-                <a href="{{ route('preschool') }}" 
+                <a href="{{ route('preschool') }}"
                    class="block px-4 py-2 text-sm text-gray-800 border-b border-black transition {{ request()->routeIs('preschool') ? 'bg-[#B5B3B3] font-bold' : 'bg-[#F4F4F4] hover:bg-gray-200 active:bg-gray-300' }}">
                     Pre-school
                 </a>
 
-                <a href="{{ route('elementary') }}" 
+                <a href="{{ route('elementary') }}"
                    class="block px-4 py-2 text-sm text-gray-800 border-b border-black transition {{ request()->routeIs('elementary') ? 'bg-[#B5B3B3] font-bold' : 'bg-[#F4F4F4] hover:bg-gray-200 active:bg-gray-300' }}">
                     Elementary
                 </a>
 
-                <a href="{{ route('highschool') }}" 
+                <a href="{{ route('highschool') }}"
                    class="block px-4 py-2 text-sm text-gray-800 border-b border-black transition {{ request()->routeIs('highschool') ? 'bg-[#B5B3B3] font-bold' : 'bg-[#F4F4F4] hover:bg-gray-200 active:bg-gray-300' }}">
                     Junior High School
                 </a>
@@ -196,7 +201,7 @@
                 console.log('Opening mobile sidebar');
                 const backdrop = document.getElementById('mobile-sidebar-backdrop');
                 const panel = document.getElementById('mobile-sidebar-panel');
-                
+
                 if (backdrop && panel) {
                     backdrop.classList.remove('hidden');
                     setTimeout(() => {
@@ -212,7 +217,7 @@
                 console.log('Closing mobile sidebar');
                 const backdrop = document.getElementById('mobile-sidebar-backdrop');
                 const panel = document.getElementById('mobile-sidebar-panel');
-                
+
                 if (panel) {
                     panel.classList.add('-translate-x-full');
                     setTimeout(() => {
@@ -229,13 +234,13 @@
                     event.preventDefault();
                     event.stopPropagation();
                 }
-                
+
                 const menu = document.getElementById('mobile-shs-menu');
                 const arrow = document.getElementById('mobile-shs-arrow');
-                
+
                 if (menu && arrow) {
                     const isHidden = menu.classList.contains('hidden');
-                    
+
                     if (isHidden) {
                         menu.classList.remove('hidden');
                         menu.classList.add('block');

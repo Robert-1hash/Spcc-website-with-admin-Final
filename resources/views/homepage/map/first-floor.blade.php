@@ -27,20 +27,20 @@
         <rect x="2951.81" y="3931.76" width="648.904" height="1421.94" fill="#D9D9D9"/>
 
         <!-- Facility 102 -->
-<g class="facility-area facility-fill" data-facility="8" data-floor="1" style="cursor: pointer;">
-    <rect x="1160.05" y="2311.54" width="937.571" height="992.187" fill="#001E5B"/>
-    <rect x="1160.05" y="2311.54" width="937.571" height="992.187" stroke="black" stroke-width="9.10263"/>
-    <text x="1648.8355" y="2807.6335" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="400" fill="white">102</text>
-    <text x="1648.8355" y="2948.5375" text-anchor="middle" font-size="48px" font-weight="400" fill="white">Accounting's Office</text>
-</g>
-
-<g class="facility-area facility-fill" data-facility="3" data-floor="1" style="cursor: pointer;">
-    <!-- Facility 115 -->
-    <g>
-        <rect x="4088.67" y="1335.66" width="531.998" height="774.735" fill="white"/>
-        <rect x="4088.67" y="1335.66" width="531.998" height="774.735" stroke="black" stroke-width="9.10263"/>
-        <text x="4354.669" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">115</text>
+    <g class="facility-area facility-fill" data-facility="8" data-floor="1" style="cursor: pointer;">
+        <rect x="1160.05" y="2311.54" width="937.571" height="992.187" fill="#001E5B"/>
+        <rect x="1160.05" y="2311.54" width="937.571" height="992.187" stroke="black" stroke-width="9.10263"/>
+        <text x="1648.8355" y="2807.6335" text-anchor="middle" dominant-baseline="middle" font-size="180px" font-weight="400" fill="white">102</text>
+        <text x="1648.8355" y="2948.5375" text-anchor="middle" font-size="48px" font-weight="400" fill="white">Accounting's Office</text>
     </g>
+
+    <g class="facility-area facility-fill" data-facility="3" data-floor="1" style="cursor: pointer;">
+        <!-- Facility 115 -->
+        <g>
+            <rect x="4088.67" y="1335.66" width="531.998" height="774.735" fill="white"/>
+            <rect x="4088.67" y="1335.66" width="531.998" height="774.735" stroke="black" stroke-width="9.10263"/>
+            <text x="4354.669" y="1723.0275" text-anchor="middle" dominant-baseline="middle" font-size="150px" font-weight="500" fill="black">115</text>
+        </g>
 
     <!-- Facility 116 -->
     <g>

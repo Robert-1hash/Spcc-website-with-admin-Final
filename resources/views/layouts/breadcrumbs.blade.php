@@ -2,28 +2,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>@yield('title', 'Page')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        /* Prevent horizontal scroll */
+        body, html {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+    </style>
 </head>
-<body class="bg-gray-100">
+<body class="bg-gray-100 flex flex-col h-screen overflow-hidden">
 
-    @include('components.navbar')
+    {{-- Sticky Navbar --}}
+    <div class="flex-shrink-0 z-50">
+        @include('components.navbar')
+    </div>
 
-    <!-- Breadcrumbs -->
-    <div class="bg-[#E2E2E2] border-b px-4 sm:px-8 md:px-12 lg:px-24 py-2 sticky top-0 z-40">
-        <nav class="text-xs text-gray-600 flex items-center space-x-1 flex-wrap">
+    {{-- Sticky Breadcrumbs --}}
+    <div class="flex-shrink-0 z-40 bg-[#E2E2E2] border-b px-4 sm:px-8 md:px-12 lg:px-24 py-2">
+        <nav class="text-xs text-gray-600 flex items-center space-x-1 overflow-x-auto whitespace-nowrap">
             @yield('breadcrumbs')
         </nav>
     </div>
 
-    <!-- Page Content -->
-    <main class="px-0 sm:px-8 md:px-12 lg:px-24 bg-gray-300">
-        @yield('content')
-    </main>
+    {{-- Scrollable area below navbar + breadcrumbs --}}
+    <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col">
 
-    @include('components.footer')
+        {{-- Page Content --}}
+        <main class="flex-1 px-0 sm:px-8 md:px-12 lg:px-24 bg-gray-300">
+            @yield('content')
+        </main>
+
+        @include('components.footer')
+
+    </div>
 
 </body>
 </html>
