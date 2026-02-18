@@ -1,6 +1,6 @@
 @extends('layouts.breadcrumbs')
 
-@section('title', 'Enrollment Procedure')
+@section('title', 'Enrollment Requirements')
 
 @section('breadcrumbs')
 <a href="/" class="hover:text-blue-600">🏠 Home</a>
@@ -14,231 +14,396 @@
 
 {{-- Header Section with Tabs --}}
 <div class="bg-gradient-to-b from-[#0a1628] to-[#1a2d4a] text-white">
-<x-sub-page-header title="REQUIREMENTS" />
-    
+    <x-sub-page-header title="REQUIREMENTS" />
+
     {{-- Tab Navigation --}}
-    <div class="bg-gray-400">
+    <div class="bg-white">
         <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-5 gap-px">
-                <a href="#" class="bg-gray-400 hover:bg-gray-300 text-gray-800 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200">
+            <div class="flex">
+                <button onclick="switchTab('nursery')" id="tab-nursery"
+                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-semibold transition-colors duration-200 border-r border-black-300" style="color:#1a2d4a; border-bottom: 3px solid #EFB402; background-color: #ffffff;">
                     Nursery & Kindergarten
-                </a>
-                <a href="#" class="bg-gray-400 hover:bg-gray-300 text-gray-800 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200">
+                </button>
+                <button onclick="switchTab('gradeschool')" id="tab-gradeschool"
+                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200 border-r border-black-300" style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
                     Grade School
-                </a>
-                <a href="#" class="bg-gray-400 hover:bg-gray-300 text-gray-800 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200">
+                </button>
+                <button onclick="switchTab('jhs')" id="tab-jhs"
+                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200 border-r border-black-300" style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
                     Junior High School
-                </a>
-                <a href="#" class="bg-gray-400 hover:bg-gray-300 text-gray-800 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200">
+                </button>
+                <button onclick="switchTab('shs')" id="tab-shs"
+                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200 border-r border-black-300" style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
                     Senior High School
-                </a>
-                <a href="#" class="bg-gray-400 hover:bg-gray-300 text-gray-800 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200">
+                </button>
+                <button onclick="switchTab('college')" id="tab-college"
+                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200" style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
                     College
-                </a>
+                </button>
             </div>
         </div>
     </div>
 </div>
 
-{{-- Hero Section with Students Image and FAQ Combined --}}
+{{-- Dynamic Content Area --}}
 <div class="bg-white">
-    {{-- Hero Section --}}
-    <div class="border-b-2 border-black-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center pt-10">
-                {{-- Left Column - Title --}}
-                <div class="fade-in-up">
-                    <h2 class="font-poppins text-base sm:text-xl lg:text-2xl font-bold text-gray-900 ">
-                        Enrollment Requirements
-                    </h2>
-                    <div class="space-y-2 text-gray-700">
-                        <p class="font-poppins text-sm sm:text-base">1. PSA Birth Certificate</p>
+    {{-- ===== NURSERY & KINDERGARTEN ===== --}}
+    <div id="content-nursery" class="tab-content">
+<div class="relative border-b-2 border-black-300 overflow-hidden" style="border-top-color: #1a2d4a; min-height: 320px;">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="fade-in-up">
+                        <div class="rounded-2xl p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                            <h2 class="font-poppins text-lg lg:text-xl font-bold text-gray-900 mb-3">
+                                Enrollment Requirements
+                            </h2>
+                            <div class="space-y-1 text-gray-800 text-sm">
+                                <p>1.  PSA Birth Certificate</p>
+                            </div>
+                        </div>
                     </div>
+<div class="fade-in-up flex justify-center items-end relative" style="animation-delay: 0.1s">
+    <img src="/images/requirements/nursery.png" 
+         class="w-full object-contain object-bottom"
+         style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+</div>
                 </div>
-                
-                {{-- Right Column - Students Image --}}
-                <div class="fade-in-up" style="animation-delay: 0.1s">
-                    <img src="/images/nursery.png" alt="Happy Students" class="w-full h-auto rounded-lg shadow-lg">
+            </div>
+        </div>
+        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
+            <div class="faq-container px-4 sm:px-6">
+                <div class="max-w-7xl mx-auto">
+                    @php
+                    $nurseryFaqs = [
+                        ['title' => 'What is the age requirement for Nursery?', 'answer' => 'Children must be at least 3 years old by June of the school year they are enrolling in.'],
+                        ['title' => 'What is the age requirement for Kindergarten?', 'answer' => 'Children must be at least 5 years old by June of the school year they are enrolling in.'],
+                        ['title' => 'Do I need to submit original documents?', 'answer' => 'Yes, original documents are required for verification. Photocopies will be kept on file.'],
+                        ['title' => 'When is the enrollment period?', 'answer' => 'Enrollment typically runs from March to June. Check our announcements for exact dates.'],
+                        ['title' => 'Can I enroll online?', 'answer' => 'Yes! Register through our online portal then submit physical documents to the registrar.'],
+                    ];
+                    @endphp
+                    <x-faq-section :questions="$nurseryFaqs" helpLink="/contact" helpButtonText="Apply now">
+                        Find answers to common questions about enrolling your child in our Nursery and Kindergarten program.
+                    </x-faq-section>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- FAQ Section - Same div, direct continuation --}}
-    <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
-        <div class="faq-container px-4 sm:px-6">
-            <div class="max-w-7xl mx-auto">
-                @php
-                $enrollmentFaqs = [
-                    [
-                        'title' => 'What documents do I need for enrollment?',
-                        'answer' => 'You need a filled-up application form, report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'
-                    ],
-                    [
-                        'title' => 'When is the enrollment period?',
-                        'answer' => 'Enrollment period typically runs from March to June for the upcoming school year. Please check our announcements for specific dates.'
-                    ],
-                    [
-                        'title' => 'Can I enroll online?',
-                        'answer' => 'Yes! You can register online through our enrollment portal. After registration, you will need to submit the required documents.'
-                    ],
-                    [
-                        'title' => 'What are the payment options?',
-                        'answer' => 'We accept cash, check, and online payments. Installment plans are also available for qualified students.'
-                    ],
-                    [
-                        'title' => 'How do I know if I am accepted?',
-                        'answer' => 'You will receive an email confirmation and acceptance letter within 3-5 business days after submitting your complete requirements.'
-                    ]
-                ];
-                @endphp
+    {{-- ===== GRADE SCHOOL ===== --}}
+    <div id="content-gradeschool" class="tab-content hidden">
+<div class="relative border-b-2 border-black-300 overflow-hidden" style="border-top-color: #1a2d4a; min-height: 320px;">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="fade-in-up">
+                        <div class="rounded-2xl p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                            <h2 class="font-poppins text-lg lg:text-xl font-bold text-gray-900 mb-3">
+                                Enrollment Requirements
+                            </h2>
+                            <div class="space-y-1 text-gray-800 text-sm">
+                                <p>1. Accomplished Registration Form</p>
+                                <p>2. PSA Birth Certificate</p>
+                                <p>3. LRN (Incoming Grade School Student)</p>
+                                <p>4. Original Report Card (4th Quarter Grades)</p>
+                                <p>5. Form-137 (Grade School Transferees)</p>
+                                <p>6. Good Moral Certificate</p>
+                                <p>7. 2x2 Picture (Soft Copy and Hard Copy)</p>
+                                <p>8. 1x1 Picture (Hard Copy) for school forms</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="fade-in-up flex justify-center items-end relative" style="animation-delay: 0.1s">
+    <img src="/images/requirements/gradeschool.png" 
+         class="w-full object-contain object-bottom"
+         style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+</div>
+                </div>
+            </div>
+        </div>
+        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
+            <div class="faq-container px-4 sm:px-6">
+                <div class="max-w-7xl mx-auto">
+                    @php
+                    $gradeschoolFaqs = [
+                        ['title' => 'What documents do I need for Grade School enrollment?', 'answer' => 'You need a report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'],
+                        ['title' => 'Is a placement test required?', 'answer' => 'Incoming Grade 1 students may be required to take a readiness exam. Transferees may need to take an assessment.'],
+                        ['title' => 'How do I transfer from another school?', 'answer' => 'Transferees must submit a Form 137 (Permanent Record) and Form 138 (Report Card) from their previous school along with a transfer credential.'],
+                        ['title' => 'What are the payment options?', 'answer' => 'We accept cash, check, and online payments. Installment plans are available for qualified students.'],
+                        ['title' => 'How will I know if my child is accepted?', 'answer' => 'You will receive an email confirmation within 3-5 business days after submitting complete requirements.'],
+                    ];
+                    @endphp
+                    <x-faq-section :questions="$gradeschoolFaqs" helpLink="/contact" helpButtonText="Apply now">
+                        Find answers to common questions about enrolling in our Grade School program.
+                    </x-faq-section>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Apply now">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                </x-faq-section>
+    {{-- ===== JUNIOR HIGH SCHOOL ===== --}}
+    <div id="content-jhs" class="tab-content hidden">
+<div class="relative border-b-2 border-black-300 overflow-hidden" style="border-top-color: #1a2d4a; min-height: 320px;">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="fade-in-up">
+                        <div class="rounded-2xl p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                            <h2 class="font-poppins text-lg lg:text-xl font-bold text-gray-900 mb-3">
+                                Enrollment Requirements
+                            </h2>
+                            <div class="space-y-1 text-gray-800 text-sm">
+                                <p>1. Accomplished Registration Form</p>
+                                <p>2. PSA Birth Certificate</p>
+                                <p>3. Certificate of Completion (Incoming Grade 7)</p>
+                                <p>4. Original Report Card (4th Quarter Grades)</p>
+                                <p>5. Form-137</p>
+                                <p>6. Certificate of Good Moral Character (Transferees)</p>
+                                <p>7. ESC Certificate (for transferees with ESC from their previous school)</p>
+                                <p>8. Updated Medical Certificate</p>
+                                <p>9. 2x2 Picture (Soft Copy and Hard Copy)</p>
+                                <p>10. 1x1 Picture (Hard Copy) for school forms</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="fade-in-up flex justify-center items-end relative" style="animation-delay: 0.1s">
+    <img src="/images/requirements/jhs.png" 
+         class="w-full object-contain object-bottom"
+         style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+</div>
+                </div>
+            </div>
+        </div>
+        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
+            <div class="faq-container px-4 sm:px-6">
+                <div class="max-w-7xl mx-auto">
+                    @php
+                    $jhsFaqs = [
+                        ['title' => 'What are the requirements for Grade 7 enrollment?', 'answer' => 'Incoming Grade 7 students need Form 138 with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, medical certificate, and a long brown envelope.'],
+                        ['title' => 'Is there an entrance exam for JHS?', 'answer' => 'Yes, incoming Grade 7 students and transferees are required to take an entrance examination. Please coordinate with the registrar for the schedule.'],
+                        ['title' => 'What is the LRN and where do I get it?', 'answer' => 'LRN stands for Learner Reference Number. It is found on your child\'s report card or you may request it from your child\'s previous school.'],
+                        ['title' => 'Are there scholarship opportunities?', 'answer' => 'Yes, the school offers academic and need-based scholarships. Please inquire at the scholarship office for more details.'],
+                        ['title' => 'What happens if I submit incomplete requirements?', 'answer' => 'Enrollment will be considered conditional. You must complete all requirements within the given grace period or enrollment may be forfeited.'],
+                    ];
+                    @endphp
+                    <x-faq-section :questions="$jhsFaqs" helpLink="/contact" helpButtonText="Apply now">
+                        Find answers to common questions about enrolling in our Junior High School program.
+                    </x-faq-section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- ===== SENIOR HIGH SCHOOL ===== --}}
+    <div id="content-shs" class="tab-content hidden">
+<div class="relative border-b-2 border-black-300 overflow-hidden" style="border-top-color: #1a2d4a; min-height: 320px;">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="fade-in-up">
+                        <div class="rounded-2xl p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                            <h2 class="font-poppins text-lg lg:text-xl font-bold text-gray-900 mb-3">
+                                Enrollment Requirements
+                            </h2>
+                            <div class="space-y-1 text-gray-800 text-sm">
+                                <p>1. Accomplished Registration Form</p>
+                                <p>2. PSA Birth Certificate</p>
+                                <p>3. Certificate of Completion (Incoming Grade 11)</p>
+                                <p>4. Original Report Card (4th Quarter Grades)</p>
+                                <p>5. Form-137</p>
+                                <p>6. Certificate of Good Moral Character</p>
+                                <p>7. ESC Certificate (for transferees with ESC from their previous school)</p>
+                                <p>8. Updated Medical Certificate</p>
+                                <p>9. 2x2 Picture (Soft Copy and Hard Copy)</p>
+                                <p>10. 1x1 Picture (Hard Copy) for school forms</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="fade-in-up flex justify-center items-end relative" style="animation-delay: 0.1s">
+    <img src="/images/requirements/shs.png" 
+         class="w-full object-contain object-bottom"
+         style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+</div>
+                </div>
+            </div>
+        </div>
+        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
+            <div class="faq-container px-4 sm:px-6">
+                <div class="max-w-7xl mx-auto">
+                    @php
+                    $shsFaqs = [
+                        ['title' => 'What strands are available in Senior High School?', 'answer' => 'We offer STEM, ABM, HUMSS, and TVL strands. Please consult the guidance office for strand recommendations.'],
+                        ['title' => 'Is there an entrance exam for SHS?', 'answer' => 'Yes, all incoming Grade 11 students must take an entrance examination. The strand placement may depend on the results.'],
+                        ['title' => 'Can I change strands after enrollment?', 'answer' => 'Strand changes are allowed only before the first week of classes, subject to slot availability and guidance counselor approval.'],
+                        ['title' => 'Are there voucher programs available?', 'answer' => 'Yes, the school accepts the DepEd SHS Voucher Program for qualified students. Please inquire at the finance office for details.'],
+                        ['title' => 'What are the payment options?', 'answer' => 'We accept cash, check, and online payments. Installment plans and scholarship grants may also be available.'],
+                    ];
+                    @endphp
+                    <x-faq-section :questions="$shsFaqs" helpLink="/contact" helpButtonText="Apply now">
+                        Find answers to common questions about enrolling in our Senior High School program.
+                    </x-faq-section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- ===== COLLEGE ===== --}}
+    <div id="content-college" class="tab-content hidden">
+<div class="relative border-b-2 border-black-300 overflow-hidden" style="border-top-color: #1a2d4a; min-height: 320px;">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="fade-in-up">
+                        <div class="rounded-2xl p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                            <h2 class="font-poppins text-lg lg:text-xl font-bold text-gray-900 mb-3">
+                                Enrollment Requirements
+                            </h2>
+                            <div class="space-y-1 text-gray-800 text-sm">
+                                <p class="font-semibold text-gray-900">New Student Requirements</p>
+                                <p>1. Card</p>
+                                <p>2. Form-137</p>
+                                <p>3. PSA Birth Certificate</p>
+                                <p>4. Certificate of Good Moral Character</p>
+                                <p>5. Picture (2x2 and 1x1 Soft and Hard Copies)</p>
+                            </div>
+                            <div class="mt-4 space-y-1 text-gray-800 text-sm">
+                                <p class="font-semibold text-gray-900">Requirements for Transferee:</p>
+                                <p>1. Transfer Credential</p>
+                                <p>2. Honorable Dismissal</p>
+                                <p>3. PSA Birth Certificate</p>
+                                <p>4. Certification of grades or Transcript of Records</p>
+                                <p>5. Interview</p>
+                                <p>6. Picture (2x2 and 1x1 Soft and Hard Copies)</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="fade-in-up flex justify-center items-end relative" style="animation-delay: 0.1s">
+    <img src="/images/requirements/college.png" 
+         class="w-full object-contain object-bottom"
+         style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+</div>
+                </div>
+            </div>
+        </div>
+        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
+            <div class="faq-container px-4 sm:px-6">
+                <div class="max-w-7xl mx-auto">
+                    @php
+                    $collegeFaqs = [
+                        ['title' => 'What courses are available?', 'answer' => 'We offer programs in Business, Education, Engineering, Nursing, and Information Technology among others. Visit our programs page for the full list.'],
+                        ['title' => 'Is there an entrance exam for College?', 'answer' => 'Yes, all freshmen applicants must take the College Entrance Examination (CEE). Schedule your exam at the admissions office.'],
+                        ['title' => 'How do I apply as a transferee?', 'answer' => 'Transferees must submit a Transcript of Records, Honorable Dismissal, and other required documents. A qualifying examination may also be required.'],
+                        ['title' => 'Are there scholarship programs available?', 'answer' => 'Yes, we offer academic, athletic, and need-based scholarships. CHED and UNIFAST programs are also accepted. Inquire at the scholarship office.'],
+                        ['title' => 'When is the application deadline?', 'answer' => 'Application deadlines vary per semester. Please check our website or contact the admissions office for the most current schedule.'],
+                    ];
+                    @endphp
+                    <x-faq-section :questions="$collegeFaqs" helpLink="/contact" helpButtonText="Apply now">
+                        Find answers to common questions about enrolling in our College programs.
+                    </x-faq-section>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <style>
+.tab-content { display: block; }
+.tab-content.hidden { display: none; }
+
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-    opacity: 0;
-}
 
-/* Smooth transitions for all interactive elements */
 * {
-    transition-property: transform, box-shadow;
+    transition-property: transform, box-shadow, background-color, opacity;
     transition-duration: 0.2s;
     transition-timing-function: ease-in-out;
 }
 </style>
 
 <script>
-(function() {
+(function () {
     'use strict';
 
-    function initFAQ() {
-        const faqItems = document.querySelectorAll('.faq-item');
+    window.switchTab = function (tab) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        const panel = document.getElementById('content-' + tab);
+        if (panel) {
+            panel.classList.remove('hidden');
+        }
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.style.backgroundColor = '#BABABA';
+            btn.style.color = '#000000  ';
+            btn.style.borderBottom = '3px solid transparent';
+            btn.style.fontWeight = '400';
+        });
+        const activeBtn = document.getElementById('tab-' + tab);
+        if (activeBtn) {
+            activeBtn.style.backgroundColor = '#ffffff';
+            activeBtn.style.color = '#1a2d4a';
+            activeBtn.style.borderBottom = '3px solid #EFB402';
+            activeBtn.style.fontWeight = '700';
+        }
+        initFAQ(panel);
+    };
 
-        console.log('FAQ Script loaded. Found ' + faqItems.length + ' items');
-
+    function initFAQ(container) {
+        const scope = container || document;
+        const faqItems = scope.querySelectorAll('.faq-item');
         faqItems.forEach((item, index) => {
-            const toggle = item.querySelector('.faq-toggle');
+            if (item.dataset.faqBound) return;
+            item.dataset.faqBound = '1';
+            const toggle  = item.querySelector('.faq-toggle');
             const content = item.querySelector('.faq-content');
-            const icon = item.querySelector('.faq-icon');
-
+            const icon    = item.querySelector('.faq-icon');
             if (!toggle || !content || !icon) return;
-
-            // Add smooth height transition
-            content.style.transition = 'all 0.3s ease-in-out';
-            icon.style.transition = 'transform 0.3s ease-in-out';
-
-            // Click to toggle
-            toggle.addEventListener('click', function(e) {
+            content.style.transition = 'opacity 0.3s ease-in-out';
+            icon.style.transition    = 'transform 0.3s ease-in-out';
+            toggle.addEventListener('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-
                 const isOpen = content.style.display === 'block';
-
-                // Close all other FAQs with animation
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        const otherContent = otherItem.querySelector('.faq-content');
-                        const otherIcon = otherItem.querySelector('.faq-icon');
-                        if (otherContent && otherIcon) {
-                            otherContent.style.display = 'none';
-                            otherContent.style.opacity = '0';
-                            otherIcon.style.transform = 'rotate(0deg)';
-                        }
+                faqItems.forEach(other => {
+                    if (other !== item) {
+                        const oc = other.querySelector('.faq-content');
+                        const oi = other.querySelector('.faq-icon');
+                        if (oc) { oc.style.display = 'none'; oc.style.opacity = '0'; }
+                        if (oi) oi.style.transform = 'rotate(0deg)';
                     }
                 });
-
-                // Toggle current FAQ with animation
                 if (isOpen) {
                     content.style.opacity = '0';
-                    setTimeout(() => {
-                        content.style.display = 'none';
-                    }, 300);
+                    setTimeout(() => { content.style.display = 'none'; }, 300);
                     icon.style.transform = 'rotate(0deg)';
                 } else {
                     content.style.display = 'block';
-                    setTimeout(() => {
-                        content.style.opacity = '1';
-                    }, 10);
+                    setTimeout(() => { content.style.opacity = '1'; }, 10);
                     icon.style.transform = 'rotate(45deg)';
                 }
             });
-
-            // Only add hover effects on larger screens
             if (window.matchMedia('(min-width: 1024px)').matches) {
-                item.addEventListener('mouseenter', function() {
+                item.addEventListener('mouseenter', () => {
                     item.style.backgroundColor = '#f9fafb';
-                    item.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)';
+                    item.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05)';
                     item.style.transform = 'translateY(-2px)';
-
-                    // Fade other items
-                    faqItems.forEach((otherItem, otherIndex) => {
-                        if (otherIndex !== index) {
-                            otherItem.style.opacity = '0.6';
-                        }
-                    });
+                    faqItems.forEach((o, i) => { if (i !== index) o.style.opacity = '0.6'; });
                 });
-
-                item.addEventListener('mouseleave', function() {
-                    faqItems.forEach(otherItem => {
-                        otherItem.style.backgroundColor = 'white';
-                        otherItem.style.boxShadow = '';
-                        otherItem.style.transform = 'translateY(0)';
-                        otherItem.style.opacity = '1';
+                item.addEventListener('mouseleave', () => {
+                    faqItems.forEach(o => {
+                        o.style.backgroundColor = 'white';
+                        o.style.boxShadow = '';
+                        o.style.transform = 'translateY(0)';
+                        o.style.opacity = '1';
                     });
                 });
             }
         });
     }
 
-    // Scroll reveal animation
-    function initScrollReveal() {
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in-up');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe elements that should animate on scroll
-        document.querySelectorAll('.fade-in-up').forEach(el => {
-            observer.observe(el);
-        });
-    }
+    function boot() { initFAQ(); }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-            initFAQ();
-            initScrollReveal();
-        });
+        document.addEventListener('DOMContentLoaded', boot);
     } else {
-        initFAQ();
-        initScrollReveal();
+        boot();
     }
 })();
 </script>
