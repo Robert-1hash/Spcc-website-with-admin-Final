@@ -27,7 +27,7 @@
     <div id="mobile-overlay" class="lg:hidden fixed inset-0 bg-black/50 z-[45] opacity-0 invisible transition-all duration-300"></div>
 
     {{-- Mobile Sidebar Panel --}}
- <nav id="mobile-sidebar" class="lg:hidden fixed top-0 left-0 h-full bg-[#071E4F] z-[9999] transform -translate-x-full transition-transform duration-300 overflow-y-auto shadow-2xl" style="width: 200px; min-width: 200px; max-width: 200px;">
+    <nav id="mobile-sidebar" class="lg:hidden fixed top-0 left-0 h-full bg-[#071E4F] z-[9999] transform -translate-x-full transition-transform duration-300 overflow-y-auto shadow-2xl" style="width: 200px; min-width: 200px; max-width: 200px;">
 
         {{-- Top Logo --}}
         <div class="flex justify-center items-center py-6 border-b border-white/20">
@@ -126,97 +126,96 @@
 
     {{-- Logo Container --}}
     <div id="logo-container" class="container mx-auto transition-all duration-300 ease-in-out" style="display: flex; justify-content: center;">
-        <a href="{{ route('homepage') }}" class="flex items-center transition-all duration-300 ease-in-out cursor-pointer hover:opacity-80" id="logo-content" style="gap: 1rem; padding: 0.5rem;">
-            <img src="/images/spcc-logo-1.png" alt="SPCC Logo" class="object-contain transition-all duration-300 ease-in-out" id="logo-img" style="height: 4rem; width: 4rem; flex-shrink: 0;">
-            <div class="flex flex-col transition-all duration-300 ease-in-out items-center" id="logo-text" style="max-width: 500px; opacity: 1; overflow: hidden; white-space: nowrap; text-align: center;">
-                <span class="font-judson text-white text-[30px] transition-all duration-300 ease-in-out whitespace-nowrap">
+        <a href="{{ route('homepage') }}" class="flex items-center transition-all duration-300 ease-in-out cursor-pointer hover:opacity-80" id="logo-content" style="gap: 1.25rem; padding: 0.75rem;">
+            <img src="/images/spcc-logo-1.png" alt="SPCC Logo" class="object-contain transition-all duration-300 ease-in-out" id="logo-img">
+            <div class="flex flex-col transition-all duration-300 ease-in-out items-center" id="logo-text" style="max-width: 700px; opacity: 1; overflow: hidden; white-space: nowrap; text-align: center;">
+                <span class="font-judson text-white transition-all duration-300 ease-in-out whitespace-nowrap" id="logo-title">
                     SYSTEMS PLUS COMPUTER COLLEGE
                 </span>
-                <span class="text-white tracking-[9px] leading-[12px] text-[16px] mb-2 transition-all duration-300 ease-in-out whitespace-nowrap">CALOOCAN CAMPUS</span>
+                <span class="text-white leading-[14px] mb-2 transition-all duration-300 ease-in-out whitespace-nowrap" id="logo-subtitle">CALOOCAN CAMPUS</span>
             </div>
         </a>
     </div>
 
     {{-- Desktop Navigation --}}
-    <nav class="border-t border-b border-white text-white w-full transition-all duration-300 ease-in-out hidden lg:block" id="nav-menu" style="margin-top: 0.5rem;">
-        <div class="container mx-auto py-1 flex justify-center space-x-6 gap-[42px] transition-all duration-300 ease-in-out">
-
+    <nav class="border-t border-b border-white text-white w-full transition-all duration-300 ease-in-out hidden lg:block" id="nav-menu">
+        <div class="container mx-auto flex justify-center space-x-6 gap-[42px] transition-all duration-300 ease-in-out" id="nav-inner">
             {{-- Academics Dropdown --}}
             <div class="desktop-dropdown relative">
-                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[14px] cursor-pointer" id="nav-link-style">
                     <span>Academics</span>
-                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none">
+                    <svg class="w-4 h-4 transition-transform flex-shrink-0" viewBox="0 0 24 24" fill="none">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
                 </div>
-                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
-                    <a href="{{ route('preschool') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('preschool') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Basic Education</a>
-                    <a href="{{ route('BSIT') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('BSIT') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">College</a>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-64 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{ route('preschool') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('preschool') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Basic Education</a>
+                    <a href="{{ route('BSIT') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('BSIT') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">College</a>
                 </div>
             </div>
 
             {{-- Admissions Dropdown --}}
             <div class="desktop-dropdown relative">
-                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[14px] cursor-pointer">
                     <span>Admissions</span>
-                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none">
+                    <svg class="w-4 h-4 transition-transform flex-shrink-0" viewBox="0 0 24 24" fill="none">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
                 </div>
-                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
-                    <a href="{{ route('admissionenrollment') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('admissionenrollment') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Enrollment Procedure</a>
-                    <a href="{{ route('admissionrequirements') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('admissionrequirements') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Requirements</a>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-64 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{ route('admissionenrollment') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('admissionenrollment') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Enrollment Procedure</a>
+                    <a href="{{ route('admissionrequirements') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('admissionrequirements') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Requirements</a>
                 </div>
             </div>
 
             {{-- About Dropdown --}}
             <div class="desktop-dropdown relative">
-                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[14px] cursor-pointer">
                     <span>About</span>
-                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none">
+                    <svg class="w-4 h-4 transition-transform flex-shrink-0" viewBox="0 0 24 24" fill="none">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
                 </div>
-                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-64 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
-                    <a href="{{ route('abouthistory') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('abouthistory') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">History</a>
-                    <a href="{{ route('aboutmvp') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('aboutmvp') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Philosophy Mission Vision</a>
-                    <a href="{{ route('aboutspcchymn') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('aboutspcchymn') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">SPCC Hymn</a>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-72 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{ route('abouthistory') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('abouthistory') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">History</a>
+                    <a href="{{ route('aboutmvp') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('aboutmvp') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Philosophy Mission Vision</a>
+                    <a href="{{ route('aboutspcchymn') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('aboutspcchymn') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">SPCC Hymn</a>
                 </div>
             </div>
 
             {{-- Contact Dropdown --}}
             <div class="desktop-dropdown relative">
-                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[14px] cursor-pointer">
                     <span>Contact</span>
-                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none">
+                    <svg class="w-4 h-4 transition-transform flex-shrink-0" viewBox="0 0 24 24" fill="none">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
                 </div>
-                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-56 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
-                    <a href="{{ route('contactINQUIRIES') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('contactINQUIRIES') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Inquiries</a>
-                    <a href="{{ route('contactSPCC') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('contactSPCC') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Contact SPCC</a>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-64 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="{{ route('contactINQUIRIES') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('contactINQUIRIES') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">Inquiries</a>
+                    <a href="{{ route('contactSPCC') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('contactSPCC') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Contact SPCC</a>
                 </div>
             </div>
 
             {{-- Campus Life Dropdown --}}
             <div class="desktop-dropdown relative">
-                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2 cursor-pointer">
+                <div class="desktop-dropdown-btn hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[14px] cursor-pointer">
                     <span>Campus Life</span>
-                    <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none">
+                    <svg class="w-4 h-4 transition-transform flex-shrink-0" viewBox="0 0 24 24" fill="none">
                         <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                     </svg>
                 </div>
-                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-60 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
-                    <a href="/campus-life/facilities" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black transition-colors">Facilities</a>
-                    <a href="/campus-life/student-organizations" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">SPCC Stories</a>
-                    <a href="/campus-life/events-news" class="block px-4 py-3 hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">Events & News</a>
-                    <a href="{{ route('campusOrg') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('campusOrg') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Student Organizations</a>
-                    <a href="{{ route('campusCalendar') }}" class="block px-4 py-3 transition-colors {{ request()->routeIs('campusCalendar') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Campus Calendar</a>
+                <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-68 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
+                    <a href="/campus-life/facilities" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black transition-colors">Facilities</a>
+                    <a href="/campus-life/student-organizations" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">SPCC Stories</a>
+                    <a href="/campus-life/events-news" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">Events & News</a>
+                    <a href="{{ route('campusOrg') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('campusOrg') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Student Organizations</a>
+                    <a href="{{ route('campusCalendar') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('campusCalendar') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Campus Calendar</a>
                 </div>
             </div>
 
             {{-- Student Portal --}}
-            <a href="https://student.spcc.edu.ph/sign-in" target="_blank" rel="noopener noreferrer" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[10px] py-2">
+            <a href="https://student.spcc.edu.ph/sign-in" target="_blank" rel="noopener noreferrer" class="hover:text-[#EFB402] hover:bg-white/20 transition flex items-center space-x-1 px-[14px]">
                 <span>Student Portal</span>
             </a>
 
@@ -225,13 +224,68 @@
 </div>
 
 <style>
-    /* ── Desktop base ── */
+    /* ── Desktop base — reduced sizes (1024px+, covers 14" laptops) ── */
     #logo-container { margin-top: 0; }
-    #logo-content   { padding: 0.5rem; gap: 1rem; }
-    #logo-img       { height: 4rem; width: 4rem; flex-shrink: 0; }
-    #logo-text      { max-width: 500px; opacity: 1; overflow: hidden; }
+    #logo-content   { padding: 0.3rem; }
+    #logo-img       { height: 3.5rem; width: 3.5rem; flex-shrink: 0; }
+    #logo-text      { max-width: 400px; opacity: 1; overflow: hidden; }
     #logo-text span:last-child { text-align: center !important; }
-    #nav-menu       { margin-top: 0.5rem; }
+    #nav-menu       { margin-top: 0.3rem; }
+
+    /* Logo title & subtitle sizing — reduced */
+    #logo-title    { font-size: 20px; }
+    #logo-subtitle { font-size: 11px; letter-spacing: 6px; }
+
+    /* Nav bar link sizing — original */
+    #nav-inner .desktop-dropdown-btn,
+    #nav-inner > a {
+        font-size: 14px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    #nav-inner .desktop-dropdown-btn svg { width: 12px; height: 12px; }
+
+    /* ── Medium-large desktop (1440px+, e.g. 19"–21" monitors) ── */
+    @media (min-width: 1440px) {
+        #logo-img       { height: 5rem !important; width: 5rem !important; }
+        #logo-title     { font-size: 34px !important; }
+        #logo-subtitle  { font-size: 18px !important; letter-spacing: 10px !important; }
+        #logo-content   { gap: 1.1rem !important; padding: 0.6rem !important; }
+        #logo-text      { max-width: 600px !important; }
+
+        #nav-inner .desktop-dropdown-btn,
+        #nav-inner > a {
+            font-size: 16px !important;
+            padding-top: 11px !important;
+            padding-bottom: 11px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+        #nav-inner .desktop-dropdown-btn svg { width: 15px !important; height: 15px !important; }
+        #nav-menu { margin-top: 0.65rem !important; }
+    }
+
+    /* ── Large desktop (1920px+, i.e. 24" monitors) ── */
+    @media (min-width: 1920px) {
+        #logo-img       { height: 6rem !important; width: 6rem !important; }
+        #logo-title     { font-size: 36px !important; }
+        #logo-subtitle  { font-size: 20px !important; letter-spacing: 12px !important; }
+        #logo-content   { gap: 1.75rem !important; padding: 1rem !important; }
+        #logo-text      { max-width: 700px !important; }
+
+        #nav-inner .desktop-dropdown-btn,
+        #nav-inner > a {
+            font-size: 20px !important;
+            padding-top: 18px !important;
+            padding-bottom: 18px !important;
+            padding-left: 36px !important;
+            padding-right: 36px !important;
+        }
+        #nav-inner .desktop-dropdown-btn svg { width: 20px !important; height: 20px !important; }
+        #nav-menu { margin-top: 1rem !important; }
+    }
 
     /* Desktop dropdown — JS-driven */
     .desktop-dropdown-menu { pointer-events: none; }
@@ -252,7 +306,29 @@
     .navbar-scrolled #logo-img       { height: 32px !important; width: 32px !important; }
     .navbar-scrolled #logo-text      { max-width: 0 !important; opacity: 0 !important; }
     .navbar-scrolled #nav-menu       { margin-top: 0 !important; }
+    .navbar-scrolled #nav-inner .desktop-dropdown-btn,
+    .navbar-scrolled #nav-inner > a {
+        font-size: 16px !important;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
 
+    /* ── Desktop scrolled — 24" (1920px+) ── */
+    @media (min-width: 1920px) {
+        .navbar-scrolled #logo-img      { height: 72px !important; width: 72px !important; }
+        .navbar-scrolled #logo-content  { padding: 0.6rem !important; gap: 1.25rem !important; }
+        .navbar-scrolled #logo-text     { max-width: 0 !important; opacity: 0 !important; }
+        .navbar-scrolled #nav-inner .desktop-dropdown-btn,
+        .navbar-scrolled #nav-inner > a {
+            font-size: 20px !important;
+            padding-top: 18px !important;
+            padding-bottom: 18px !important;
+            padding-left: 22px !important;
+            padding-right: 22px !important;
+        }
+        .navbar-scrolled #nav-inner .desktop-dropdown-btn svg { width: 18px !important; height: 18px !important; }
+        .navbar-scrolled #nav-menu { margin-top: 0 !important; }
+    }
 
     /* Mobile accordion: yellow text when open */
     .mobile-dropdown-btn.is-open { color: #EFB402; }
@@ -279,14 +355,14 @@
             max-width: calc(100vw - 5rem) !important;
             text-align: left !important;
         }
-        #logo-text span:first-child { font-size: 14px !important; line-height: 1.2; white-space: normal !important; }
-        #logo-text span:last-child  { font-size: 10px !important; letter-spacing: 2px !important; margin-top: 0.25rem; text-align: left !important; }
+        #logo-title { font-size: 14px !important; line-height: 1.2; white-space: normal !important; }
+        #logo-subtitle  { font-size: 10px !important; letter-spacing: 2px !important; margin-top: 0.25rem; text-align: left !important; }
 
         .navbar-scrolled #logo-container { margin-top: 0 !important; }
         .navbar-scrolled #logo-content   { padding: 0.5rem !important; gap: 0.5rem !important; }
         .navbar-scrolled #logo-img       { height: 1.5rem !important; width: 1.5rem !important; }
-        .navbar-scrolled #logo-text span:first-child { font-size: 12px !important; }
-        .navbar-scrolled #logo-text span:last-child  { font-size: 9px !important; letter-spacing: 1.5px !important; }
+        .navbar-scrolled #logo-title { font-size: 12px !important; }
+        .navbar-scrolled #logo-subtitle  { font-size: 9px !important; letter-spacing: 1.5px !important; }
     }
 </style>
 

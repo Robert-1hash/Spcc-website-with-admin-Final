@@ -10,7 +10,7 @@
     </h1>
 </div>
 
-    <div class="flex h-[calc(100vh-140px)]" id="accordion-container">
+    <div class="flex h-[calc(100vh-160px)]" id="accordion-container">
         <!-- PRE-SCHOOL TO JUNIOR HIGH -->
         <div class="program-card relative group overflow-hidden transition-all duration-700 flex-1"
              data-program="kinder"

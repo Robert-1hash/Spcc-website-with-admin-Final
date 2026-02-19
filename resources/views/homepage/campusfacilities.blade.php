@@ -7,7 +7,7 @@
 </div>
 
 {{-- Desktop: Single Container with Background Image --}}
-<div class="hidden md:block relative w-full h-[500px] overflow-hidden">
+<div class="hidden md:block relative w-full h-[calc(100vh-180px)] overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="facility-bg active absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000"
             style="background-image: url('/images/facilities-section/new-gym.png')" data-bg-index="0"></div>
@@ -313,7 +313,7 @@
                     </button>
 
                      <button class="facility-item-mobile w-full flex items-center px-3 py-2.5 text-white hover:bg-white/10 transition text-left"
-                        data-index="8">
+                        data-index="7">
                         <svg class="w-3.5 h-3.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
                         </svg>
