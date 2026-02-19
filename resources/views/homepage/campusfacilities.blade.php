@@ -115,6 +115,11 @@
                         data-index="7">
                         <span class="text-sm">Kitchen Laboratory (Hot & Cold)</span>
                     </button>
+
+                     <button class="facility-item w-full flex items-center px-5 py-3.5 text-white hover:bg-white/10 transition text-left"
+                        data-index="8">
+                        <span class="text-sm">Science Laboratory (Biology, Chemistry, Physics)</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -296,7 +301,7 @@
                         <svg class="w-3.5 h-3.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
                         </svg>
-                        <span class="text-[10px]">Bahay ni Brix</span>
+                        <span class="text-[10px]">Computer Laboratory</span>
                     </button>
 
                     <button class="facility-item-mobile w-full flex items-center px-3 py-2.5 text-white hover:bg-white/10 transition text-left"
@@ -304,7 +309,15 @@
                         <svg class="w-3.5 h-3.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
                         </svg>
-                        <span class="text-[10px]">Bahay ni Bert</span>
+                        <span class="text-[10px]">Kitchen Laboratory (Hot & Cold)</span>
+                    </button>
+
+                     <button class="facility-item-mobile w-full flex items-center px-3 py-2.5 text-white hover:bg-white/10 transition text-left"
+                        data-index="8">
+                        <svg class="w-3.5 h-3.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                        </svg>
+                        <span class="text-[10px]">Science Laboratories (Biology, Chemistry, Physics)</span>
                     </button>
                 </div>
             </div>

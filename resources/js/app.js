@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             title: 'CULTURAL AND SPORTS CENTER',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat',
+            description: 'Our Sports and Cultural Center is a dynamic multi-purpose venue designed to host athletic events, school programs, performances, assemblies, and community gatherings. It promotes physical fitness, teamwork, creativity, and school spirit in a safe and modern environment.',
             images: [
                 '/images/facilities-section/sports/casc1.png',
                 '/images/facilities-section/sports/casc2.png',
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             title: 'CANTEEN',
-            description: 'A modern dining facility offering nutritious meals and refreshments for students and staff. Features comfortable seating and a clean, welcoming environment.',
+            description: 'The school canteen provides nutritious, affordable, and well-prepared meals for students and staff. Designed as a clean and welcoming space, it encourages healthy eating habits while offering a comfortable area for rest and social interaction.',
             images: [
                 '/images/facilities-section/canteen/canteen1.png',
                 '/images/facilities-section/canteen/canteen2.png',
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             title: "LIBRARY",
-            description: 'The administrative hub of the school where leadership decisions are made. A professional space designed for meetings, consultations, and school management.',
+            description: 'The school library serves as a hub for research, reading, and independent learning. With a rich collection of books, reference materials, and digital resources, it cultivates curiosity, critical thinking, and a lifelong love for learning.',
             images: [
                 '/images/facilities-section/library/lib1.jpeg',
                 '/images/facilities-section/library/lib2.jpeg',
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             title: 'CLASSROOM',
-            description: 'State-of-the-art multimedia facility equipped with modern audio and visual technology for presentations, lectures, and interactive learning experiences.',
+            description: 'Our classrooms are thoughtfully designed to foster active and engaging learning. Equipped with proper lighting, ventilation, and instructional technology, they provide a conducive environment that supports collaboration, creativity, and academic excellence.',
             images: [
                 '/images/facilities-section/classroom/room1.jpeg',
                 '/images/facilities-section/classroom/room2.jpeg',
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         {
             title: 'COMPUTER LABORATORY',
-            description: 'A multipurpose facility supporting various educational and extracurricular activities. Designed to accommodate different learning and engagement opportunities.',
+            description: 'Our Computer Laboratory is equipped with modern technology to enhance digital literacy and innovation. Students develop essential ICT skills, conduct research, and engage in technology-based learning in a structured and supervised environment.',
             images: [
                 '/images/facilities-section/comlab/comlab1.jpeg',
                 '/images/facilities-section/comlab/comlab2.jpeg',
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         {
             title: 'KITCHEN LABORATORY',
-            description: 'A versatile space equipped for diverse educational purposes. Features flexible arrangements to support different teaching and learning activities.',
+            description: 'The Kitchen Laboratory provides hands-on training in culinary arts and hospitality. Fully equipped for both hot and cold food preparation, it allows students to develop practical cooking skills, food safety practices, and industry-standard techniques.',
             images: [
                 '/images/facilities-section/kitchenlab/kitchen1.jpeg',
                 '/images/facilities-section/kitchenlab/kitchen2.jpeg',
@@ -175,6 +175,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 '/images/facilities-section/kitchenlab/kitchen5.jpeg',
                 '/images/facilities-section/kitchenlab/kitchen6.jpeg',
                 '/images/facilities-section/kitchenlab/kitchen7.jpeg',
+            ]
+        },
+
+        {
+            title: 'SCIENCE LABORATORIES',
+            description: 'Our Science Laboratories are designed to support experiential learning through experiments and scientific investigations. Equipped with appropriate tools and safety features, they empower students to explore scientific concepts in Biology, Chemistry, and Physics with confidence and curiosity.',
+            images: [
+                '/images/facilities-section/sciencelab/bio_lab1.jpg',
+                '/images/facilities-section/sciencelab/bio_lab2.jpg',
+                '/images/facilities-section/sciencelab/bio_lab3.jpg',
+                '/images/facilities-section/sciencelab/chem_lab1.jpg',
+                '/images/facilities-section/sciencelab/chem_lab2.jpg',
+                '/images/facilities-section/sciencelab/chem_lab3.jpg',
+                '/images/facilities-section/sciencelab/phy_lab1.jpg',
+                '/images/facilities-section/sciencelab/phy_lab2.jpg',
+                '/images/facilities-section/sciencelab/phy_lab3.jpg'
             ]
         }
 
@@ -1585,11 +1601,55 @@ document.addEventListener('DOMContentLoaded', function() {
         initializeFacilityAreas();
     }
 
-    if (toggleFloorBtn) {
-        toggleFloorBtn.addEventListener('click', () => {
-            switchFloor(currentFloor === 1 ? 2 : 1);
+    // ── HELPER: attach action to both click AND touchend ────────────
+    // Fixes mobile controls being swallowed by the pan container's
+    // passive:false touchmove + e.preventDefault() combo.
+    function addMapControlListener(element, action) {
+        if (!element) return;
+
+        element.addEventListener('click', (e) => {
+            e.stopPropagation();
+            action();
         });
+
+        element.addEventListener('touchend', (e) => {
+            e.stopPropagation();  // prevent pan handler from receiving this touch
+            e.preventDefault();  // suppress delayed synthetic click
+            action();
+        }, { passive: false });
     }
+
+    // ── FLOOR TOGGLE BUTTON ─────────────────────────────────────────
+    addMapControlListener(toggleFloorBtn, () => {
+        switchFloor(currentFloor === 1 ? 2 : 1);
+    });
+
+    // ── ZOOM IN BUTTON ──────────────────────────────────────────────
+    addMapControlListener(zoomInBtn, () => {
+        if (currentTransform.scale < maxScale) {
+            currentTransform.scale = Math.min(currentTransform.scale * 1.2, maxScale);
+            updateTransform();
+        }
+    });
+
+    // ── ZOOM OUT BUTTON ─────────────────────────────────────────────
+    addMapControlListener(zoomOutBtn, () => {
+        if (currentTransform.scale > minScale) {
+            currentTransform.scale = Math.max(currentTransform.scale / 1.2, minScale);
+            updateTransform();
+        }
+    });
+
+    // ── RESET VIEW BUTTON ───────────────────────────────────────────
+    addMapControlListener(resetViewBtn, () => {
+        currentTransform = { x: 0, y: 0, scale: 1 };
+        const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
+        if (activeMap) activeMap.style.transform = '';
+        if (svgContainer) {
+            svgContainer.scrollTop = 0;
+            svgContainer.scrollLeft = 0;
+        }
+    });
 
     // ── MOUSE: PAN ──────────────────────────────────────────────────
     if (svgContainer) {
@@ -1609,15 +1669,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (newScale >= minScale && newScale <= maxScale) {
                 const rect = svgContainer.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
 
-                currentTransform.x = x - (x - currentTransform.x) * delta;
-                currentTransform.y = y - (y - currentTransform.y) * delta;
+                // Cursor position relative to the container center
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const mouseX = e.clientX - rect.left;
+                const mouseY = e.clientY - rect.top;
+
+                // Offset of cursor from the current transformed center
+                const offsetX = mouseX - cx - currentTransform.x;
+                const offsetY = mouseY - cy - currentTransform.y;
+
+                // Adjust translation so the point under cursor stays fixed
+                currentTransform.x -= offsetX * (delta - 1);
+                currentTransform.y -= offsetY * (delta - 1);
                 currentTransform.scale = newScale;
                 updateTransform();
             }
-        }, { passive: false }); // ← must be false for preventDefault to work
+        }, { passive: false });
     }
 
     document.addEventListener('mousemove', (e) => {
@@ -1661,6 +1730,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: true });
 
         svgContainer.addEventListener('touchmove', (e) => {
+            // Don't interfere with control buttons
+            if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
+
             e.preventDefault(); // stops the page from scrolling while panning the map
 
             if (e.touches.length === 1 && isPanning) {
@@ -1686,43 +1758,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 lastPinchDistance = newDist;
                 updateTransform();
             }
-        }, { passive: false }); // ← must be false to allow preventDefault
+        }, { passive: false });
 
         svgContainer.addEventListener('touchend', (e) => {
             if (e.touches.length < 2) lastPinchDistance = null;
             if (e.touches.length === 0) isPanning = false;
         }, { passive: true });
-    }
-
-    // ── ZOOM BUTTONS ────────────────────────────────────────────────
-    if (zoomInBtn) {
-        zoomInBtn.addEventListener('click', () => {
-            if (currentTransform.scale < maxScale) {
-                currentTransform.scale = Math.min(currentTransform.scale * 1.2, maxScale);
-                updateTransform();
-            }
-        });
-    }
-
-    if (zoomOutBtn) {
-        zoomOutBtn.addEventListener('click', () => {
-            if (currentTransform.scale > minScale) {
-                currentTransform.scale = Math.max(currentTransform.scale / 1.2, minScale);
-                updateTransform();
-            }
-        });
-    }
-
-    if (resetViewBtn) {
-        resetViewBtn.addEventListener('click', () => {
-            currentTransform = { x: 0, y: 0, scale: 1 };
-            const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
-            if (activeMap) activeMap.style.transform = '';
-            if (svgContainer) {
-                svgContainer.scrollTop = 0;
-                svgContainer.scrollLeft = 0;
-            }
-        });
     }
 
     // ── SEARCH ──────────────────────────────────────────────────────
