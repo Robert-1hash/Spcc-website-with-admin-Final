@@ -22,69 +22,100 @@
             </div>
 
             <!-- ITSA Section -->
-            <div class="mb-8 relative">
-                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block relative z-10">
+            <div class="mb-12">
+                {{-- Title sits ABOVE the carousel, not overlapping it --}}
+                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block">
                     ITSA
                 </div>
-                <div class="rounded shadow -mt-4 overflow-hidden">
-                    <div class="h-96 bg-gray-300 flex items-center justify-center relative">
-                        <img src="/images/studentorg/itsa.png" alt="ITSA">
-
+                <div class="rounded-b rounded-tr shadow-lg overflow-hidden">
+                    <div class="bg-gray-300 relative overflow-hidden" style="height:520px;" id="carousel-itsa">
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:1;">
+                            <img src="/images/studentorg/itsa/itsa1.jpg" alt="ITSA 1" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:0;">
+                            <img src="/images/studentorg/itsa/mm1.jpg" alt="ITSA 2" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:0;">
+                            <img src="/images/studentorg/itsa/itsa2.jpg" alt="ITSA 3" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:0;">
+                            <img src="/images/studentorg/itsa/mm2.jpg" alt="ITSA 4" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" style="z-index:20;"></div>
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 carousel-dots" style="z-index:30;">
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:#FBBF24;"></span>
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:rgba(255,255,255,0.6);"></span>
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:rgba(255,255,255,0.6);"></span>
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:rgba(255,255,255,0.6);"></span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Student Council Section -->
-            <div class="mb-8 relative">
-                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block relative z-10">
+            <div class="mb-12">
+                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block">
                     Student Council
                 </div>
-                <div class="rounded shadow -mt-4 overflow-hidden">
-                    <div class="h-96 bg-gray-300 flex items-center justify-center relative">
-                        <span class="text-gray-600 text-xl">Student Council Image</span>
+                <div class="rounded-b rounded-tr shadow-lg overflow-hidden">
+                    <div class="bg-gray-300 relative overflow-hidden" style="height:520px;" id="carousel-council">
+                        <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-in-out" style="z-index:1;">
+                            <img src="/images/studentorg/council1.png" alt="Student Council 1" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:0;">
+                            <img src="/images/studentorg/council2.png" alt="Student Council 2" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:0;">
+                            <img src="/images/studentorg/council3.png" alt="Student Council 3" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:0;">
+                            <img src="/images/studentorg/council4.png" alt="Student Council 4" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" style="z-index:20;"></div>
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 carousel-dots" style="z-index:30;">
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:#FBBF24;"></span>
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:rgba(255,255,255,0.6);"></span>
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:rgba(255,255,255,0.6);"></span>
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:rgba(255,255,255,0.6);"></span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Panteras Section -->
-            <div class="mb-12 relative">
-                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block relative z-10">
+            <div class="mb-12">
+                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block">
                     Panteras
                 </div>
-                <div class="rounded shadow -mt-4 overflow-hidden">
-                    <div class="h-96 bg-gray-300 flex items-center justify-center relative">
-                        <img src="/images/studentorg/panteras.png" alt="PANTERAS">
+                <div class="rounded-b rounded-tr shadow-lg overflow-hidden">
+                    <div class="bg-gray-300 relative overflow-hidden" style="height:520px;" id="carousel-panteras">
+                        <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-in-out" style="z-index:1;">
+                            <img src="/images/studentorg/panteras/panteras1.png" alt="Panteras 1" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:0;">
+                            <img src="/images/studentorg/panteras/panteras2.png" alt="Panteras 2" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" style="z-index:20;"></div>
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 carousel-dots" style="z-index:30;">
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:#FBBF24;"></span>
+                            <span class="dot w-3 h-3 rounded-full shadow" style="background:rgba(255,255,255,0.6);"></span>
+                        </div>
                     </div>
                 </div>
             </div>
-        {{-- FAQ Section - Separate Container --}}
-        <div class="faq-container"> {{-- Adjust background, margin, etc. here --}}
-            <div class="max-w-5xl mx-auto"> {{-- Adjust padding here: py-16, px-6, etc. --}}
+
+        {{-- FAQ Section --}}
+        <div class="faq-container">
+            <div class="max-w-5xl mx-auto">
                 @php
                 $contactFaqs = [
-                    [
-                        'title' => 'Question 1',
-                        'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.'
-                    ],
-                    [
-                        'title' => 'Question 2',
-                        'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-                    ],
-                    [
-                        'title' => 'Question 3',
-                        'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-                    ],
-                    [
-                        'title' => 'Question 4',
-                        'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-                    ],
-                    [
-                        'title' => 'Question 5',
-                        'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-                    ]
+                    ['title' => 'Question 1', 'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.'],
+                    ['title' => 'Question 2', 'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
+                    ['title' => 'Question 3', 'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
+                    ['title' => 'Question 4', 'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
+                    ['title' => 'Question 5', 'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
                 ];
                 @endphp
-
                 <x-faq-section :questions="$contactFaqs" helpLink="/contact" helpButtonText="Contact us">
                     Do you have more questions? Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
                 </x-faq-section>
@@ -93,74 +124,100 @@
     </div>
 
     <script>
-(function() {
-    'use strict';
+    (function () {
+        'use strict';
 
-    function initFAQ() {
-        const faqItems = document.querySelectorAll('.faq-item');
+        function initCarousel(containerId) {
+            var container = document.getElementById(containerId);
+            if (!container) return;
 
-        console.log('FAQ Script loaded. Found ' + faqItems.length + ' items');
+            var slides = container.querySelectorAll('.carousel-slide');
+            var dots   = container.querySelectorAll('.dot');
+            if (slides.length <= 1) return;
 
-        faqItems.forEach((item, index) => {
-            const toggle = item.querySelector('.faq-toggle');
-            const content = item.querySelector('.faq-content');
-            const icon = item.querySelector('.faq-icon');
+            var current = 0;
 
-            // Click to toggle
-            toggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
+            function goTo(nextIndex) {
+                var previous = current;
+                current = nextIndex % slides.length;
 
-                const isOpen = content.style.display === 'block';
+                // 1. Prepare the next slide (Fade in + Unblur)
+                slides[current].style.zIndex = '10';
+                slides[current].classList.remove('opacity-0', 'blur-md');
+                slides[current].classList.add('opacity-100', 'blur-none');
 
-                // Close all other FAQs
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        const otherContent = otherItem.querySelector('.faq-content');
-                        const otherIcon = otherItem.querySelector('.faq-icon');
-                        otherContent.style.display = 'none';
-                        otherIcon.style.transform = 'rotate(0deg)';
+                // 2. Start hiding the previous slide (Fade out + Blur)
+                slides[previous].classList.remove('blur-none');
+                slides[previous].classList.add('blur-md');
+                // Note: We keep opacity-100 on the previous slide for a moment 
+                // so the blur is visible during the transition.
+
+                // 3. Update Dots
+                dots[previous].style.background = 'rgba(255,255,255,0.6)';
+                dots[current].style.background = '#FBBF24';
+
+                // 4. Cleanup after 700ms
+                setTimeout(function () {
+                    slides[previous].style.zIndex = '0';
+                    slides[previous].classList.remove('opacity-100');
+                    slides[previous].classList.add('opacity-0');
+                    
+                    slides[current].style.zIndex = '1';
+                }, 700); 
+            }
+
+            setInterval(function () {
+                goTo(current + 1);
+            }, 3000); // Increased to 3s so users can actually see the image
+        }
+
+        function boot() {
+            initCarousel('carousel-itsa');
+            initCarousel('carousel-council');
+            initCarousel('carousel-panteras');
+
+            /* ── FAQ ── */
+            var faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(function (item, index) {
+                var toggle  = item.querySelector('.faq-toggle');
+                var content = item.querySelector('.faq-content');
+                var icon    = item.querySelector('.faq-icon');
+
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var isOpen = content.style.display === 'block';
+                    faqItems.forEach(function (other) {
+                        other.querySelector('.faq-content').style.display = 'none';
+                        other.querySelector('.faq-icon').style.transform   = 'rotate(0deg)';
+                    });
+                    if (!isOpen) {
+                        content.style.display = 'block';
+                        icon.style.transform  = 'rotate(45deg)';
                     }
                 });
 
-                // Toggle current FAQ
-                if (isOpen) {
-                    content.style.display = 'none';
-                    icon.style.transform = 'rotate(0deg)';
-                } else {
-                    content.style.display = 'block';
-                    icon.style.transform = 'rotate(45deg)';
-                }
-            });
-
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
-                item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
-
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                item.addEventListener('mouseenter', function () {
+                    item.style.backgroundColor = '#f9fafb';
+                    item.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06)';
+                    faqItems.forEach(function (o, i) { if (i !== index) o.style.opacity = '0.5'; });
+                });
+                item.addEventListener('mouseleave', function () {
+                    faqItems.forEach(function (o) {
+                        o.style.backgroundColor = 'white';
+                        o.style.boxShadow = '';
+                        o.style.opacity = '1';
+                    });
                 });
             });
+        }
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
-                });
-            });
-        });
-    }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', boot);
+        } else {
+            boot();
+        }
+    })();
+    </script>
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initFAQ);
-    } else {
-        initFAQ();
-    }
-})();
-</script>
-    
 @endsection

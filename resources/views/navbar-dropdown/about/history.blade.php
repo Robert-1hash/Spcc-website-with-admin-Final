@@ -23,7 +23,7 @@
                     <img src="/images/about/history/spcfmain.png" alt="1985 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">1985</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">1985</h2>
                     </div>
                 </div>
 
@@ -59,7 +59,7 @@
                          class="absolute inset-0 w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">1989</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">1989</h2>
                     </div>
                 </div>
 
@@ -91,7 +91,7 @@
                     <img src="/images/about/history/spcfmain.png" alt="1995 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">1994</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">1994</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -118,7 +118,7 @@
                     <img src="/images/about/history/spcfmain.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">1997</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">1997</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -145,7 +145,7 @@
                     <img src="/images/about/history/spccmain.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">2000 - 2004</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">2000 - 2004</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -170,7 +170,7 @@
                     <img src="/images/about/history/spccmain.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">2005 - 2006</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">2005 - 2006</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -200,7 +200,7 @@
                     <img src="/images/about/history/spccmain.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">2006 - 2017</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">2006 - 2017</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -241,7 +241,7 @@
                     <img src="/images/about/history/spccmain.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">2017 - 2018</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">2017 - 2018</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -287,7 +287,7 @@
                     <img src="/images/about/history/spccmain.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">2018 - 2019</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">2018 - 2019</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -324,7 +324,7 @@
                     <img src="/images/about/history/clinic1.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">2020 - 2021</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">2020 - 2021</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}
@@ -349,7 +349,7 @@
                     <img src="/images/about/history/spccmain.png" alt="1997 Background" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
                     <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20"></div>
                     <div class="relative z-10 h-full flex items-center px-4 sm:px-6 md:px-8">
-                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-white">2022 - Present</h2>
+                        <h2 class="text-4xl sm:text-4xl md:text-5xl font-black text-white">2022 - Present</h2>
                     </div>
                 </div>
                 {{-- Description Text --}}

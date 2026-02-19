@@ -149,11 +149,22 @@
                 {{-- Progress Bar --}}
                 <div class="flex-1 flex items-center gap-2 sm:gap-3">
                     <span id="stickyCurrentTime" class="text-white text-[10px] sm:text-xs min-w-[32px] sm:min-w-[40px] select-none">0:00</span>
-                    <div class="flex-1 bg-gray-600 rounded-full h-1 cursor-pointer relative group hover:h-2 transition-all" id="stickyProgressContainer">
-                        <div id="stickyProgressBar" class="bg-blue-500 h-full rounded-full relative pointer-events-none" style="width: 0%;">
-                            <div id="progressHandle" class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+
+                    {{-- 
+                        FIXED PROGRESS BAR:
+                        - Outer wrapper has large invisible hit area (py-3) so it's easy to click/touch
+                        - pointer-events-none on ALL children so getBoundingClientRect always targets the track
+                        - The track itself is the only element we measure
+                    --}}
+                    <div class="flex-1 flex items-center py-3 cursor-pointer" id="stickyProgressContainer">
+                        <div class="relative w-full h-1.5 bg-gray-600 rounded-full group-hover:h-2 transition-all" id="progressTrack">
+                            <div id="stickyProgressBar" class="absolute left-0 top-0 h-full bg-blue-500 rounded-full pointer-events-none" style="width: 0%;">
+                            </div>
+                            <div id="progressHandle" class="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-lg pointer-events-none opacity-0 transition-opacity -translate-x-1/2" style="left: 0%;">
+                            </div>
                         </div>
                     </div>
+
                     <span id="stickyDuration" class="text-white text-[10px] sm:text-xs min-w-[32px] sm:min-w-[40px] select-none">0:00</span>
                 </div>
 
@@ -199,8 +210,6 @@
             Now Playing
         </span>
     </button>
-
-// Replace the ENTIRE script section with this corrected version:
 
 <script>
     // ====================================
@@ -288,7 +297,9 @@
     const miniPlayerBtn = document.getElementById('miniPlayerBtn');
     const miniPlayIcon = document.getElementById('miniPlayIcon');
     const miniPauseIcon = document.getElementById('miniPauseIcon');
+    // FIXED: use the CONTAINER (not the track) for click area, but measure the TRACK for position
     const progressContainer = document.getElementById('stickyProgressContainer');
+    const progressTrack = document.getElementById('progressTrack');
     const progressHandle = document.getElementById('progressHandle');
     const videoContainer = document.getElementById('videoContainer');
     
@@ -296,11 +307,14 @@
     let isPlayerVisible = false;
     let isDragging = false;
     let wasPlayingBeforeSeek = false;
+    let pendingSeekTime = null; // tracks where user dragged to, committed on mouseup
 
     // Initialize
     changeVersion();
 
-    // Video click
+    // ====================================
+    // VIDEO CLICK
+    // ====================================
     videoContainer.addEventListener('click', function(e) {
         if (e.target === videoContainer || e.target === thumbnail || e.target === video || 
             e.target.closest('#playOverlay')) {
@@ -407,8 +421,7 @@
             stickyPlayIcon.classList.remove('hidden');
             stickyPauseIcon.classList.add('hidden');
         }
-        stickyProgressBar.style.width = '0%';
-        stickyCurrentTime.textContent = '0:00';
+        updateProgressUI(0, 0);
     }
 
     function toggleAudio() {
@@ -432,121 +445,144 @@
         updateMiniPlayer();
     }
 
-    // FIXED: Seek function with UI update
-    function seek(clientX) {
-        const rect = progressContainer.getBoundingClientRect();
+    // ====================================
+    // PROGRESS BAR - FIXED
+    // ====================================
+
+    /**
+     * Core seek function.
+     * During drag: only updates the UI and stores pendingSeekTime.
+     * Sets audio.currentTime immediately so position is accurate.
+     */
+    function seekToClientX(clientX) {
+        if (!audio.duration || isNaN(audio.duration) || !isFinite(audio.duration)) return;
+
+        const rect = progressTrack.getBoundingClientRect();
         const pos = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const time = pos * audio.duration;
-        
-        if (time >= 0 && time <= audio.duration) {
-            audio.currentTime = time;
-            video.currentTime = time;
-            
-            // UPDATE UI IMMEDIATELY
-            stickyProgressBar.style.width = (pos * 100) + '%';
-            stickyCurrentTime.textContent = formatTime(time);
-        }
+        const newTime = pos * audio.duration;
+
+        // Store the intended time
+        pendingSeekTime = newTime;
+
+        // Update audio position (audio is paused during drag so this is safe)
+        audio.currentTime = newTime;
+        video.currentTime = newTime;
+
+        // Update UI immediately
+        updateProgressUI(newTime, audio.duration);
     }
 
-    // Progress bar interaction - DESKTOP
-    progressContainer.addEventListener('mousedown', function(e) {
-        if (!audio.duration) return;
-        
-        e.preventDefault();
-        isDragging = true;
-        wasPlayingBeforeSeek = !audio.paused;
-        progressHandle.style.opacity = '1';
-        
-        // Pause during seek
-        if (wasPlayingBeforeSeek) {
-            audio.pause();
-            video.pause();
-        }
-        
-        // Seek immediately
-        seek(e.clientX);
-        
-        function onMouseMove(e) {
-            if (isDragging) {
-                seek(e.clientX);
-            }
-        }
-        
-        function onMouseUp() {
-            isDragging = false;
-            progressHandle.style.opacity = '0';
-            
-            // Resume if was playing
-            if (wasPlayingBeforeSeek) {
-                setTimeout(() => {
-                    audio.play();
-                    video.play();
-                }, 100);
-            }
-            
-            document.removeEventListener('mousemove', onMouseMove);
-            document.removeEventListener('mouseup', onMouseUp);
-        }
-        
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-    });
+    /**
+     * Update progress bar and time displays.
+     * Called from both timeupdate and seekToClientX so UI stays in sync.
+     */
+    function updateProgressUI(currentTime, duration) {
+        const pct = duration > 0 ? (currentTime / duration) * 100 : 0;
+        stickyProgressBar.style.width = pct + '%';
+        progressHandle.style.left = pct + '%';
+        stickyCurrentTime.textContent = formatTime(currentTime);
+    }
 
-    // Progress bar interaction - MOBILE
-    progressContainer.addEventListener('touchstart', function(e) {
-        if (!audio.duration) return;
-        
-        e.preventDefault();
-        isDragging = true;
-        wasPlayingBeforeSeek = !audio.paused;
-        progressHandle.style.opacity = '1';
-        
-        // Pause during seek
-        if (wasPlayingBeforeSeek) {
-            audio.pause();
-            video.pause();
-        }
-        
-        // Seek immediately
-        const touch = e.touches[0];
-        seek(touch.clientX);
-        
-        function onTouchMove(e) {
-            if (isDragging && e.touches[0]) {
-                e.preventDefault();
-                seek(e.touches[0].clientX);
-            }
-        }
-        
-        function onTouchEnd() {
-            isDragging = false;
-            progressHandle.style.opacity = '0';
-            
-            // Resume if was playing
-            if (wasPlayingBeforeSeek) {
-                setTimeout(() => {
-                    audio.play();
-                    video.play();
-                }, 100);
-            }
-            
-            document.removeEventListener('touchmove', onTouchMove);
-            document.removeEventListener('touchend', onTouchEnd);
-        }
-        
-        document.addEventListener('touchmove', onTouchMove, { passive: false });
-        document.addEventListener('touchend', onTouchEnd);
-    }, { passive: false });
-
-    // Hover effects
+    // Show/hide handle on hover
     progressContainer.addEventListener('mouseenter', () => {
         progressHandle.style.opacity = '1';
     });
-    
     progressContainer.addEventListener('mouseleave', () => {
         if (!isDragging) progressHandle.style.opacity = '0';
     });
 
+    // ---- DESKTOP ----
+    progressContainer.addEventListener('mousedown', function(e) {
+        if (!audio.duration || isNaN(audio.duration)) return;
+        e.preventDefault();
+
+        isDragging = true;
+        wasPlayingBeforeSeek = !audio.paused;
+        progressHandle.style.opacity = '1';
+
+        // Always pause audio during scrub so timeupdate stops firing
+        audio.pause();
+        video.pause();
+
+        // Seek immediately on click
+        seekToClientX(e.clientX);
+
+        function onMouseMove(e) {
+            seekToClientX(e.clientX);
+        }
+
+        function onMouseUp() {
+            isDragging = false;
+            progressHandle.style.opacity = '0';
+
+            // Commit the final seek position
+            if (pendingSeekTime !== null) {
+                audio.currentTime = pendingSeekTime;
+                video.currentTime = pendingSeekTime;
+                updateProgressUI(pendingSeekTime, audio.duration);
+                pendingSeekTime = null;
+            }
+
+            if (wasPlayingBeforeSeek) {
+                audio.play().catch(() => {});
+                video.play().catch(() => {});
+            }
+
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        }
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+    });
+
+    // ---- MOBILE ----
+    progressContainer.addEventListener('touchstart', function(e) {
+        if (!audio.duration || isNaN(audio.duration)) return;
+        e.preventDefault();
+
+        isDragging = true;
+        wasPlayingBeforeSeek = !audio.paused;
+        progressHandle.style.opacity = '1';
+
+        audio.pause();
+        video.pause();
+
+        seekToClientX(e.touches[0].clientX);
+
+        function onTouchMove(e) {
+            e.preventDefault();
+            if (e.touches[0]) seekToClientX(e.touches[0].clientX);
+        }
+
+        function onTouchEnd() {
+            isDragging = false;
+            progressHandle.style.opacity = '0';
+
+            // Commit the final seek position
+            if (pendingSeekTime !== null) {
+                audio.currentTime = pendingSeekTime;
+                video.currentTime = pendingSeekTime;
+                updateProgressUI(pendingSeekTime, audio.duration);
+                pendingSeekTime = null;
+            }
+
+            if (wasPlayingBeforeSeek) {
+                audio.play().catch(() => {});
+                video.play().catch(() => {});
+            }
+
+            document.removeEventListener('touchmove', onTouchMove);
+            document.removeEventListener('touchend', onTouchEnd);
+        }
+
+        document.addEventListener('touchmove', onTouchMove, { passive: false });
+        document.addEventListener('touchend', onTouchEnd);
+    }, { passive: false });
+
+    // ====================================
+    // VOLUME
+    // ====================================
     function changeVolume(value) {
         audio.volume = value / 100;
         updateVolumeIcon(value);
@@ -593,7 +629,7 @@
     }
 
     function formatTime(seconds) {
-        if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+        if (isNaN(seconds) || !isFinite(seconds) || seconds < 0) return '0:00';
         const mins = Math.floor(seconds / 60);
         const secs = Math.floor(seconds % 60);
         return mins + ':' + (secs < 10 ? '0' : '') + secs;
@@ -602,36 +638,36 @@
     // Initial volume
     audio.volume = 0.7;
 
-    // Sync video with audio
+    // Sync video playback state with audio
     audio.addEventListener('play', () => video.play().catch(() => {}));
     audio.addEventListener('pause', () => video.pause());
 
-    // Update progress - ONLY when not dragging
+    // ====================================
+    // TIME UPDATE — skip when dragging
+    // ====================================
     audio.addEventListener('timeupdate', function() {
-        if (!isDragging && !isNaN(audio.duration) && isFinite(audio.duration)) {
-            const progress = (audio.currentTime / audio.duration) * 100;
-            stickyProgressBar.style.width = progress + '%';
-            stickyCurrentTime.textContent = formatTime(audio.currentTime);
-            
-            // Sync video
+        if (isDragging || pendingSeekTime !== null) return; // don't override while scrubbing
+        if (!isNaN(audio.duration) && isFinite(audio.duration)) {
+            updateProgressUI(audio.currentTime, audio.duration);
+
+            // Keep video in sync (allow small drift)
             if (Math.abs(video.currentTime - audio.currentTime) > 0.3) {
                 video.currentTime = audio.currentTime;
             }
         }
     });
 
-    // Update duration display
+    // Update total duration once metadata loads
     audio.addEventListener('loadedmetadata', function() {
         stickyDuration.textContent = formatTime(audio.duration);
     });
 
-    // Handle end
+    // Handle track end
     audio.addEventListener('ended', function() {
         if (!isRepeat) {
             stickyPlayIcon.classList.remove('hidden');
             stickyPauseIcon.classList.add('hidden');
-            stickyProgressBar.style.width = '0%';
-            stickyCurrentTime.textContent = '0:00';
+            updateProgressUI(0, audio.duration);
             audio.currentTime = 0;
             video.currentTime = 0;
             video.pause();
