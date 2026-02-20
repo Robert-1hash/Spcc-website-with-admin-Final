@@ -16,55 +16,54 @@
 <div class="bg-gradient-to-b from-[#0a1628] to-[#1a2d4a] text-white" style="isolation: isolate; position: relative; z-index: 1;">
     <x-sub-page-header title="REQUIREMENTS" />
 
-    {{-- Tab Navigation --}}
-    <div class="bg-white">
-        <div class="max-w-7xl mx-auto">
-            {{-- Desktop Tabs (hidden on mobile) --}}
-            <div class="hidden sm:flex">
-                <button onclick="switchTab('nursery')" id="tab-nursery"
-                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-semibold transition-colors duration-200 border-r border-gray-300"
-                    style="color:#1a2d4a; border-bottom: 3px solid #EFB402; background-color: #ffffff;">
-                    Nursery & Kindergarten
-                </button>
-                <button onclick="switchTab('gradeschool')" id="tab-gradeschool"
-                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200 border-r border-gray-300"
-                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                    Grade School
-                </button>
-                <button onclick="switchTab('jhs')" id="tab-jhs"
-                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200 border-r border-gray-300"
-                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                    Junior High School
-                </button>
-                <button onclick="switchTab('shs')" id="tab-shs"
-                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200 border-r border-gray-300"
-                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                    Senior High School
-                </button>
-                <button onclick="switchTab('college')" id="tab-college"
-                    class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm font-medium transition-colors duration-200"
-                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                    College
-                </button>
-            </div>
+{{-- Tab Navigation --}}
+<div class="bg-white w-full">
+    <div class="w-full">
+        {{-- Desktop Tabs (hidden on mobile) --}}
+        <div class="hidden sm:flex w-full">
+            <button onclick="switchTab('nursery')" id="tab-nursery"
+                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-semibold transition-colors duration-200 border-r border-gray-300"
+                style="color:#1a2d4a; border-bottom: 3px solid #EFB402; background-color: #ffffff;">
+                Nursery & Kindergarten
+            </button>
+            <button onclick="switchTab('gradeschool')" id="tab-gradeschool"
+                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200 border-r border-gray-300"
+                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                Grade School
+            </button>
+            <button onclick="switchTab('jhs')" id="tab-jhs"
+                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200 border-r border-gray-300"
+                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                Junior High School
+            </button>
+            <button onclick="switchTab('shs')" id="tab-shs"
+                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200 border-r border-gray-300"
+                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                Senior High School
+            </button>
+            <button onclick="switchTab('college')" id="tab-college"
+                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200"
+                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                College
+            </button>
+        </div>
 
-            {{-- Mobile Dropdown (visible only on mobile) --}}
-            <div class="sm:hidden relative">
-                <button onclick="toggleMobileDropdown()" id="mobile-tab-btn"
-                    class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold"
-                    style="color:#1a2d4a; background-color:#ffffff; border-bottom: 3px solid #EFB402;">
-                    <span id="mobile-tab-label">Nursery & Kindergarten</span>
-                    <svg id="mobile-tab-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                    </svg>
-                </button>
-                <div id="mobile-dropdown" class="hidden absolute left-0 right-0 z-50 shadow-lg" style="background:#ffffff; border: 1px solid #e5e7eb;">
-                    <button onclick="switchTab('nursery'); closeMobileDropdown('Nursery & Kindergarten')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Nursery & Kindergarten</button>
-                    <button onclick="switchTab('gradeschool'); closeMobileDropdown('Grade School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Grade School</button>
-                    <button onclick="switchTab('jhs'); closeMobileDropdown('Junior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Junior High School</button>
-                    <button onclick="switchTab('shs'); closeMobileDropdown('Senior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Senior High School</button>
-                    <button onclick="switchTab('college'); closeMobileDropdown('College')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium hover:bg-yellow-50" style="color:#1a2d4a;">College</button>
-                </div>
+        {{-- Mobile Dropdown (visible only on mobile) --}}
+        <div class="sm:hidden relative w-full">
+            <button onclick="toggleMobileDropdown()" id="mobile-tab-btn"
+                class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold"
+                style="color:#1a2d4a; background-color:#ffffff; border-bottom: 3px solid #EFB402;">
+                <span id="mobile-tab-label">Nursery & Kindergarten</span>
+                <svg id="mobile-tab-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+            <div id="mobile-dropdown" class="hidden absolute left-0 right-0 z-50 shadow-lg" style="background:#ffffff; border: 1px solid #e5e7eb;">
+                <button onclick="switchTab('nursery'); closeMobileDropdown('Nursery & Kindergarten')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Nursery & Kindergarten</button>
+                <button onclick="switchTab('gradeschool'); closeMobileDropdown('Grade School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Grade School</button>
+                <button onclick="switchTab('jhs'); closeMobileDropdown('Junior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Junior High School</button>
+                <button onclick="switchTab('shs'); closeMobileDropdown('Senior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Senior High School</button>
+                <button onclick="switchTab('college'); closeMobileDropdown('College')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium hover:bg-yellow-50" style="color:#1a2d4a;">College</button>
             </div>
         </div>
     </div>
@@ -109,7 +108,7 @@
                         ['title' => 'Can I enroll online?', 'answer' => 'Yes! Register through our online portal then submit physical documents to the registrar.'],
                     ];
                     @endphp
-                    <x-faq-section :questions="$nurseryFaqs" helpLink="/contact" helpButtonText="Apply now">
+                    <x-faq-section :questions="$nurseryFaqs" helpLink="/contact" helpButtonText="Contact Us">
                         Find answers to common questions about enrolling your child in our Nursery and Kindergarten program.
                     </x-faq-section>
                 </div>
@@ -355,6 +354,29 @@
     position: fixed;
     inset: 0;
     z-index: 40;
+}
+.tab-btn {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (min-width: 1280px) {
+    .tab-btn {
+        white-space: normal;
+        font-size: 0.9rem;
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+}
+
+@media (min-width: 1536px) {
+    .tab-btn {
+        font-size: 1rem;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
 }
 </style>
 

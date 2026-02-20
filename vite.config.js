@@ -10,12 +10,12 @@ export default defineConfig({
         }),
         tailwindcss(),
     ],
-    // server: {
-    //     host: '0.0.0.0', // Listen on all network interfaces
-    //     hmr: {
-    //         host: '192.168.3.23', // YOUR IP FROM STEP 1
-    //     },
-    // },
+    server: {
+        host: '0.0.0.0', // Listen on all network interfaces
+        hmr: {
+            host: '192.168.3.23', // YOUR IP FROM STEP 1
+        },
+    },
 
 });
 

@@ -126,65 +126,72 @@
     </div>
 
     {{-- Bottom Content Section - HIDDEN BY DEFAULT --}}
-    <div class="absolute bottom-0 left-0 right-0 px-8 py-8 w-full" style="display: none;">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 gap-8 items-end">
-            {{-- Left: Panther SVG Logo and Title with Description --}}
-            <div class="flex items-end gap-6">
-                {{-- Panther SVG Placeholder - Replace with your actual SVG/PNG --}}
-                <div class="flex-shrink-0">
-                    <div class="w-32 h-32 flex items-center justify-center">
-                        <img src="/images/panther.png" alt="Panther Logo" class="w-full h-full object-contain">
-                    </div>
-                </div>
+    {{-- Bottom Content Section --}}
+<div class="absolute bottom-0 left-0 right-0 px-4 sm:px-6 md:px-8 py-4 sm:py-6 md:py-8 w-full" style="display: none;">
+    <div class="w-full flex flex-col lg:flex-row items-end lg:items-end gap-4 lg:gap-8">
 
-                {{-- Title and Description --}}
-                <div class="text-white flex-1">
-                    <h2 id="facilityTitle" class="text-facility text-[40px] font-bold tracking-[3px] leading-none mb-3 uppercase" style="display: none;">
-                        SPORTS AND<br>CULTURAL CENTER
-                    </h2>
-                    <p id="facilityDescription" class="text-gray-300 text-sm leading-relaxed" style="display: none;">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    </p>
+        {{-- Left: Panther Logo + Title + Description --}}
+        <div class="flex items-end gap-3 md:gap-4 flex-1 min-w-0">
+            {{-- Panther Logo --}}
+            <div class="flex-shrink-0">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 flex items-center justify-center">
+                    <img src="/images/panther.png" alt="Panther Logo" class="w-full h-full object-contain">
                 </div>
             </div>
 
-            {{-- Right: Image Carousel --}}
-            <div class="relative max-w-xl">
-                {{-- Left Arrow --}}
-                <button id="prevSlide" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -ml-4">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                    </svg>
-                </button>
-
-                {{-- Carousel Container --}}
-                <div class="border-white border-2 pb-3 pt-4 px-3 rounded-xl border-white/10 bg-white/2 backdrop-blur-sm">
-                    <div class="overflow-hidden rounded-lg mb-3">
-                        <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
-                        </div>
-                    </div>
-
-                    {{-- Dots Container --}}
-                    <div id="dotsContainer" class="flex justify-center gap-2">
-                    </div>
-                </div>
-
-                {{-- Right Arrow --}}
-                <button id="nextSlide" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -mr-4">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </button>
+            {{-- Title and Description --}}
+            <div class="text-white flex-1 min-w-0">
+                <h2 id="facilityTitle"
+                    class="font-bebas text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-bold tracking-[2px] leading-tight mb-1 md:mb-2 uppercase whitespace-normal break-words"
+                    style="display: none;">
+                    SPORTS AND CULTURAL CENTER
+                </h2>
+                <p id="facilityDescription"
+                   class="text-gray-300 text-[11px] sm:text-xs md:text-sm leading-relaxed max-w-prose"
+                   style="display: none;">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+                    ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                </p>
             </div>
         </div>
+
+        {{-- Right: Image Carousel --}}
+        <div class="relative w-full sm:w-[320px] md:w-[380px] lg:w-[420px] flex-shrink-0">
+            {{-- Left Arrow --}}
+            <button id="prevSlide"
+                class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-10 md:w-8 md:h-12 bg-white/10 bg-[#1a1a1a]/80 border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -ml-3 md:-ml-4">
+                <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            {{-- Carousel Container --}}
+            <div class="border-2 border-white/10 bg-white/5 bg-[#1a1a1a]/80 pb-2 md:pb-3 pt-3 md:pt-4 px-2 md:px-3 rounded-xl">
+                <div class="overflow-hidden rounded-lg mb-2 md:mb-3">
+                    <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
+                    </div>
+                </div>
+                {{-- Dots --}}
+                <div id="dotsContainer" class="flex justify-center gap-1.5 md:gap-2"></div>
+            </div>
+
+            {{-- Right Arrow --}}
+            <button id="nextSlide"
+                class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-10 md:w-8 md:h-12 bg-white/10 bg-[#1a1a1a]/80 border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -mr-3 md:-mr-4">
+                <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
     </div>
+</div>
 </div>
 
 {{-- Mobile: Two Separate Divs --}}
 <div class="md:hidden relative w-full">
     {{-- DIV 1: Background Image Section --}}
-    <div class="relative w-full h-[40vh] overflow-hidden">
+<div class="relative w-full overflow-hidden" style="height: 40vh; min-height: 200px;">
         {{-- Background Images --}}
         <div class="absolute inset-0 z-0">
             <div class="facility-bg-mobile active absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000"
@@ -211,7 +218,7 @@
         <div class="relative z-10 flex items-start justify-between gap-15 px-3 py-3">
             {{-- Location Icon --}}
             <button id="locationBtnMobile"
-                class="border-white/10 border-2 bg-white/2 backdrop-blur-sm w-[36px] h-[36px] rounded-xl hover:bg-[#2a2a2a]/80 transition flex items-center justify-center flex-shrink-0">
+                class="border-white/10 border-2 bg-white/2 bg-[#1a1a1a]/80 w-[36px] h-[36px] rounded-xl hover:bg-[#2a2a2a]/80 transition flex items-center justify-center flex-shrink-0">
                 <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -222,9 +229,9 @@
 
             {{-- Search Section --}}
             <div class="relative flex items-center flex-1 justify-center">
-                <div class="flex items-center h-[36px] p-1.5 border-2 border-white/10 backdrop-blur-sm bg-white/2 rounded-xl gap-1.5">
+                <div class="flex items-center h-[36px] p-1.5 border-2 border-white/10 bg-[#1a1a1a]/80 bg-white/2 rounded-xl gap-1.5">
                     {{-- Search Box --}}
-                    <div class="bg-transparent backdrop-blur-sm border-gray-400 border-2 rounded-[7px] h-[24px] flex items-center w-[200px] px-2">
+                    <div class="bg-transparent bg-[#1a1a1a]/80 border-gray-400 border-2 rounded-[7px] h-[24px] flex items-center w-[200px] px-2">
                         <svg class="w-3.5 h-3.5 text-gray-400 mr-1.5 flex-shrink-0" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -237,7 +244,7 @@
 
                     {{-- Dropdown Icon --}}
                     <button id="dropdownToggleMobile"
-                        class="bg-white/15 backdrop-blur-sm w-[24px] h-[24px] border-white hover:bg-[#2a2a2a]/80 transition flex items-center justify-center rounded-[7px] flex-shrink-0">
+                        class="bg-white/15 bg-[#1a1a1a]/80 w-[24px] h-[24px] border-white hover:bg-[#2a2a2a]/80 transition flex items-center justify-center rounded-[7px] flex-shrink-0">
                         <svg class="dropdownIconMobile w-2 h-2 transition-transform duration-300 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(180deg);">
                             <path d="M17.9188 8.17969H11.6888H6.07877C5.11877 8.17969 4.63877 9.33969 5.31877 10.0197L10.4988 15.1997C11.3288 16.0297 12.6788 16.0297 13.5088 15.1997L15.4788 13.2297L18.6888 10.0197C19.3588 9.33969 18.8788 8.17969 17.9188 8.17969Z" fill="currentColor"></path>
                         </svg>
@@ -246,7 +253,7 @@
 
                 {{-- Facilities Dropdown List --}}
                 <div id="facilityDropdownMobile"
-                    class="absolute top-[45px] left-0 right-0 bg-[#1a1a1a]/95 backdrop-blur-sm rounded-xl border border-gray-700 max-h-[224px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-transparent z-50 hidden">
+                    class="absolute top-[45px] left-0 right-0 bg-[#1a1a1a]/95 bg-[#1a1a1a]/80 rounded-xl border border-gray-700 max-h-[224px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-transparent z-50 hidden">
                     <button
                         class="facility-item-mobile w-full flex items-center px-3 py-2.5 text-white hover:bg-white/10 transition text-left border-b border-gray-700/50"
                         data-index="0">
@@ -358,7 +365,7 @@
             {{-- Image Carousel --}}
             <div class="relative">
                 {{-- Left Arrow --}}
-                <button id="prevSlideMobile" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-14 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -ml-3">
+                <button id="prevSlideMobile" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-14 bg-white/10 bg-[#1a1a1a]/80 border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -ml-3">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                     </svg>
@@ -383,7 +390,7 @@
                 </div>
 
                 {{-- Right Arrow --}}
-                <button id="nextSlideMobile" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-14 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -mr-3">
+                <button id="nextSlideMobile" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-14 bg-white/10 bg-[#1a1a1a]/80 border border-white/20 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white -mr-3">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                     </svg>
@@ -399,12 +406,12 @@
         {{-- Modal Header --}}
         <div class="flex flex-col md:grid md:grid-cols-3 items-center gap-2 sm:gap-3 md:gap-6 mb-3 sm:mb-4 md:mb-6">
             {{-- Facilities Title --}}
-            <div class="w-full md:w-auto md:justify-self-start border-2 border-white/10 backdrop-blur-sm bg-white/2 px-3 sm:px-4 md:px-6 h-[36px] sm:h-[40px] md:h-[50px] rounded-xl flex items-center justify-center">
+            <div class="w-full md:w-auto md:justify-self-start border-2 border-white/10 bg-[#1a1a1a]/80 bg-white/2 px-3 sm:px-4 md:px-6 h-[36px] sm:h-[40px] md:h-[50px] rounded-xl flex items-center justify-center">
                 <h1 class="text-white text-xs sm:text-sm md:text-xl font-medium tracking-widest">FACILITIES MAP</h1>
             </div>
 
             {{-- Location & Close Buttons --}}
-            <div class="md:justify-self-center flex gap-2 border-white/10 border-2 bg-white/2 rounded-xl backdrop-blur-sm">
+            <div class="md:justify-self-center flex gap-2 border-white/10 border-2 bg-white/2 rounded-xl bg-[#1a1a1a]/80">
                 <button class="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[50px] md:h-[50px] rounded-xl transition flex items-center justify-center">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
