@@ -239,7 +239,7 @@
     </g>
 </g>
 
-<g class="facility-area facility-fill" data-facility="23" data-floor="1" style="cursor: pointer;">
+<g class="facility-area facility-fill" data-facility="22" data-floor="1" style="cursor: pointer;">
     <rect x="1365" y="2300" width="200" height="70" transform="rotate(90 1365 2108)" fill="#58FF1B" stroke="black" stroke-width="12"/>
 </g>
 
@@ -472,11 +472,18 @@
     <text x="3789.5" y="4940" text-anchor="middle" dominant-baseline="middle" font-size="45px" font-weight="200" fill="black">room</text>
 </g>
 
-<g class="facility-area facility-fill" data-facility="23" data-floor="1" style="cursor: pointer;">
-    <rect x="10628" y="6900" width="150" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
-    <rect x="10640" y="1334" width="130" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
+<g class="facility-area facility-fill" data-facility="" data-floor="1" style="cursor: pointer;">
     <rect x="10200" y="1334" width="346" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
     <rect x="7580" y="1334" width="324" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
+</g>
+
+<g class="facility-area facility-fill" data-facility="24" data-floor="1" style="cursor: pointer;">
+    <rect x="10628" y="6900" width="150" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
+</g>
+
+
+<g class="facility-area facility-fill" data-facility="23" data-floor="1" style="cursor: pointer;">
+    <rect x="10640" y="1334" width="130" height="50" fill="#58FF1B" stroke="black" stroke-width="12"/>
 </g>
 
 <g class="facility-area facility-fill" data-facility="24" data-floor="1" style="cursor: pointer;">
@@ -531,7 +538,7 @@
         </clipPath>
     </defs>
 </svg>
-  
+
 
 
 

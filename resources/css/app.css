@@ -5,10 +5,8 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-*{
+* {
     font-family: "poppins", sans-serif;
-
-
 }
 
 body, html {
@@ -18,30 +16,20 @@ body, html {
     max-width: 100vw;
 }
 
-/* Hide scrollbar but keep scrolling */
-.hide-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
+.hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;     /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-
-.text{
-    color:white;
+.text {
+    color: white;
     font-family: "poppins", sans-serif;
-
 }
 
+.btn.solid-yellow { background-color: #EFB402; }
 
-
-.btn.solid-yellow{
-    background-color: #EFB402;
-}
-
-.text-programoffer{
+.text-programoffer {
     font-family: 'bebas neue', sans-serif;
     font-style: normal;
     font-weight: 400;
@@ -49,87 +37,41 @@ body, html {
     line-height: 45px;
     color: #FFFFFF;
     text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
 }
 
-.text-facility{
-    font-family: 'bebas neue', sans-serif;
-    font-weight: 400;
-}
+.text-facility { font-family: 'bebas neue', sans-serif; font-weight: 400; }
 
-
-.serif-header.title{
+.serif-header.title {
     font-family: "judson", serif;
     font-weight: 600;
     font-size: 100px;
     color: #071E4F;
 }
 
-/* Responsive font sizes for mobile */
-@media (max-width: 640px) {
-    .serif-header.title {
-        font-size: 24px;
-    }
-}
+@media (max-width: 640px)                        { .serif-header.title { font-size: 24px; } }
+@media (min-width: 641px) and (max-width: 768px) { .serif-header.title { font-size: 36px; } }
+@media (min-width: 769px) and (max-width: 1024px){ .serif-header.title { font-size: 60px; } }
 
-@media (min-width: 641px) and (max-width: 768px) {
-    .serif-header.title {
-        font-size: 36px;
-    }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-    .serif-header.title {
-        font-size: 60px;
-    }
-}
-
-.header.header{
+.header.header {
     font-family: "judson", serif;
     font-weight: 500;
     color: white;
     letter-spacing: -0.025em;
 }
 
-/* Responsive font sizes for header */
-@media (max-width: 640px) {
-    .header.header {
-        font-size: 24px; /* Small mobile */
-    }
-}
+@media (max-width: 640px)                        { .header.header { font-size: 24px; } }
+@media (min-width: 641px) and (max-width: 768px) { .header.header { font-size: 32px; } }
+@media (min-width: 769px) and (max-width: 1024px){ .header.header { font-size: 42px; } }
+@media (min-width: 1025px)                       { .header.header { font-size: 60px; } }
 
-@media (min-width: 641px) and (max-width: 768px) {
-    .header.header {
-        font-size: 32px; /* Large mobile / small tablet */
-    }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-    .header.header {
-        font-size: 42px; /* Tablet */
-    }
-}
-
-@media (min-width: 1025px) {
-    .header.header {
-        font-size: 60px; /* Desktop */
-    }
-}
-
-.font-judson {
-    font-family: 'Judson', serif;
-}
-
-.font-poppins {
-    font-family: 'Poppins', sans-serif;
-}
-
-.font-bebas {
-    font-family: 'bebas neue', sans-serif;
-}
+.font-judson { font-family: 'Judson', serif; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+.font-bebas   { font-family: 'bebas neue', sans-serif; }
 
 
-/* CAMPUS FACILITIES */
+/* ══════════════════════════════════════════════════════════════════
+   CAMPUS FACILITIES
+══════════════════════════════════════════════════════════════════ */
 .scrollbar-thin::-webkit-scrollbar { width: 6px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
@@ -141,53 +83,31 @@ body, html {
 .carousel-image-wrapper { transition: all 300ms ease-in-out; }
 
 /* Modal animations */
-#mapModal {
-    transition: opacity 300ms ease-out;
-}
+#mapModal { transition: opacity 300ms ease-out; }
 
 #mapModalContent {
     transition: transform 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55),
                 opacity 500ms ease-out;
 }
 
-#mapModalContent.scale-100 {
-    transform: scale(1);
-}
-
-#mapModalContent.scale-95 {
-    transform: scale(0.95);
-}
-
-#mapModalContent.opacity-0 {
-    opacity: 0;
-}
-
-#mapModalContent.opacity-100 {
-    opacity: 1;
-}
+#mapModalContent.scale-100  { transform: scale(1); }
+#mapModalContent.scale-95   { transform: scale(0.95); }
+#mapModalContent.opacity-0  { opacity: 0; }
+#mapModalContent.opacity-100 { opacity: 1; }
 
 /* Modal scroll lock */
 html.modal-open {
     overflow: hidden !important;
-    /* Add padding-right equal to scrollbar width so content doesn't shift */
     padding-right: var(--scrollbar-width, 0px) !important;
 }
 
-/* Navbar also needs compensation since it's position: fixed */
-html.modal-open #navbar {
-    padding-right: var(--scrollbar-width, 0px) !important;
-}
-
-/* Modal itself should NOT be affected by the padding */
-html.modal-open #mapModal {
-    padding-right: 0 !important;
-}
-
-/* END CAMPUS FACILITIES */
+html.modal-open #navbar      { padding-right: var(--scrollbar-width, 0px) !important; }
+html.modal-open #mapModal    { padding-right: 0 !important; }
 
 
-
-/* VICINITY MAP */
+/* ══════════════════════════════════════════════════════════════════
+   VICINITY MAP — SVG CONTAINER & MAPS
+══════════════════════════════════════════════════════════════════ */
 #svgMapContainer {
     display: flex;
     align-items: center;
@@ -197,7 +117,6 @@ html.modal-open #mapModal {
     touch-action: none;
 }
 
-/* Ensure both SVG maps are centered and take full space */
 #interactiveMap,
 #secondFloorMap {
     max-width: 100%;
@@ -212,16 +131,11 @@ html.modal-open #mapModal {
     transition: opacity 0.3s ease;
 }
 
-/* Panning cursor */
-.panning {
-    cursor: grabbing !important;
-}
+.panning { cursor: grabbing !important; }
+#svgMapContainer:not(.panning) { cursor: grab; }
 
-#svgMapContainer:not(.panning) {
-    cursor: grab;
-}
 
-/* Facility interactions */
+/* ── FACILITY AREAS ─────────────────────────────────────────────── */
 .facility-area {
     cursor: pointer;
     transition: opacity 0.2s ease;
@@ -232,94 +146,98 @@ html.modal-open #mapModal {
     filter: brightness(1.1);
 }
 
-/* Search highlighting */
 .facility-matched .facility-fill {
     filter: brightness(1.2) drop-shadow(0 0 8px rgba(88, 255, 27, 0.6));
     animation: pulse-highlight 1.5s ease-in-out infinite;
 }
 
-.facility-dimmed {
-    opacity: 0.3;
-}
+.facility-dimmed { opacity: 0.3; }
 
 @keyframes pulse-highlight {
-    0%, 100% {
-        filter: brightness(1.2) drop-shadow(0 0 8px rgba(88, 255, 27, 0.6));
-    }
-    50% {
-        filter: brightness(1.3) drop-shadow(0 0 12px rgba(88, 255, 27, 0.8));
-    }
+    0%, 100% { filter: brightness(1.2) drop-shadow(0 0 8px rgba(88, 255, 27, 0.6)); }
+    50%       { filter: brightness(1.3) drop-shadow(0 0 12px rgba(88, 255, 27, 0.8)); }
 }
 
-/* ── MAP CONTROLS: always on top, never clipped ─────────────────── */
-/*
- * FIX: Controls must sit OUTSIDE the overflow:hidden container OR
- * be positioned fixed. We use fixed positioning for the controls
- * wrapper so overflow:hidden on the map container never clips them.
- * Also, touch-action:none on the SVG container swallows touch events
- * for child elements — we restore pointer/touch events on the controls.
- */
 
-/* Controls wrapper — fixed so it's never clipped by the map container */
+/* ── MAP CONTROLS ───────────────────────────────────────────────── */
 #toggleFloor,
 #zoomIn,
 #zoomOut,
 #resetView {
-    /* Ensure touch events reach these buttons even though the parent
-       SVG container has touch-action: none */
     touch-action: manipulation;
     position: relative;
-    z-index: 9999;
-    /* Minimum tap target size (Apple HIG / Material: 44px) */
+    z-index: 10;
     min-width: 44px;
     min-height: 44px;
 }
 
-/* The controls div wrapper needs to escape the overflow:hidden map container.
-   Add this class to the controls wrapper div in your Blade template:
-   class="map-controls-wrapper ..." */
-.map-controls-wrapper {
-    position: fixed !important;
-    z-index: 9999 !important;
-    touch-action: manipulation !important;
-    pointer-events: auto !important;
+
+/* ── FACILITY TOOLTIP — now a static side-panel, not floating ───── */
+#facilityTooltip {
+    /* Static block inside the right card — no fixed/absolute positioning */
+    position: static;
+    z-index: auto;
+    pointer-events: auto;
+    cursor: default;
+    box-shadow: none;
+    border: none;
+    outline: none;
+    background: transparent;
 }
 
-/* Floor indicator — also fixed so it's never clipped */
-.map-floor-indicator {
-    position: fixed !important;
-    z-index: 9999 !important;
-    pointer-events: none;
+/* Smooth show/hide for tooltipContent */
+#tooltipContent {
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    animation: fadeInPanel 0.2s ease;
 }
 
-/* ── MOBILE RESPONSIVE ─────────────────────────────────────────── */
+#tooltipContent:not(.hidden) {
+    display: flex;
+}
+
+@keyframes fadeInPanel {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar for the facility panel */
+#facilityTooltip::-webkit-scrollbar { width: 4px; }
+#facilityTooltip::-webkit-scrollbar-track { background: transparent; }
+#facilityTooltip::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+#facilityTooltip::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+
+/* ── MOBILE ─────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
 
-    /* Tooltip must never block button taps on mobile */
-    #facilityTooltip {
-        pointer-events: none;
-        max-width: calc(100vw - 2rem);
-        min-width: unset;
-        width: 90vw;
-        left: 1rem !important;
+    /* Stack cards vertically on mobile */
+    .map-three-col {
+        flex-direction: column !important;
     }
 
-    /* On mobile, show tap hint instead of click */
-    #facilityTooltip .text-xs.text-gray-500{
-        font-size: 0;
-    }
-    #facilityTooltip .text-xs.text-gray-500::after {
-        content: 'Tap to view details';
-        font-size: 0.75rem;
+    .map-three-col .map-right-col {
+        width: 100% !important;
+        flex-direction: row;
+        gap: 0.75rem;
     }
 
-    /* Bigger tap targets on small screens */
+    .map-three-col .map-right-col > *:first-child {
+        flex: 1;
+        min-height: 200px;
+    }
+
+    .map-three-col .map-right-col > *:last-child {
+        flex-shrink: 0;
+        width: auto;
+    }
+
     #toggleFloor,
     #zoomIn,
     #zoomOut,
     #resetView {
-        width: 48px !important;
-        height: 48px !important;
+        width: 44px !important;
+        height: 44px !important;
     }
 }
-/* END VICINITY MAP */
