@@ -3,7 +3,7 @@
 @section('title', 'Enrollment Requirements')
 
 @section('breadcrumbs')
-<a href="/" class="hover:text-blue-600">🏠 Home</a>
+    <a href="/" class="hover:text-blue-600">🏠 Home</a>
     <span class="px-[1px]">></span>
     <span class="text-gray-800">Admission</span>
     <span class="px-[1px]">></span>
@@ -12,92 +12,88 @@
 
 @section('content')
 
-{{-- Header Section with Tabs --}}
+{{-- Header --}}
 <div class="bg-gradient-to-b from-[#0a1628] to-[#1a2d4a] text-white" style="isolation: isolate; position: relative; z-index: 1;">
     <x-sub-page-header title="REQUIREMENTS" />
 
-{{-- Tab Navigation --}}
-<div class="bg-white w-full">
-    <div class="w-full">
-        {{-- Desktop Tabs (hidden on mobile) --}}
-        <div class="hidden sm:flex w-full">
-            <button onclick="switchTab('nursery')" id="tab-nursery"
-                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-semibold transition-colors duration-200 border-r border-gray-300"
-                style="color:#1a2d4a; border-bottom: 3px solid #EFB402; background-color: #ffffff;">
-                Nursery & Kindergarten
-            </button>
-            <button onclick="switchTab('gradeschool')" id="tab-gradeschool"
-                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200 border-r border-gray-300"
-                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                Grade School
-            </button>
-            <button onclick="switchTab('jhs')" id="tab-jhs"
-                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200 border-r border-gray-300"
-                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                Junior High School
-            </button>
-            <button onclick="switchTab('shs')" id="tab-shs"
-                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200 border-r border-gray-300"
-                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                Senior High School
-            </button>
-            <button onclick="switchTab('college')" id="tab-college"
-                class="tab-btn flex-1 text-center py-3 px-2 text-xs sm:text-sm lg:text-base font-medium transition-colors duration-200"
-                style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
-                College
-            </button>
-        </div>
-
-        {{-- Mobile Dropdown (visible only on mobile) --}}
-        <div class="sm:hidden relative w-full">
-            <button onclick="toggleMobileDropdown()" id="mobile-tab-btn"
-                class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold"
-                style="color:#1a2d4a; background-color:#ffffff; border-bottom: 3px solid #EFB402;">
-                <span id="mobile-tab-label">Nursery & Kindergarten</span>
-                <svg id="mobile-tab-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-            </button>
-            <div id="mobile-dropdown" class="hidden absolute left-0 right-0 z-50 shadow-lg" style="background:#ffffff; border: 1px solid #e5e7eb;">
-                <button onclick="switchTab('nursery'); closeMobileDropdown('Nursery & Kindergarten')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Nursery & Kindergarten</button>
-                <button onclick="switchTab('gradeschool'); closeMobileDropdown('Grade School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Grade School</button>
-                <button onclick="switchTab('jhs'); closeMobileDropdown('Junior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Junior High School</button>
-                <button onclick="switchTab('shs'); closeMobileDropdown('Senior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Senior High School</button>
-                <button onclick="switchTab('college'); closeMobileDropdown('College')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium hover:bg-yellow-50" style="color:#1a2d4a;">College</button>
+    {{-- Tab Navigation --}}
+    <div class="bg-white w-full">
+        <div class="w-full">
+            {{-- Desktop Tabs --}}
+            <div class="hidden sm:flex w-full">
+                <button onclick="switchTab('nursery')" id="tab-nursery"
+                    class="tab-btn flex-1 text-center py-3 px-2 font-semibold transition-colors duration-200 border-r border-gray-300"
+                    style="color:#1a2d4a; border-bottom: 3px solid #EFB402; background-color: #ffffff;">
+                    Nursery &amp; Kindergarten
+                </button>
+                <button onclick="switchTab('gradeschool')" id="tab-gradeschool"
+                    class="tab-btn flex-1 text-center py-3 px-2 font-medium transition-colors duration-200 border-r border-gray-300"
+                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                    Grade School
+                </button>
+                <button onclick="switchTab('jhs')" id="tab-jhs"
+                    class="tab-btn flex-1 text-center py-3 px-2 font-medium transition-colors duration-200 border-r border-gray-300"
+                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                    Junior High School
+                </button>
+                <button onclick="switchTab('shs')" id="tab-shs"
+                    class="tab-btn flex-1 text-center py-3 px-2 font-medium transition-colors duration-200 border-r border-gray-300"
+                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                    Senior High School
+                </button>
+                <button onclick="switchTab('college')" id="tab-college"
+                    class="tab-btn flex-1 text-center py-3 px-2 font-medium transition-colors duration-200"
+                    style="color:#000000; background-color: #BABABA; border-bottom: 3px solid transparent;">
+                    College
+                </button>
             </div>
-        </div>
-    </div>
-</div>
 
-{{-- Dynamic Content Area --}}
-<div class="bg-white">
-
-    {{-- ===== NURSERY & KINDERGARTEN ===== --}}
-    <div id="content-nursery" class="tab-content">
-        <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
-            <div class="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 py-8 sm:py-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-                    <div class="fade-in-up">
-                        <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
-                            <h2 class="font-poppins text-base sm:text-lg lg:text-xl font-bold text-gray-900 mb-3">
-                                Enrollment Requirements
-                            </h2>
-                            <div class="space-y-1 text-gray-800 text-sm">
-                                <p>1. PSA Birth Certificate</p>
-                            </div>
-                        </div>
-                    </div>
-                    {{-- Image: visible on lg+, hidden on mobile --}}
-                    <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
-                        <img src="/images/requirements/nursery.png" alt="Nursery Students"
-                             class="w-full object-contain object-bottom"
-                             style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
-                    </div>
+            {{-- Mobile Dropdown --}}
+            <div class="sm:hidden relative w-full">
+                <button onclick="toggleMobileDropdown()" id="mobile-tab-btn"
+                    class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold"
+                    style="color:#1a2d4a; background-color:#ffffff; border-bottom: 3px solid #EFB402;">
+                    <span id="mobile-tab-label">Nursery &amp; Kindergarten</span>
+                    <svg id="mobile-tab-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <div id="mobile-dropdown" class="hidden absolute left-0 right-0 z-50 shadow-lg" style="background:#ffffff; border: 1px solid #e5e7eb;">
+                    <button onclick="switchTab('nursery'); closeMobileDropdown('Nursery &amp; Kindergarten')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Nursery &amp; Kindergarten</button>
+                    <button onclick="switchTab('gradeschool'); closeMobileDropdown('Grade School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Grade School</button>
+                    <button onclick="switchTab('jhs'); closeMobileDropdown('Junior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Junior High School</button>
+                    <button onclick="switchTab('shs'); closeMobileDropdown('Senior High School')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 hover:bg-yellow-50" style="color:#1a2d4a;">Senior High School</button>
+                    <button onclick="switchTab('college'); closeMobileDropdown('College')" class="mobile-tab-opt w-full text-left px-4 py-3 text-sm font-medium hover:bg-yellow-50" style="color:#1a2d4a;">College</button>
                 </div>
             </div>
         </div>
-        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
-            <div class="faq-container px-2 sm:px-6">
+    </div>
+
+    {{-- Tab Content --}}
+    <div class="bg-white">
+
+        {{-- ===== NURSERY & KINDERGARTEN ===== --}}
+        <div id="content-nursery" class="tab-content">
+            <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
+                <div class="req-container py-8 sm:py-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+                        <div class="fade-in-up">
+                            <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                                <h2 class="font-poppins req-section-title font-bold text-gray-900 mb-3">Enrollment Requirements</h2>
+                                <div class="space-y-1 text-gray-800 req-list-text">
+                                    <p>1. PSA Birth Certificate</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
+                            <img src="/images/requirements/nursery.png" alt="Nursery Students"
+                                 class="w-full object-contain object-bottom"
+                                 style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="req-faq-outer">
                 <div class="max-w-7xl mx-auto">
                     @php
                     $nurseryFaqs = [
@@ -114,40 +110,36 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    {{-- ===== GRADE SCHOOL ===== --}}
-    <div id="content-gradeschool" class="tab-content hidden">
-        <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
-            <div class="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 py-8 sm:py-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-                    <div class="fade-in-up">
-                        <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
-                            <h2 class="font-poppins text-base sm:text-lg lg:text-xl font-bold text-gray-900 mb-3">
-                                Enrollment Requirements
-                            </h2>
-                            <div class="space-y-1 text-gray-800 text-sm">
-                                <p>1. Accomplished Registration Form</p>
-                                <p>2. PSA Birth Certificate</p>
-                                <p>3. LRN (Incoming Grade School Student)</p>
-                                <p>4. Original Report Card (4th Quarter Grades)</p>
-                                <p>5. Form-137 (Grade School Transferees)</p>
-                                <p>6. Good Moral Certificate</p>
-                                <p>7. 2x2 Picture (Soft Copy and Hard Copy)</p>
-                                <p>8. 1x1 Picture (Hard Copy) for school forms</p>
+        {{-- ===== GRADE SCHOOL ===== --}}
+        <div id="content-gradeschool" class="tab-content hidden">
+            <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
+                <div class="req-container py-8 sm:py-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+                        <div class="fade-in-up">
+                            <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                                <h2 class="font-poppins req-section-title font-bold text-gray-900 mb-3">Enrollment Requirements</h2>
+                                <div class="space-y-1 text-gray-800 req-list-text">
+                                    <p>1. Accomplished Registration Form</p>
+                                    <p>2. PSA Birth Certificate</p>
+                                    <p>3. LRN (Incoming Grade School Student)</p>
+                                    <p>4. Original Report Card (4th Quarter Grades)</p>
+                                    <p>5. Form-137 (Grade School Transferees)</p>
+                                    <p>6. Good Moral Certificate</p>
+                                    <p>7. 2x2 Picture (Soft Copy and Hard Copy)</p>
+                                    <p>8. 1x1 Picture (Hard Copy) for school forms</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
-                        <img src="/images/requirements/gradeschool.png" alt="Grade School Students"
-                             class="w-full object-contain object-bottom"
-                             style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
+                            <img src="/images/requirements/gradeschool.png" alt="Grade School Students"
+                                 class="w-full object-contain object-bottom"
+                                 style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
-            <div class="faq-container px-2 sm:px-6">
+            <div class="req-faq-outer">
                 <div class="max-w-7xl mx-auto">
                     @php
                     $gradeschoolFaqs = [
@@ -164,42 +156,38 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    {{-- ===== JUNIOR HIGH SCHOOL ===== --}}
-    <div id="content-jhs" class="tab-content hidden">
-        <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
-            <div class="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 py-8 sm:py-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-                    <div class="fade-in-up">
-                        <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
-                            <h2 class="font-poppins text-base sm:text-lg lg:text-xl font-bold text-gray-900 mb-3">
-                                Enrollment Requirements
-                            </h2>
-                            <div class="space-y-1 text-gray-800 text-sm">
-                                <p>1. Accomplished Registration Form</p>
-                                <p>2. PSA Birth Certificate</p>
-                                <p>3. Certificate of Completion (Incoming Grade 7)</p>
-                                <p>4. Original Report Card (4th Quarter Grades)</p>
-                                <p>5. Form-137</p>
-                                <p>6. Certificate of Good Moral Character (Transferees)</p>
-                                <p>7. ESC Certificate (for transferees with ESC from their previous school)</p>
-                                <p>8. Updated Medical Certificate</p>
-                                <p>9. 2x2 Picture (Soft Copy and Hard Copy)</p>
-                                <p>10. 1x1 Picture (Hard Copy) for school forms</p>
+        {{-- ===== JUNIOR HIGH SCHOOL ===== --}}
+        <div id="content-jhs" class="tab-content hidden">
+            <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
+                <div class="req-container py-8 sm:py-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+                        <div class="fade-in-up">
+                            <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                                <h2 class="font-poppins req-section-title font-bold text-gray-900 mb-3">Enrollment Requirements</h2>
+                                <div class="space-y-1 text-gray-800 req-list-text">
+                                    <p>1. Accomplished Registration Form</p>
+                                    <p>2. PSA Birth Certificate</p>
+                                    <p>3. Certificate of Completion (Incoming Grade 7)</p>
+                                    <p>4. Original Report Card (4th Quarter Grades)</p>
+                                    <p>5. Form-137</p>
+                                    <p>6. Certificate of Good Moral Character (Transferees)</p>
+                                    <p>7. ESC Certificate (for transferees with ESC from their previous school)</p>
+                                    <p>8. Updated Medical Certificate</p>
+                                    <p>9. 2x2 Picture (Soft Copy and Hard Copy)</p>
+                                    <p>10. 1x1 Picture (Hard Copy) for school forms</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
-                        <img src="/images/requirements/jhs.png" alt="Junior High School Students"
-                             class="w-full object-contain object-bottom"
-                             style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
+                            <img src="/images/requirements/jhs.png" alt="Junior High School Students"
+                                 class="w-full object-contain object-bottom"
+                                 style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
-            <div class="faq-container px-2 sm:px-6">
+            <div class="req-faq-outer">
                 <div class="max-w-7xl mx-auto">
                     @php
                     $jhsFaqs = [
@@ -216,42 +204,38 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    {{-- ===== SENIOR HIGH SCHOOL ===== --}}
-    <div id="content-shs" class="tab-content hidden">
-        <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
-            <div class="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 py-8 sm:py-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-                    <div class="fade-in-up">
-                        <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
-                            <h2 class="font-poppins text-base sm:text-lg lg:text-xl font-bold text-gray-900 mb-3">
-                                Enrollment Requirements
-                            </h2>
-                            <div class="space-y-1 text-gray-800 text-sm">
-                                <p>1. Accomplished Registration Form</p>
-                                <p>2. PSA Birth Certificate</p>
-                                <p>3. Certificate of Completion (Incoming Grade 11)</p>
-                                <p>4. Original Report Card (4th Quarter Grades)</p>
-                                <p>5. Form-137</p>
-                                <p>6. Certificate of Good Moral Character</p>
-                                <p>7. ESC Certificate (for transferees with ESC from their previous school)</p>
-                                <p>8. Updated Medical Certificate</p>
-                                <p>9. 2x2 Picture (Soft Copy and Hard Copy)</p>
-                                <p>10. 1x1 Picture (Hard Copy) for school forms</p>
+        {{-- ===== SENIOR HIGH SCHOOL ===== --}}
+        <div id="content-shs" class="tab-content hidden">
+            <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
+                <div class="req-container py-8 sm:py-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+                        <div class="fade-in-up">
+                            <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                                <h2 class="font-poppins req-section-title font-bold text-gray-900 mb-3">Enrollment Requirements</h2>
+                                <div class="space-y-1 text-gray-800 req-list-text">
+                                    <p>1. Accomplished Registration Form</p>
+                                    <p>2. PSA Birth Certificate</p>
+                                    <p>3. Certificate of Completion (Incoming Grade 11)</p>
+                                    <p>4. Original Report Card (4th Quarter Grades)</p>
+                                    <p>5. Form-137</p>
+                                    <p>6. Certificate of Good Moral Character</p>
+                                    <p>7. ESC Certificate (for transferees with ESC from their previous school)</p>
+                                    <p>8. Updated Medical Certificate</p>
+                                    <p>9. 2x2 Picture (Soft Copy and Hard Copy)</p>
+                                    <p>10. 1x1 Picture (Hard Copy) for school forms</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
-                        <img src="/images/requirements/shs.png" alt="Senior High School Students"
-                             class="w-full object-contain object-bottom"
-                             style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
+                            <img src="/images/requirements/shs.png" alt="Senior High School Students"
+                                 class="w-full object-contain object-bottom"
+                                 style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
-            <div class="faq-container px-2 sm:px-6">
+            <div class="req-faq-outer">
                 <div class="max-w-7xl mx-auto">
                     @php
                     $shsFaqs = [
@@ -268,47 +252,43 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    {{-- ===== COLLEGE ===== --}}
-    <div id="content-college" class="tab-content hidden">
-        <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
-            <div class="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 py-8 sm:py-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-                    <div class="fade-in-up">
-                        <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
-                            <h2 class="font-poppins text-base sm:text-lg lg:text-xl font-bold text-gray-900 mb-3">
-                                Enrollment Requirements
-                            </h2>
-                            <div class="space-y-1 text-gray-800 text-sm">
-                                <p class="font-semibold text-gray-900">New Student Requirements</p>
-                                <p>1. Card</p>
-                                <p>2. Form-137</p>
-                                <p>3. PSA Birth Certificate</p>
-                                <p>4. Certificate of Good Moral Character</p>
-                                <p>5. Picture (2x2 and 1x1 Soft and Hard Copies)</p>
-                            </div>
-                            <div class="mt-4 space-y-1 text-gray-800 text-sm">
-                                <p class="font-semibold text-gray-900">Requirements for Transferee:</p>
-                                <p>1. Transfer Credential</p>
-                                <p>2. Honorable Dismissal</p>
-                                <p>3. PSA Birth Certificate</p>
-                                <p>4. Certification of grades or Transcript of Records</p>
-                                <p>5. Interview</p>
-                                <p>6. Picture (2x2 and 1x1 Soft and Hard Copies)</p>
+        {{-- ===== COLLEGE ===== --}}
+        <div id="content-college" class="tab-content hidden">
+            <div class="relative border-b-2 border-black-200 overflow-hidden" style="min-height: 280px;">
+                <div class="req-container py-8 sm:py-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+                        <div class="fade-in-up">
+                            <div class="rounded-2xl p-5 sm:p-6 shadow-lg" style="background: linear-gradient(to left, #FFE79E, #EFB402);">
+                                <h2 class="font-poppins req-section-title font-bold text-gray-900 mb-3">Enrollment Requirements</h2>
+                                <div class="space-y-1 text-gray-800 req-list-text">
+                                    <p class="font-semibold text-gray-900">New Student Requirements</p>
+                                    <p>1. Card</p>
+                                    <p>2. Form-137</p>
+                                    <p>3. PSA Birth Certificate</p>
+                                    <p>4. Certificate of Good Moral Character</p>
+                                    <p>5. Picture (2x2 and 1x1 Soft and Hard Copies)</p>
+                                </div>
+                                <div class="mt-4 space-y-1 text-gray-800 req-list-text">
+                                    <p class="font-semibold text-gray-900">Requirements for Transferee:</p>
+                                    <p>1. Transfer Credential</p>
+                                    <p>2. Honorable Dismissal</p>
+                                    <p>3. PSA Birth Certificate</p>
+                                    <p>4. Certification of grades or Transcript of Records</p>
+                                    <p>5. Interview</p>
+                                    <p>6. Picture (2x2 and 1x1 Soft and Hard Copies)</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
-                        <img src="/images/requirements/college.png" alt="College Students"
-                             class="w-full object-contain object-bottom"
-                             style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        <div class="hidden lg:flex fade-in-up justify-center items-end relative" style="animation-delay: 0.1s">
+                            <img src="/images/requirements/college.png" alt="College Students"
+                                 class="w-full object-contain object-bottom"
+                                 style="height: 500px; margin-bottom: -60px; margin-top: -60px; max-width: 100%;">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="px-4 sm:px-6 md:px-10 lg:px-15 py-6 sm:py-8 md:py-10">
-            <div class="faq-container px-2 sm:px-6">
+            <div class="req-faq-outer">
                 <div class="max-w-7xl mx-auto">
                     @php
                     $collegeFaqs = [
@@ -325,59 +305,66 @@
                 </div>
             </div>
         </div>
-    </div>
 
+    </div>
 </div>
 
 <style>
-.tab-content { display: block; }
-.tab-content.hidden { display: none; }
-
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-.fade-in-up {
-    animation: fadeInUp 0.5s ease-out forwards;
-    opacity: 0;
-}
-
-/* Prevent transition flicker on page load */
-.tab-btn,
-.faq-item {
-    transition-property: transform, box-shadow, background-color, opacity;
-    transition-duration: 0.2s;
-    transition-timing-function: ease-in-out;
-}
-/* Mobile dropdown overlay close area */
-#mobile-dropdown-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-}
-.tab-btn {
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-@media (min-width: 1280px) {
-    .tab-btn {
-        white-space: normal;
-        font-size: 0.9rem;
-        padding-top: 14px;
-        padding-bottom: 14px;
+    /* ── Fluid responsive styles ── */
+    .req-container {
+        max-width: clamp(640px, 90%, 1400px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: clamp(1rem, 3vw, 4rem);
+        padding-right: clamp(1rem, 3vw, 4rem);
     }
-}
-
-@media (min-width: 1536px) {
-    .tab-btn {
-        font-size: 1rem;
-        padding-top: 16px;
-        padding-bottom: 16px;
+    .req-section-title {
+        font-size: clamp(0.95rem, 1.2vw, 1.25rem);
     }
-}
+    .req-list-text {
+        font-size: clamp(0.8rem, 0.9vw, 0.95rem);
+    }
+    .req-faq-outer {
+        padding-left: clamp(1rem, 3vw, 2.5rem);
+        padding-right: clamp(1rem, 3vw, 2.5rem);
+        padding-top: clamp(1.5rem, 3vw, 2.5rem);
+        padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    /* Tab button fluid text */
+    .tab-btn {
+        font-size: clamp(0.7rem, 0.9vw, 1rem);
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    @media (min-width: 1280px) {
+        .tab-btn { white-space: normal; padding-top: 14px; padding-bottom: 14px; }
+    }
+    @media (min-width: 1536px) {
+        .tab-btn { padding-top: 16px; padding-bottom: 16px; }
+    }
+
+    /* FAQ */
+    .tab-content { display: block; }
+    .tab-content.hidden { display: none; }
+    .faq-item {
+        background-color: white;
+        border-radius: 0.5rem;
+        transition-property: transform, box-shadow, background-color, opacity;
+        transition-duration: 0.2s;
+        transition-timing-function: ease-in-out;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out forwards;
+        opacity: 0;
+    }
 </style>
 
 <script>
@@ -386,30 +373,24 @@
 
     /* ── Mobile dropdown ── */
     window.toggleMobileDropdown = function () {
-        const dd = document.getElementById('mobile-dropdown');
+        const dd    = document.getElementById('mobile-dropdown');
         const arrow = document.getElementById('mobile-tab-arrow');
         const isOpen = !dd.classList.contains('hidden');
-        if (isOpen) {
-            dd.classList.add('hidden');
-            arrow.style.transform = 'rotate(0deg)';
-        } else {
-            dd.classList.remove('hidden');
-            arrow.style.transform = 'rotate(180deg)';
-        }
+        if (isOpen) { dd.classList.add('hidden'); arrow.style.transform = 'rotate(0deg)'; }
+        else         { dd.classList.remove('hidden'); arrow.style.transform = 'rotate(180deg)'; }
     };
 
     window.closeMobileDropdown = function (label) {
-        const dd = document.getElementById('mobile-dropdown');
+        const dd    = document.getElementById('mobile-dropdown');
         const arrow = document.getElementById('mobile-tab-arrow');
-        const labelEl = document.getElementById('mobile-tab-label');
+        const lbl   = document.getElementById('mobile-tab-label');
         dd.classList.add('hidden');
         arrow.style.transform = 'rotate(0deg)';
-        if (labelEl) labelEl.textContent = label;
+        if (lbl) lbl.textContent = label;
     };
 
-    /* Close dropdown when clicking outside */
     document.addEventListener('click', function (e) {
-        const dd = document.getElementById('mobile-dropdown');
+        const dd  = document.getElementById('mobile-dropdown');
         const btn = document.getElementById('mobile-tab-btn');
         if (dd && btn && !dd.contains(e.target) && !btn.contains(e.target)) {
             dd.classList.add('hidden');
@@ -424,43 +405,33 @@
         const panel = document.getElementById('content-' + tab);
         if (panel) {
             panel.classList.remove('hidden');
-            /* Re-trigger fade-in animations */
             panel.querySelectorAll('.fade-in-up').forEach(el => {
                 el.style.animation = 'none';
                 void el.offsetWidth;
                 el.style.animation = '';
             });
         }
-
-        /* Reset all desktop tab styles */
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.style.backgroundColor = '#BABABA';
-            btn.style.color = '#000000';
-            btn.style.borderBottom = '3px solid transparent';
-            btn.style.fontWeight = '400';
+            btn.style.color           = '#000000';
+            btn.style.borderBottom    = '3px solid transparent';
+            btn.style.fontWeight      = '400';
         });
-
-        /* Activate desktop tab */
         const activeBtn = document.getElementById('tab-' + tab);
         if (activeBtn) {
             activeBtn.style.backgroundColor = '#ffffff';
-            activeBtn.style.color = '#1a2d4a';
-            activeBtn.style.borderBottom = '3px solid #EFB402';
-            activeBtn.style.fontWeight = '700';
+            activeBtn.style.color           = '#1a2d4a';
+            activeBtn.style.borderBottom    = '3px solid #EFB402';
+            activeBtn.style.fontWeight      = '700';
         }
-
-        /* Update mobile button underline color */
         const mobileBtn = document.getElementById('mobile-tab-btn');
-        if (mobileBtn) {
-            mobileBtn.style.borderBottom = '3px solid #EFB402';
-        }
-
+        if (mobileBtn) mobileBtn.style.borderBottom = '3px solid #EFB402';
         initFAQ(panel);
     };
 
     /* ── FAQ accordion ── */
     function initFAQ(container) {
-        const scope = container || document;
+        const scope    = container || document;
         const faqItems = scope.querySelectorAll('.faq-item');
         faqItems.forEach((item, index) => {
             if (item.dataset.faqBound) return;
@@ -473,8 +444,7 @@
             icon.style.transition    = 'transform 0.3s ease-in-out';
 
             toggle.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
+                e.preventDefault(); e.stopPropagation();
                 const isOpen = content.style.display === 'block';
                 faqItems.forEach(other => {
                     if (other !== item) {
@@ -495,7 +465,6 @@
                 }
             });
 
-            /* Hover effects — desktop only */
             if (window.matchMedia('(min-width: 1024px)').matches) {
                 item.addEventListener('mouseenter', () => {
                     item.style.backgroundColor = '#f9fafb';
@@ -508,19 +477,17 @@
                         o.style.backgroundColor = 'white';
                         o.style.boxShadow = '';
                         o.style.transform = 'translateY(0)';
-                        o.style.opacity = '1';
+                        o.style.opacity   = '1';
                     });
                 });
             }
         });
     }
 
-    function boot() { initFAQ(); }
-
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
+        document.addEventListener('DOMContentLoaded', () => initFAQ());
     } else {
-        boot();
+        initFAQ();
     }
 })();
 </script>

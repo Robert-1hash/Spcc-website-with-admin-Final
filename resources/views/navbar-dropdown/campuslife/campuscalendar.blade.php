@@ -11,462 +11,658 @@
 @endsection
 
 @section('content')
-    <div class="bg-white min-h-screen pb-16 sm:pb-24 lg:pb-32">
+    <div class="bg-white cal-page-root">
         <x-sub-page-header title="Campus Calendar" />
 
-        <div class="w-full max-w-6xl mx-auto py-6 sm:py-8 lg:py-12 px-4 sm:px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-                {{-- Left Sidebar - Today's Date and Events (NOW INTERACTIVE!) --}}
-                <div class="lg:col-span-3">
-                    {{-- Today Section --}}
-                    <div class="bg-black text-white p-3 sm:p-4 transition-all duration-300 hover:bg-gray-900 text-center">
-                        <div class="text-xs font-poppins text-gray-400 mb-1">Today</div>
-                        <div id="todayDayName" class="text-sm sm:text-base font-poppins">Wednesday</div>
+        <div class="cal-page-body">
+            <div class="calendar-wrapper">
+
+                {{-- Left Sidebar --}}
+                <div class="sidebar">
+                    {{-- Today Label --}}
+                    <div class="today-label">
+                        <div class="today-text">Today</div>
+                        <div id="todayDayName" class="today-dayname">Monday</div>
                     </div>
 
-                    {{-- Large Date Display - Clickable to jump to today --}}
-                    <div id="todayDateDisplay" class="bg-[#9C9C9C] text-white py-8 sm:py-10 px-6 sm:px-8 text-center cursor-pointer transition-all duration-300 hover:bg-[#8C8C8C] hover:shadow-lg group relative overflow-hidden" onclick="jumpToToday()">
-                        <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                        <div class="relative z-10">
-                            <div id="todayDate" class="text-6xl sm:text-7xl md:text-8xl font-bold font-poppins leading-none transform transition-transform duration-300 group-hover:scale-105">28</div>
-                            <div id="todayMonthYear" class="text-xs sm:text-sm font-poppins mt-2 sm:mt-3">January 2026</div>
-                            <div class="text-[10px] sm:text-xs font-poppins text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                                ← Click to jump to today
-                            </div>
+                    {{-- Large Date Display --}}
+                    <div id="todayDateDisplay" class="date-display" onclick="jumpToToday()">
+                        <div class="date-display-inner">
+                            <div id="todayDate" class="date-number">23</div>
+                            <div id="todayMonthYear" class="date-monthyear">February 2026</div>
+                            <div class="date-hint">↩ Jump to today</div>
                         </div>
                     </div>
 
-                    {{-- Events List - Shows today's events dynamically --}}
-                    <div class="bg-[#D8D8D8] p-3 min-h-[250px] sm:min-h-[375px]">
-                        <h3 class="font-poppins font-normal text-black text-sm sm:text-base mb-3">Events</h3>
-                        <div id="todayEventsList" class="bg-[#AFADAD] rounded-sm p-2 sm:p-3 space-y-2">
-                            {{-- Events will be dynamically populated --}}
-                            <div class="text-xs sm:text-sm font-poppins text-gray-600 text-center py-6 sm:py-8">
-                                No events today
+                    {{-- Events Panel --}}
+                    <div class="events-panel">
+                        <div class="events-panel-title">Events</div>
+                        <div id="todayEventsList" class="events-list">
+                            <div class="no-events">
+                                <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span>No events today</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {{-- Right Section - Calendar --}}
-                <div class="lg:col-span-9">
+                {{-- Right Calendar --}}
+                <div class="calendar-panel">
                     {{-- Calendar Header --}}
-                    <div class="bg-[#5C5C5C] text-white mb-2 px-3 sm:px-4 md:px-6 py-3 sm:py-4 md:py-5">
-                        <div class="flex items-center gap-3 sm:gap-4 md:gap-8">
-                            <h2 id="monthYear" class="font-judson text-xl sm:text-2xl md:text-3xl font-normal tracking-wider uppercase flex-1"></h2>
-                            <button id="prevMonth" class="hover:opacity-70 transition-opacity text-2xl sm:text-3xl font-light p-1">
-                                &#60;
-                            </button>
-                            <button id="nextMonth" class="hover:opacity-70 transition-opacity text-2xl sm:text-3xl font-light p-1">
-                                &#62;
-                            </button>
+                    <div class="cal-header">
+                        <h2 id="monthYear" class="cal-month-title"></h2>
+                        <div class="cal-nav">
+                            <button id="prevMonth" class="cal-nav-btn">&#8249;</button>
+                            <button id="nextMonth" class="cal-nav-btn">&#8250;</button>
                         </div>
                     </div>
 
-                    {{-- Calendar Grid --}}
-                    <div class="bg-white border-2 border-[#5C5C5C] overflow-hidden">
-                        {{-- Day Headers --}}
-                        <div class="grid grid-cols-7 bg-[#5C5C5C] text-white">
-                            <div class="p-1.5 sm:p-2 md:p-3 text-center font-poppins text-[10px] sm:text-xs md:text-sm font-normal border-r border-gray-500">Sun</div>
-                            <div class="p-1.5 sm:p-2 md:p-3 text-center font-poppins text-[10px] sm:text-xs md:text-sm font-normal border-r border-gray-500">Mon</div>
-                            <div class="p-1.5 sm:p-2 md:p-3 text-center font-poppins text-[10px] sm:text-xs md:text-sm font-normal border-r border-gray-500">Tue</div>
-                            <div class="p-1.5 sm:p-2 md:p-3 text-center font-poppins text-[10px] sm:text-xs md:text-sm font-normal border-r border-gray-500">Wed</div>
-                            <div class="p-1.5 sm:p-2 md:p-3 text-center font-poppins text-[10px] sm:text-xs md:text-sm font-normal border-r border-gray-500">Thu</div>
-                            <div class="p-1.5 sm:p-2 md:p-3 text-center font-poppins text-[10px] sm:text-xs md:text-sm font-normal border-r border-gray-500">Fri</div>
-                            <div class="p-1.5 sm:p-2 md:p-3 text-center font-poppins text-[10px] sm:text-xs md:text-sm font-normal">Sat</div>
-                        </div>
-
-                        {{-- Calendar Days Container --}}
-                        <div id="calendarDays" class="grid grid-cols-7">
-                            {{-- Days will be generated dynamically by JavaScript --}}
-                        </div>
+                    {{-- Day Headers --}}
+                    <div class="cal-day-headers">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
                     </div>
+
+                    {{-- Calendar Days --}}
+                    <div id="calendarDays" class="cal-days-grid"></div>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    {{-- Event Details Popup Card --}}
-    <div id="eventModal" class="hidden fixed z-50" style="pointer-events: none;">
-        <div class="bg-white rounded-lg shadow-2xl max-w-[90vw] sm:max-w-sm w-full relative border-2 border-gray-300 transform transition-all duration-300 scale-95 opacity-0" style="pointer-events: auto;" id="modalCard">
-            {{-- Close Button --}}
-            <button onclick="closeEventModal()" class="absolute -top-2 -right-2 bg-gray-200 hover:bg-gray-300 text-gray-600 rounded-full p-1 shadow-md transition-all duration-200 hover:scale-110 z-10">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </div>{{-- calendar-wrapper --}}
+        </div>{{-- cal-page-body --}}
+    </div>{{-- cal-page-root --}}
+
+    {{-- Event Modal --}}
+    <div id="eventModal" class="modal-overlay hidden" onclick="closeEventModalOutside(event)">
+        <div id="modalCard" class="modal-card">
+            <button onclick="closeEventModal()" class="modal-close">
+                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
-
-            {{-- Modal Content --}}
-            <div id="modalContent" class="p-4 sm:p-6">
-                {{-- Content will be dynamically inserted here --}}
-            </div>
+            <div id="modalContent"></div>
         </div>
     </div>
 
     <script>
-        // Sample event data - format: 'YYYY-M-D': [events]
         const events = {
-            '2026-1-1': [
-                {
-                    title: 'New Year\'s Day',
-                    date: 'January 1, 2026',
-                    time: 'All Day',
-                    location: '',
-                    type: 'holiday'
-                }
-            ],
-            '2026-1-15': [
-                {
-                    title: 'Trail Blazing Event',
-                    date: 'January 15, 2026',
-                    time: '8:00 AM',
-                    location: 'Main Campus',
-                    type: 'event'
-                }
-            ],
-            '2026-1-28': [
-                {
-                    title: 'ABM HE WEEK II Day 3',
-                    date: 'January 28, 2026',
-                    time: '9:00 AM - 5:00 PM',
-                    location: 'New Gymnasium',
-                    type: 'event'
-                }
-            ]
+            '2026-1-1': [{ title: "New Year's Day", date: 'January 1, 2026', time: 'All Day', location: '', type: 'holiday' }],
+            '2026-1-15': [{ title: 'Trail Blazing Event', date: 'January 15, 2026', time: '8:00 AM', location: 'Main Campus', type: 'event' }],
+            '2026-1-28': [{ title: 'ABM HE WEEK II Day 3', date: 'January 28, 2026', time: '9:00 AM - 5:00 PM', location: 'New Gymnasium', type: 'event' }],
+            '2026-2-14': [{ title: "Valentine's Day", date: 'February 14, 2026', time: 'All Day', location: '', type: 'holiday' }],
         };
 
-const todayInit = new Date();
-let currentMonth = todayInit.getMonth(); // Current month (0-indexed)
-let currentYear = todayInit.getFullYear(); // Current year
+        const todayInit = new Date();
+        let currentMonth = todayInit.getMonth();
+        let currentYear = todayInit.getFullYear();
 
-        // Month names
-        const monthNames = [
-            'January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December'
-        ];
+        const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-        // Day names
-        const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-        // Update sidebar with today's information
         function updateSidebar() {
             const today = new Date();
-            const todayKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-            const todayEvents = events[todayKey] || [];
+            const key = `${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`;
+            const todayEvents = events[key] || [];
 
-            // Update day name
             document.getElementById('todayDayName').textContent = dayNames[today.getDay()];
-
-            // Update date
             document.getElementById('todayDate').textContent = today.getDate();
             document.getElementById('todayMonthYear').textContent = `${monthNames[today.getMonth()]} ${today.getFullYear()}`;
 
-            // Update events list
-            const eventsList = document.getElementById('todayEventsList');
+            const list = document.getElementById('todayEventsList');
             if (todayEvents.length === 0) {
-                eventsList.innerHTML = `
-                    <div class="text-xs sm:text-sm font-poppins text-gray-500 text-center py-8 sm:py-12">
-                        <svg class="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        No events today
-                    </div>
-                `;
+                list.innerHTML = `<div class="no-events"><svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span>No events today</span></div>`;
             } else {
-                eventsList.innerHTML = todayEvents.map((event, index) => {
-                    return `
-                        <div class="flex items-start space-x-2 sm:space-x-3 cursor-pointer group hover:bg-gray-50 p-2 sm:p-3 rounded transition-all duration-200"
-                             onclick="showEventDetails('${todayKey}', ${index}, event)">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-200 rounded-full flex-shrink-0 flex items-center justify-center group-hover:bg-gray-300 transition-colors duration-200">
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="font-poppins text-xs sm:text-sm font-medium text-black group-hover:text-gray-900 truncate">${event.title}</div>
-                                ${event.location ? `<div class="font-poppins text-[10px] sm:text-xs text-gray-600 mt-0.5">${event.location}</div>` : ''}
-                            </div>
+                list.innerHTML = todayEvents.map((ev, i) => `
+                    <div class="event-item" onclick="showEventDetails('${key}',${i},event)">
+                        <div class="event-dot ${ev.type === 'holiday' ? 'dot-holiday' : 'dot-event'}"></div>
+                        <div class="event-info">
+                            <div class="event-title">${ev.title}</div>
+                            ${ev.location ? `<div class="event-loc">${ev.location}</div>` : ''}
                         </div>
-                    `;
-                }).join('');
+                    </div>`).join('');
             }
         }
 
-        // Jump to today's date in the calendar
         function jumpToToday() {
             const today = new Date();
             currentMonth = today.getMonth();
             currentYear = today.getFullYear();
             generateCalendar(currentMonth, currentYear);
-
-            // Add pulse animation to today's date
             setTimeout(() => {
-                const todayDateKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-                const todayCell = document.querySelector(`[data-date="${todayDateKey}"]`);
-                if (todayCell) {
-                    todayCell.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    todayCell.classList.add('animate-pulse');
-                    setTimeout(() => todayCell.classList.remove('animate-pulse'), 2000);
-                }
+                const key = `${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`;
+                const cell = document.querySelector(`[data-date="${key}"]`);
+                if (cell) { cell.scrollIntoView({behavior:'smooth',block:'center'}); }
             }, 100);
         }
 
-        // Show event details in modal
-        function showEventDetails(dateKey, eventIndex, clickEvent) {
-            clickEvent.stopPropagation();
-            const eventData = events[dateKey][eventIndex];
-            const dateObj = new Date(dateKey);
-            openEventModal(dateObj.getDate(), [eventData], clickEvent);
+        function showEventDetails(dateKey, idx, e) {
+            e.stopPropagation();
+            openEventModal(new Date(dateKey).getDate(), [events[dateKey][idx]], e);
         }
 
-        // Generate calendar
         function generateCalendar(month, year) {
             const firstDay = new Date(year, month, 1).getDay();
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInMonth = new Date(year, month+1, 0).getDate();
             const today = new Date();
 
-            // Update month/year display
-            document.getElementById('monthYear').textContent = `${monthNames[month].toUpperCase()} ${year}`;
+            document.getElementById('monthYear').textContent = `${monthNames[month]} ${year}`;
 
-            const calendarDays = document.getElementById('calendarDays');
-            calendarDays.innerHTML = '';
+            const grid = document.getElementById('calendarDays');
+            grid.innerHTML = '';
 
-            // Calculate total cells needed (must be multiple of 7)
             const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
 
-            // Create calendar cells
             for (let i = 0; i < totalCells; i++) {
-                const dayNumber = i - firstDay + 1;
-                const isValidDay = dayNumber > 0 && dayNumber <= daysInMonth;
+                const dayNum = i - firstDay + 1;
+                const isValid = dayNum > 0 && dayNum <= daysInMonth;
+                const cell = document.createElement('div');
 
-                const dayCell = document.createElement('div');
+                if (isValid) {
+                    const key = `${year}-${month+1}-${dayNum}`;
+                    const dayEvents = events[key] || [];
+                    const isToday = today.getDate() === dayNum && today.getMonth() === month && today.getFullYear() === year;
 
-                if (isValidDay) {
-                    const dateKey = `${year}-${month + 1}-${dayNumber}`;
-                    const dayEvents = events[dateKey] || [];
-                    const isToday = today.getDate() === dayNumber &&
-                                   today.getMonth() === month &&
-                                   today.getFullYear() === year;
+                    cell.className = `cal-day${isToday ? ' cal-today' : ''}${dayEvents.length > 0 ? ' has-events' : ''}`;
+                    cell.setAttribute('data-date', key);
 
-                    // Determine background color
-                    let bgColor = 'bg-white';
-                    if (isToday) {
-                        bgColor = 'bg-green-300';
-                    }
-
-                    dayCell.className = `min-h-[70px] sm:min-h-[90px] md:min-h-[110px] border-gray-400 p-1.5 sm:p-2 md:p-3 ${bgColor} cursor-pointer hover:bg-gray-50 transition-all duration-300 ${i % 7 !== 6 ? 'border-r' : ''}`;
-                    dayCell.setAttribute('data-date', dateKey);
-
-                    dayCell.innerHTML = `
-                        <div class="relative">
-                            <div class="font-poppins font-normal text-sm sm:text-lg md:text-xl text-gray-900 mb-1 sm:mb-2 text-center transition-transform duration-300 hover:scale-110">${dayNumber}</div>
-                            ${isToday ? `
-                                <div class="absolute -top-1 left-1/2 transform -translate-x-1/2 -translate-y-full">
-                                    <span class="bg-black text-white text-[8px] sm:text-[9px] font-poppins font-semibold px-1.5 sm:px-2 py-0.5 rounded-full shadow-md animate-pulse">TODAY</span>
-                                </div>
-                            ` : ''}
+                    cell.innerHTML = `
+                        <div class="day-number-wrap">
+                            <span class="day-number${isToday ? ' day-today-circle' : ''}">${dayNum}</span>
                         </div>
-                        <div class="space-y-0.5 sm:space-y-1">
-                            ${dayEvents.map(event => {
-                                const badgeColor = event.type === 'holiday' ? 'bg-yellow-300' : 'bg-green-400';
-                                const badgeText = event.type === 'holiday' ? 'Holiday' : 'Event';
-                                return `<div class="${badgeColor} text-[9px] sm:text-[10px] md:text-[11px] font-poppins px-1 sm:px-1.5 md:px-2 py-0.5 sm:py-1 rounded text-black hover:scale-105 transition-transform duration-200 truncate">• ${badgeText}</div>`;
-                            }).join('')}
+                        <div class="day-badges">
+                            ${dayEvents.map(ev => `<div class="day-badge ${ev.type === 'holiday' ? 'badge-holiday' : 'badge-event'}">${ev.type === 'holiday' ? 'Holiday' : 'Event'}</div>`).join('')}
                         </div>
                     `;
 
-                    // Add click event
                     if (dayEvents.length > 0) {
-                        dayCell.addEventListener('click', function(event) {
-                            event.stopPropagation();
-                            openEventModal(dayNumber, dayEvents, event);
+                        cell.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            openEventModal(dayNum, dayEvents, e);
                         });
                     }
                 } else {
-                    // Empty cell
-                    dayCell.className = `min-h-[70px] sm:min-h-[90px] md:min-h-[110px] border-gray-400 p-1.5 sm:p-2 md:p-3 bg-white ${i % 7 !== 6 ? 'border-r' : ''}`;
+                    cell.className = 'cal-day cal-empty';
                 }
 
-                // Add bottom border to all rows except the last
-                if (i < totalCells - 7) {
-                    dayCell.classList.add('border-b');
-                }
-
-                calendarDays.appendChild(dayCell);
+                grid.appendChild(cell);
             }
         }
 
-        // Open modal with event details positioned near the clicked day
-        function openEventModal(day, events, clickEvent) {
+        function openEventModal(day, evList, clickEvent) {
             const modal = document.getElementById('eventModal');
-            const modalCard = document.getElementById('modalCard');
-            const modalContent = document.getElementById('modalContent');
+            const card = document.getElementById('modalCard');
+            const content = document.getElementById('modalContent');
 
-            let contentHTML = `<div class="mb-3 sm:mb-4">
-                <div class="text-3xl sm:text-4xl font-bold font-poppins text-gray-800 mb-1">${day}</div>
-            </div>`;
-
-            events.forEach(event => {
-                const badgeColor = event.type === 'holiday' ? 'bg-red-500' : 'bg-green-500';
-                const badgeText = event.type === 'holiday' ? 'Holiday' : 'Event';
-
-                contentHTML += `
-                    <div class="mb-3 sm:mb-4 pb-3 sm:pb-4 border-b border-gray-200 last:border-b-0 last:pb-0 last:mb-0">
-                        <div class="flex items-start justify-between mb-2">
-                            <h3 class="font-poppins font-semibold text-gray-800 text-sm sm:text-base">${event.title}</h3>
-                            <span class="${badgeColor} text-white text-[10px] sm:text-xs font-poppins px-1.5 sm:px-2 py-0.5 sm:py-1 rounded flex-shrink-0 ml-2">${badgeText}</span>
-                        </div>
-                        <div class="space-y-1 text-xs sm:text-sm text-gray-600 font-poppins">
-                            <div class="flex items-center">
-                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                                ${event.date}
-                            </div>
-                            <div class="flex items-center">
-                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                                ${event.time}
-                            </div>
-                            ${event.location ? `
-                                <div class="flex items-center">
-                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    </svg>
-                                    ${event.location}
-                                </div>
-                            ` : ''}
-                        </div>
+            let html = `<div class="modal-day">${day}</div>`;
+            evList.forEach(ev => {
+                html += `
+                <div class="modal-event">
+                    <div class="modal-event-header">
+                        <span class="modal-event-title">${ev.title}</span>
+                        <span class="modal-badge ${ev.type === 'holiday' ? 'modal-badge-holiday' : 'modal-badge-event'}">${ev.type === 'holiday' ? 'Holiday' : 'Event'}</span>
                     </div>
-                `;
+                    <div class="modal-meta">
+                        <div class="modal-meta-row">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            ${ev.date}
+                        </div>
+                        <div class="modal-meta-row">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            ${ev.time}
+                        </div>
+                        ${ev.location ? `<div class="modal-meta-row"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>${ev.location}</div>` : ''}
+                    </div>
+                </div>`;
             });
-
-            // Add Google Calendar button
-            contentHTML += `
-                <div class="mt-3 sm:mt-4">
-                    <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-poppins font-semibold py-2 px-3 sm:px-4 rounded flex items-center justify-center transition-all duration-300 hover:shadow-lg text-xs sm:text-sm">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0C5.372 0 0 5.373 0 12s5.372 12 12 12c6.627 0 12-5.373 12-12S18.627 0 12 0zm.14 19.018c-3.868 0-7-3.14-7-7.018s3.132-7.018 7-7.018c1.89 0 3.47.697 4.682 1.829l-1.974 1.978v-.004c-.735-.702-1.667-1.062-2.708-1.062-2.31 0-4.187 1.956-4.187 4.273 0 2.315 1.877 4.277 4.187 4.277 2.096 0 3.522-1.202 3.816-2.852H12.14v-2.737h6.585c.088.47.135.96.135 1.474 0 4.01-2.677 6.86-6.72 6.86z"/>
-                        </svg>
-                        Add to Google Calendar
-                    </button>
-                </div>
-            `;
-
-            modalContent.innerHTML = contentHTML;
-
-            // Position the modal - mobile friendly
-            const isMobile = window.innerWidth < 640;
-            
-            if (isMobile) {
-                // Center modal on mobile
-                modal.style.left = '50%';
-                modal.style.top = '50%';
-                modal.style.transform = 'translate(-50%, -50%)';
-            } else {
-                // Position near clicked element on desktop
-                const rect = clickEvent.currentTarget.getBoundingClientRect();
-                const modalWidth = 384;
-                const modalHeight = modalCard.offsetHeight || 400;
-
-                let left = rect.right + 10;
-                let top = rect.top;
-
-                if (left + modalWidth > window.innerWidth - 20) {
-                    left = rect.left - modalWidth - 10;
-                }
-
-                if (top + modalHeight > window.innerHeight - 20) {
-                    top = window.innerHeight - modalHeight - 20;
-                }
-
-                if (top < 20) {
-                    top = 20;
-                }
-
-                modal.style.left = left + 'px';
-                modal.style.top = top + 'px';
-                modal.style.transform = 'none';
-            }
+            html += `<button class="modal-gcal-btn">+ Add to Google Calendar</button>`;
+            content.innerHTML = html;
 
             modal.classList.remove('hidden');
-
-            // Trigger animation
-            setTimeout(() => {
-                modalCard.classList.remove('scale-95', 'opacity-0');
-                modalCard.classList.add('scale-100', 'opacity-100');
-            }, 10);
+            modal.classList.add('visible');
+            setTimeout(() => card.classList.add('modal-card-visible'), 10);
         }
 
-        // Close modal
         function closeEventModal() {
             const modal = document.getElementById('eventModal');
-            const modalCard = document.getElementById('modalCard');
-
-            modalCard.classList.remove('scale-100', 'opacity-100');
-            modalCard.classList.add('scale-95', 'opacity-0');
-
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
+            const card = document.getElementById('modalCard');
+            card.classList.remove('modal-card-visible');
+            setTimeout(() => { modal.classList.remove('visible'); modal.classList.add('hidden'); }, 250);
         }
 
-        // Close modal when clicking outside
-        document.addEventListener('click', function(event) {
-            const modal = document.getElementById('eventModal');
-            const modalContent = modal.querySelector('#modalCard');
+        function closeEventModalOutside(e) {
+            if (e.target === document.getElementById('eventModal')) closeEventModal();
+        }
 
-            if (!modal.classList.contains('hidden') &&
-                !modalContent.contains(event.target) &&
-                !event.target.closest('[data-date]')) {
-                closeEventModal();
-            }
-        });
-
-        // Calendar navigation functionality
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize sidebar
             updateSidebar();
-
-            // Generate initial calendar
             generateCalendar(currentMonth, currentYear);
-
-            // Previous month button
-            document.getElementById('prevMonth').addEventListener('click', function() {
-                currentMonth--;
-                if (currentMonth < 0) {
-                    currentMonth = 11;
-                    currentYear--;
-                }
+            document.getElementById('prevMonth').addEventListener('click', () => {
+                currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; }
                 generateCalendar(currentMonth, currentYear);
             });
-
-            // Next month button
-            document.getElementById('nextMonth').addEventListener('click', function() {
-                currentMonth++;
-                if (currentMonth > 11) {
-                    currentMonth = 0;
-                    currentYear++;
-                }
+            document.getElementById('nextMonth').addEventListener('click', () => {
+                currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; }
                 generateCalendar(currentMonth, currentYear);
             });
         });
     </script>
 
     <style>
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+        /* ── CSS Variables ─────────────────────────────────────────── */
+        :root {
+            --navy-dark: #0f2044;
+            --navy-mid:  #1a3260;
+            --navy-light: #22408a;
+            --navy-border: #2a4e9e;
+            --sidebar-bg: #0f2044;
+            --cal-header-bg: #1e3a6e;
+            --cal-header-day-bg: #0f1a30;
+            --today-circle: #3b6fd4;
+            --today-cell-bg: #e8effa;
+            --accent-event: #4caf8a;
+            --accent-holiday: #f0b429;
+            --text-white: #ffffff;
+            --text-muted: #a0b4d6;
+            --cell-border: #d6e0f0;
+            --font-main: 'Poppins', sans-serif;
+
+            /* Fluid sidebar width: scales 150px → 240px across viewport widths */
+            --sidebar-w: clamp(150px, 18%, 240px);
+
+            /* Fluid cell height: scales with viewport height */
+            --cell-h: clamp(56px, 7.5vh, 115px);
+
+            /* Fluid cell padding */
+            --cell-pad: clamp(4px, 0.6vw, 10px);
+        }
+
+        /* ── Full-height page layout ──────────────────────────────── */
+        .cal-page-root {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .cal-page-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: clamp(16px, 2.5vh, 40px) clamp(12px, 2vw, 40px);
+            box-sizing: border-box;
+        }
+
+        /* ── Calendar Wrapper ─────────────────────────────────────── */
+        .calendar-wrapper {
+            display: flex;
+            flex: 1;          /* grow to fill cal-page-body */
+            width: 100%;
+            border-radius: clamp(6px, 1vw, 14px);
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(15, 32, 68, 0.18);
+            /* keep a sensible minimum so it never collapses */
+            min-height: clamp(420px, 65vh, 900px);
+        }
+
+        /* ── Sidebar ──────────────────────────────────────────────── */
+        .sidebar {
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+        }
+
+        .today-label {
+            background: var(--navy-mid);
+            text-align: center;
+            padding: clamp(8px, 1.2vh, 16px) 8px clamp(6px, 1vh, 14px);
+        }
+        .today-text {
+            font-family: var(--font-main);
+            font-size: clamp(9px, 0.75vw, 12px);
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .today-dayname {
+            font-family: var(--font-main);
+            font-size: clamp(12px, 1vw, 16px);
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .date-display {
+            background: var(--navy-mid);
+            border-top: 1px solid var(--navy-border);
+            text-align: center;
+            padding: clamp(16px, 3vh, 36px) clamp(8px, 1.5vw, 20px) clamp(12px, 2.5vh, 28px);
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+        }
+        .date-display:hover { background: var(--navy-light); }
+        .date-display-inner { position: relative; z-index: 1; }
+
+        .date-number {
+            font-family: var(--font-main);
+            font-size: clamp(44px, calc(var(--sidebar-w) * 0.42), 88px);
+            font-weight: 700;
+            color: var(--text-white);
+            line-height: 1;
+        }
+        .date-monthyear {
+            font-family: var(--font-main);
+            font-size: clamp(10px, 0.8vw, 13px);
+            color: var(--text-muted);
+            margin-top: clamp(4px, 0.6vh, 10px);
+        }
+        .date-hint {
+            font-family: var(--font-main);
+            font-size: clamp(9px, 0.65vw, 11px);
+            color: #6888b8;
+            margin-top: clamp(4px, 0.6vh, 10px);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .date-display:hover .date-hint { opacity: 1; }
+
+        .events-panel {
+            background: var(--navy-dark);
+            border-top: 1px solid var(--navy-border);
+            flex: 1;
+            padding: clamp(10px, 1.5vh, 18px) clamp(8px, 1vw, 16px);
+            overflow-y: auto;
+        }
+        .events-panel-title {
+            font-family: var(--font-main);
+            font-size: clamp(9px, 0.7vw, 12px);
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: clamp(6px, 1vh, 12px);
+        }
+        .events-list { display: flex; flex-direction: column; gap: clamp(4px, 0.6vh, 8px); }
+        .no-events {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(6px, 1vh, 10px);
+            padding: clamp(16px, 3vh, 32px) 0;
+            color: #4a6494;
+            font-family: var(--font-main);
+            font-size: clamp(10px, 0.75vw, 13px);
+        }
+        .event-item {
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(6px, 0.7vw, 10px);
+            background: rgba(255,255,255,0.05);
+            border-radius: 6px;
+            padding: clamp(6px, 0.8vh, 10px);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .event-item:hover { background: rgba(255,255,255,0.1); }
+        .event-dot {
+            width: clamp(6px, 0.5vw, 9px);
+            height: clamp(6px, 0.5vw, 9px);
+            border-radius: 50%; flex-shrink: 0; margin-top: 4px;
+        }
+        .dot-event { background: var(--accent-event); }
+        .dot-holiday { background: var(--accent-holiday); }
+        .event-title {
+            font-family: var(--font-main);
+            font-size: clamp(10px, 0.75vw, 13px);
+            font-weight: 500; color: var(--text-white);
+        }
+        .event-loc {
+            font-family: var(--font-main);
+            font-size: clamp(9px, 0.65vw, 11px);
+            color: var(--text-muted); margin-top: 2px;
+        }
+
+        /* ── Calendar Panel ───────────────────────────────────────── */
+        .calendar-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: #ffffff;
+        }
+
+        .cal-header {
+            background: var(--cal-header-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: clamp(10px, 1.8vh, 22px) clamp(12px, 1.8vw, 28px);
+        }
+        .cal-month-title {
+            font-family: var(--font-main);
+            font-size: clamp(14px, 1.6vw, 24px);
+            font-weight: 600;
+            color: var(--text-white);
+            letter-spacing: 0.03em;
+        }
+        .cal-nav { display: flex; gap: clamp(3px, 0.3vw, 6px); }
+        .cal-nav-btn {
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: var(--text-white);
+            width: clamp(28px, 2.5vw, 40px);
+            height: clamp(28px, 2.5vw, 40px);
+            border-radius: 6px;
+            font-size: clamp(16px, 1.5vw, 24px);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.15s;
+            line-height: 1;
+        }
+        .cal-nav-btn:hover { background: rgba(255,255,255,0.22); }
+
+        .cal-day-headers {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: var(--cal-header-day-bg);
+        }
+        .cal-day-headers > div {
+            font-family: var(--font-main);
+            font-size: clamp(9px, 0.85vw, 14px);
+            font-weight: 500;
+            color: rgba(255,255,255,0.75);
+            text-align: center;
+            padding: clamp(6px, 0.9vh, 12px) 4px;
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+        .cal-day-headers > div:last-child { border-right: none; }
+
+        .cal-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            flex: 1;
+            align-content: stretch;
+        }
+
+        .cal-day {
+            border-right: 1px solid var(--cell-border);
+            border-bottom: 1px solid var(--cell-border);
+            padding: var(--cell-pad);
+            min-height: var(--cell-h);
+            background: #fff;
+            transition: background 0.15s;
+            display: flex;
+            flex-direction: column;
+        }
+        .cal-day:nth-child(7n) { border-right: none; }
+        .cal-day.has-events { cursor: pointer; }
+        .cal-day.has-events:hover { background: #f0f5ff; }
+        .cal-day.cal-today { background: var(--today-cell-bg); }
+        .cal-empty { background: #fafbfd; }
+
+        .day-number-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: clamp(2px, 0.4vh, 6px);
+        }
+        .day-number {
+            font-family: var(--font-main);
+            font-size: clamp(10px, 1.1vw, 17px);
+            color: #2d3748;
+            width: clamp(22px, 2vw, 32px);
+            height: clamp(22px, 2vw, 32px);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+        .day-today-circle {
+            background: var(--today-circle);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .day-badges { display: flex; flex-direction: column; gap: clamp(2px, 0.3vh, 4px); }
+        .day-badge {
+            font-family: var(--font-main);
+            font-size: clamp(7px, 0.6vw, 11px);
+            padding: clamp(1px, 0.2vh, 3px) clamp(3px, 0.4vw, 7px);
+            border-radius: 3px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .badge-event { background: #d4f0e4; color: #1a6644; }
+        .badge-holiday { background: #fef3c7; color: #92400e; }
+
+        /* ── Modal ────────────────────────────────────────────────── */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(10, 20, 50, 0.5);
+            backdrop-filter: blur(2px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.25s;
+        }
+        .modal-overlay.visible { opacity: 1; }
+        .modal-overlay.hidden { display: none; }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(10, 20, 50, 0.25);
+            padding: clamp(16px, 2vw, 28px);
+            width: 90vw;
+            max-width: clamp(280px, 28vw, 400px);
+            position: relative;
+            transform: scale(0.92) translateY(8px);
+            opacity: 0;
+            transition: transform 0.25s, opacity 0.25s;
+        }
+        .modal-card-visible { transform: scale(1) translateY(0) !important; opacity: 1 !important; }
+        .modal-close {
+            position: absolute; top: 10px; right: 10px;
+            background: #f1f5f9; border: none; border-radius: 50%;
+            width: clamp(22px, 1.8vw, 30px);
+            height: clamp(22px, 1.8vw, 30px);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: #64748b; transition: background 0.15s;
+        }
+        .modal-close:hover { background: #e2e8f0; }
+        .modal-day {
+            font-family: var(--font-main);
+            font-size: clamp(32px, 3.5vw, 52px);
+            font-weight: 700;
+            color: var(--navy-dark); line-height: 1;
+            margin-bottom: clamp(8px, 1.2vh, 16px);
+        }
+        .modal-event { margin-bottom: clamp(8px, 1.2vh, 14px); padding-bottom: clamp(8px, 1.2vh, 14px); border-bottom: 1px solid #f0f4fb; }
+        .modal-event:last-of-type { border-bottom: none; }
+        .modal-event-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: clamp(4px, 0.8vh, 10px); }
+        .modal-event-title { font-family: var(--font-main); font-size: clamp(12px, 1vw, 16px); font-weight: 600; color: #1a202c; }
+        .modal-badge { font-size: clamp(9px, 0.65vw, 12px); font-family: var(--font-main); font-weight: 600; padding: 2px 8px; border-radius: 20px; flex-shrink: 0; }
+        .modal-badge-event { background: #d4f0e4; color: #1a6644; }
+        .modal-badge-holiday { background: #fef3c7; color: #92400e; }
+        .modal-meta { display: flex; flex-direction: column; gap: clamp(3px, 0.5vh, 6px); }
+        .modal-meta-row { display: flex; align-items: center; gap: 6px; font-family: var(--font-main); font-size: clamp(10px, 0.8vw, 13px); color: #64748b; }
+        .modal-gcal-btn {
+            width: 100%; margin-top: clamp(10px, 1.5vh, 18px);
+            background: var(--navy-mid); color: #fff;
+            border: none; border-radius: 7px;
+            font-family: var(--font-main); font-size: clamp(11px, 0.85vw, 14px); font-weight: 600;
+            padding: clamp(7px, 1vh, 12px) 12px; cursor: pointer;
+            transition: background 0.15s;
+        }
+        .modal-gcal-btn:hover { background: var(--navy-light); }
+
+        /* ── Breakpoints ──────────────────────────────────────────── */
+
+        /* Compact laptops: 768–1280px (14"–15") */
+        @media (max-width: 1280px) {
+            :root {
+                --sidebar-w: clamp(140px, 20%, 200px);
+                --cell-h: clamp(52px, 8vh, 95px);
             }
         }
 
-        .animate-fadeIn {
-            animation: fadeIn 0.5s ease-out forwards;
-            opacity: 0;
+        /* Standard desktops: 1440–1920px (21"–24") */
+        @media (min-width: 1440px) {
+            :root {
+                --sidebar-w: clamp(200px, 17%, 250px);
+                --cell-h: clamp(80px, 8.5vh, 125px);
+                --cell-pad: clamp(7px, 0.6vw, 13px);
+            }
+        }
+
+        /* Large / 4K displays: 1920px+ */
+        @media (min-width: 1920px) {
+            :root {
+                --sidebar-w: clamp(220px, 15%, 280px);
+                --cell-h: clamp(100px, 9vh, 140px);
+                --cell-pad: clamp(10px, 0.7vw, 16px);
+            }
+            .cal-month-title { font-size: clamp(20px, 1.4vw, 30px); }
+        }
+
+        /* Tablet / small screen: stack layout */
+        @media (max-width: 768px) {
+            :root {
+                --cell-h: clamp(48px, 7vh, 70px);
+                --cell-pad: 4px;
+            }
+            .calendar-wrapper {
+                flex-direction: column;
+                border-radius: 8px;
+                min-height: unset;
+            }
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .today-label { flex: 0 0 100%; }
+            .date-display { flex: 1; min-width: 120px; }
+            .date-number { font-size: clamp(36px, 10vw, 52px); }
+            .events-panel {
+                flex: 1; min-width: 150px;
+                border-top: none;
+                border-left: 1px solid var(--navy-border);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            :root { --cell-h: 48px; --cell-pad: 3px; }
+            .cal-day-headers > div { font-size: 9px; padding: 5px 2px; }
+            .day-number { font-size: 10px; width: 18px; height: 18px; }
+            .day-badge { font-size: 7px; padding: 1px 3px; }
         }
     </style>
 

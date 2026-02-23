@@ -14,21 +14,20 @@
     <div class="bg-white min-h-screen pb-32">
         <x-sub-page-header title="Student Organization" />
         
-        <div class="max-w-6xl mx-auto py-12 px-4">
+        <div class="org-page-container">
             <!-- Organizations Header -->
-            <div class="text-center mb-8">
-                <h2 class="font-poppins text-5xl font-bold text-black">Organizations in SPCC Caloocan Campus</h2>
-                <div class="border-t-2 border-[#000000] mt-8"></div>
+            <div class="text-center org-header-gap">
+                <h2 class="font-poppins org-main-title font-bold text-black">Organizations in SPCC Caloocan Campus</h2>
+                <div class="border-t-2 border-[#000000] org-divider-gap"></div>
             </div>
 
             <!-- ITSA Section -->
-            <div class="mb-12">
-                {{-- Title sits ABOVE the carousel, not overlapping it --}}
-                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block">
+            <div class="org-section-gap">
+                <div class="bg-yellow-400 font-judson text-black font-bold org-org-title px-20 py-3 inline-block">
                     ITSA
                 </div>
                 <div class="rounded-b rounded-tr shadow-lg overflow-hidden">
-                    <div class="bg-gray-300 relative overflow-hidden" style="height:520px;" id="carousel-itsa">
+                    <div class="bg-gray-300 relative overflow-hidden org-carousel" id="carousel-itsa">
                         <div class="carousel-slide absolute inset-0 opacity-100 blur-none transition-all duration-700 ease-in-out" style="z-index:1;">
                             <img src="/images/studentorg/itsa/itsa1.jpg" alt="ITSA 1" class="w-full h-full object-cover object-center">
                         </div>
@@ -53,12 +52,12 @@
             </div>
 
             <!-- Student Council Section -->
-            <div class="mb-12">
-                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block">
+            <div class="org-section-gap">
+                <div class="bg-yellow-400 font-judson text-black font-bold org-org-title px-20 py-3 inline-block">
                     Student Council
                 </div>
                 <div class="rounded-b rounded-tr shadow-lg overflow-hidden">
-                    <div class="bg-gray-300 relative overflow-hidden" style="height:520px;" id="carousel-council">
+                    <div class="bg-gray-300 relative overflow-hidden org-carousel" id="carousel-council">
                         <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-in-out" style="z-index:1;">
                             <img src="/images/studentorg/council1.png" alt="Student Council 1" class="w-full h-full object-cover object-center">
                         </div>
@@ -83,12 +82,12 @@
             </div>
 
             <!-- Panteras Section -->
-            <div class="mb-12">
-                <div class="bg-yellow-400 font-judson text-black font-bold text-6xl px-20 py-3 inline-block">
+            <div class="org-section-gap">
+                <div class="bg-yellow-400 font-judson text-black font-bold org-org-title px-20 py-3 inline-block">
                     Panteras
                 </div>
                 <div class="rounded-b rounded-tr shadow-lg overflow-hidden">
-                    <div class="bg-gray-300 relative overflow-hidden" style="height:520px;" id="carousel-panteras">
+                    <div class="bg-gray-300 relative overflow-hidden org-carousel" id="carousel-panteras">
                         <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-in-out" style="z-index:1;">
                             <img src="/images/studentorg/panteras/panteras1.png" alt="Panteras 1" class="w-full h-full object-cover object-center">
                         </div>
@@ -106,7 +105,7 @@
 
         {{-- FAQ Section --}}
         <div class="faq-container">
-            <div class="max-w-5xl mx-auto">
+            <div class="org-faq-inner">
                 @php
                 $contactFaqs = [
                     ['title' => 'Question 1', 'answer' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.'],
@@ -219,5 +218,71 @@
         }
     })();
     </script>
+
+<style>
+    /* ═══════════════════════════════════════════════════
+       FLUID STUDENT ORGANIZATION — 14" → 24" + mobile
+       Only sizing tokens. All content/JS/colors untouched.
+    ═══════════════════════════════════════════════════ */
+
+    /* ── Outer container ── */
+    .org-page-container {
+        width: 90%;
+        max-width: clamp(640px, 88vw, 1400px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-top:    clamp(1.5rem, 2.5vw, 3rem);
+        padding-bottom: clamp(2rem, 4vw, 5rem);
+    }
+
+    /* ── Header spacing ── */
+    .org-header-gap  { margin-bottom: clamp(1.5rem, 2.5vw, 2rem); }
+    .org-divider-gap { margin-top:    clamp(1.5rem, 2.5vw, 2rem); }
+
+    /* ── "Organizations in SPCC…" title
+         fluid: 1.75rem (mobile) → 3rem (24") ── */
+    .org-main-title {
+        font-size: clamp(1.75rem, 3.5vw, 3rem);
+        line-height: 1.2;
+    }
+
+    /* ── Section gap between each org block ── */
+    .org-section-gap {
+        margin-bottom: clamp(2rem, 3.5vw, 3rem);
+    }
+
+    /* ── "ITSA" / "Student Council" / "Panteras" label
+         fluid: 1.5rem (mobile) → 3.75rem (24")
+         Also shrink the fixed px-20 padding on small screens ── */
+    .org-org-title {
+        font-size: clamp(1.5rem, 4vw, 3.75rem);
+        padding-left:  clamp(1rem, 5vw, 5rem);
+        padding-right: clamp(1rem, 5vw, 5rem);
+    }
+
+    /* ── CAROUSEL HEIGHT
+         This is the critical mobile fix.
+         Replaces the hard-coded style="height:520px" on each carousel div.
+         fluid: 200px (phone) → 520px (14") → 600px (24")
+    ── */
+    .org-carousel {
+        height: clamp(200px, 40vw, 600px) !important;
+    }
+
+    /* ── FAQ wrapper ── */
+    .org-faq-inner {
+        max-width: clamp(500px, 90%, 960px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* ── FAQ item hover (matches other pages) ── */
+    .faq-item {
+        background-color: white;
+        border-radius: 0.5rem;
+        margin-bottom: clamp(0.5rem, 1vw, 1rem);
+        transition: background-color .2s, box-shadow .2s, opacity .2s;
+    }
+</style>
 
 @endsection

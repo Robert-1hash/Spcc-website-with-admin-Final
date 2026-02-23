@@ -3,7 +3,7 @@
 @section('title', 'Senior High School - HE')
 
 @section('breadcrumbs')
-<a href="/" class="hover:text-blue-600">🏠 Home</a>
+    <a href="/" class="hover:text-blue-600">🏠 Home</a>
     <span class="px-[1px]">></span>
     <span class="text-gray-800">Academics</span>
     <span class="px-[1px]">></span>
@@ -11,38 +11,38 @@
 @endsection
 
 @section('content')
-    <div>
-        <!-- Title -->
-        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
-            Home Economics (HE)
-        </h1>
 
-        <!-- Header with Image and Quote - White Background -->
-        <div class="bg-white mb-6 md:mb-8 relative">
-         <img src="/images/academic-dropdown/sample.png" alt="HE Students" class="w-full h-auto max-h-64 md:max-h-96 object-contain">
-            <div class="absolute inset-0 flex items-center justify-end pr-4 md:pr-8 lg:pr-30">
-             <p class="font-poppins text-sm md:text-xl italic text-black text-left leading-tight">
-             "Nutrition and <br>
-             sustainability are<br>
-             important." <br>
-             </p>
-            </div>
+<div class="shs-container">
+
+    {{-- Title --}}
+    <h1 class="shs-title font-bold text-black section-gap mt-4">
+        Home Economics (HE)
+    </h1>
+
+    {{-- Banner with Quote --}}
+    <div class="banner-wrap">
+        <img src="/images/academic-dropdown/sample.png" alt="HE Students" class="banner-img">
+        <div class="banner-quote">
+            <p>"Nutrition and<br>sustainability are<br>important."</p>
         </div>
-        <!-- Expertise Section -->
-        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
-            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Expertise:</h2>
-            <ul class="text-sm md:text-base text-black space-y-2 md:space-y-3 leading-relaxed">
+    </div>
+
+    {{-- Content --}}
+    <div class="font-poppins shs-body">
+
+        <div class="section-gap">
+            <h2 class="shs-section-title font-bold text-black mb-4">Expertise:</h2>
+            <ul class="text-black space-y-2 leading-relaxed content-indent">
                 <li>• Develop sources such as food, nutrition, and health knowledge and managing resources such as time, money, and energy.</li>
                 <li>• Utilize theoretical knowledge and make informed decisions as means of developing essential life skills.</li>
                 <li>• Facilitate the development of knowledge and skills to assist the development of independent, resourceful citizens who are capable of making informed decisions and establishing work/life balance.</li>
-                <li>• Develop practical skills, risk management skills and strategies formanaging their well-being.</li>
+                <li>• Develop practical skills, risk management skills and strategies for managing their well-being.</li>
             </ul>
         </div>
 
-        <!-- Career Path Section -->
-        <div class="mb-6 md:mb-8 ml-4 md:ml-12">
-            <h2 class="text-lg md:text-xl font-bold text-black mb-3 md:mb-4">Career Path:</h2>
-            <ul class="text-sm md:text-base text-black space-y-1 md:space-y-2 leading-relaxed">
+        <div class="section-gap">
+            <h2 class="shs-section-title font-bold text-black mb-4">Career Path:</h2>
+            <ul class="text-black space-y-1 leading-relaxed content-indent">
                 <li>• Baker</li>
                 <li>• Florist</li>
                 <li>• Barista</li>
@@ -67,106 +67,97 @@
             </ul>
         </div>
 
-        @php
-        $enrollmentFaqs = [
-            [
-                'title' => 'What documents do I need for enrollment?',
-                'answer' => 'You need a filled-up application form, report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'
-            ],
-            [
-                'title' => 'When is the enrollment period?',
-                'answer' => 'Enrollment period typically runs from March to June for the upcoming school year. Please check our announcements for specific dates.'
-            ],
-            [
-                'title' => 'Can I enroll online?',
-                'answer' => 'Yes! You can register online through our enrollment portal. After registration, you will need to submit the required documents.'
-            ],
-            [
-                'title' => 'What are the payment options?',
-                'answer' => 'We accept cash, check, and online payments. Installment plans are also available for qualified students.'
-            ],
-            [
-                'title' => 'How do I know if I am accepted?',
-                'answer' => 'You will receive an email confirmation and acceptance letter within 3-5 business days after submitting your complete requirements.'
-            ]
-        ];
-        @endphp
-
-        <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
-            Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
-        </x-faq-section>
     </div>
+
+    {{-- FAQ --}}
+    <div class="faq-outer">
+        <div class="faq-inner">
+            @php
+            $enrollmentFaqs = [
+                ['title' => 'What documents do I need for enrollment?', 'answer' => 'You need a filled-up application form, report card with LRN, good moral certificate, PSA birth certificate, 2x2 ID pictures, and a long brown envelope.'],
+                ['title' => 'When is the enrollment period?', 'answer' => 'Enrollment period typically runs from March to June for the upcoming school year. Please check our announcements for specific dates.'],
+                ['title' => 'Can I enroll online?', 'answer' => 'Yes! You can register online through our enrollment portal. After registration, you will need to submit the required documents.'],
+                ['title' => 'What are the payment options?', 'answer' => 'We accept cash, check, and online payments. Installment plans are also available for qualified students.'],
+                ['title' => 'How do I know if I am accepted?', 'answer' => 'You will receive an email confirmation and acceptance letter within 3-5 business days after submitting your complete requirements.']
+            ];
+            @endphp
+            <x-faq-section :questions="$enrollmentFaqs" helpLink="/contact" helpButtonText="Contact Us">
+                Need assistance with your enrollment? Our admissions team is here to help you through every step of the process.
+            </x-faq-section>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .shs-title { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+    .shs-section-title { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+    .shs-body { font-size: clamp(0.9rem, 1.1vw, 1.1rem); line-height: 1.75; }
+    .shs-container {
+        max-width: clamp(640px, 90%, 1100px);
+        margin-left: auto; margin-right: auto;
+        padding-left: clamp(1rem, 3vw, 2.5rem);
+        padding-right: clamp(1rem, 3vw, 2.5rem);
+    }
+    .banner-wrap { position: relative; background: white; margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem); }
+    .banner-img {
+        width: 100%;
+        height: auto;
+        max-height: clamp(220px, 30vw, 480px);
+        object-fit: contain;
+        border-radius: 0.5rem;
+        display: block;
+    }
+    .banner-quote {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: flex-end;
+        padding-right: clamp(1rem, 5vw, 6rem);
+    }
+    .banner-quote p {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(0.75rem, 1.5vw, 1.25rem);
+        font-style: italic; color: black; line-height: 1.4; text-align: left;
+    }
+    .content-indent { padding-left: clamp(1rem, 3vw, 2.5rem); }
+    .faq-outer { padding-left: clamp(0.75rem, 3vw, 2rem); padding-right: clamp(0.75rem, 3vw, 2rem); margin-top: clamp(1.5rem, 3vw, 3rem); }
+    .faq-inner { max-width: clamp(500px, 90%, 900px); margin-left: auto; margin-right: auto; }
+    .faq-item { background-color: white; border-radius: 0.5rem; margin-bottom: clamp(0.5rem, 1vw, 1rem); transition: background-color 0.2s, box-shadow 0.2s, opacity 0.2s; }
+    .section-gap { margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem); }
+</style>
 
 <script>
 (function() {
     'use strict';
-
     function initFAQ() {
         const faqItems = document.querySelectorAll('.faq-item');
-
         console.log('FAQ Script loaded. Found ' + faqItems.length + ' items');
-
         faqItems.forEach((item, index) => {
-            const toggle = item.querySelector('.faq-toggle');
+            const toggle  = item.querySelector('.faq-toggle');
             const content = item.querySelector('.faq-content');
-            const icon = item.querySelector('.faq-icon');
-
-            // Click to toggle
+            const icon    = item.querySelector('.faq-icon');
             toggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-
+                e.preventDefault(); e.stopPropagation();
                 const isOpen = content.style.display === 'block';
-
-                // Close all other FAQs
                 faqItems.forEach(otherItem => {
                     if (otherItem !== item) {
-                        const otherContent = otherItem.querySelector('.faq-content');
-                        const otherIcon = otherItem.querySelector('.faq-icon');
-                        otherContent.style.display = 'none';
-                        otherIcon.style.transform = 'rotate(0deg)';
+                        otherItem.querySelector('.faq-content').style.display = 'none';
+                        otherItem.querySelector('.faq-icon').style.transform  = 'rotate(0deg)';
                     }
                 });
-
-                // Toggle current FAQ
-                if (isOpen) {
-                    content.style.display = 'none';
-                    icon.style.transform = 'rotate(0deg)';
-                } else {
-                    content.style.display = 'block';
-                    icon.style.transform = 'rotate(45deg)';
-                }
+                content.style.display = isOpen ? 'none'         : 'block';
+                icon.style.transform  = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
             });
-
-            // Hover effects (desktop only)
-            if (window.innerWidth >= 768) {
-                item.addEventListener('mouseenter', function() {
-                    item.style.backgroundColor = '#f9fafb';
-                    item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
-
-                    faqItems.forEach((otherItem, otherIndex) => {
-                        if (otherIndex !== index) {
-                            otherItem.style.opacity = '0.5';
-                        }
-                    });
-                });
-
-                item.addEventListener('mouseleave', function() {
-                    faqItems.forEach(otherItem => {
-                        otherItem.style.backgroundColor = 'white';
-                        otherItem.style.boxShadow = '';
-                        otherItem.style.opacity = '1';
-                    });
-                });
-            }
+            item.addEventListener('mouseenter', function() {
+                item.style.backgroundColor = '#f9fafb';
+                item.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06)';
+                faqItems.forEach((other, i) => { if (i !== index) other.style.opacity = '0.5'; });
+            });
+            item.addEventListener('mouseleave', function() {
+                faqItems.forEach(other => { other.style.backgroundColor = 'white'; other.style.boxShadow = ''; other.style.opacity = '1'; });
+            });
         });
     }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initFAQ);
-    } else {
-        initFAQ();
-    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initFAQ); } else { initFAQ(); }
 })();
 </script>
 @endsection

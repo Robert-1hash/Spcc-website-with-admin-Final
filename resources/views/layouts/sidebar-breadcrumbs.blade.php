@@ -175,7 +175,7 @@
                        ? 'bg-[#B5B3B3] text-gray-900'
                        : 'bg-[#2C2C2C] text-white hover:bg-[#3a3a3a]' }}"
         >
-            Basic Ed
+            Basic Education
             <svg id="basic-ed-tab-arrow" class="w-3 h-3 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
             </svg>

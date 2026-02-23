@@ -11,48 +11,78 @@
 @endsection
 
 @section('content')
-    <div>
-        <!-- Title -->
-        <h1 class="text-2xl md:text-3xl font-bold text-black mb-4 md:mb-6">
-            Nursery & Kinder
-        </h1>
 
-        <!-- Banner Image -->
-        <div class="mb-6 md:mb-8">
-            <img src="/images/academic-dropdown/preschool.png" alt="Preschool Students" class="w-full h-auto object-cover rounded">
+<div class="preschool-container">
+
+    {{-- Title --}}
+    <h1 class="preschool-title font-bold text-black section-gap mt-4">
+        Nursery &amp; Kinder
+    </h1>
+
+    {{-- Banner Image --}}
+    <div class="section-gap">
+        <img
+            src="/images/academic-dropdown/preschool.png"
+            alt="Preschool Students"
+            class="banner-img"
+        >
+    </div>
+
+    {{-- Content Section --}}
+    <div class="font-poppins preschool-body">
+
+        {{-- Why Early Childhood Education --}}
+        <div class="section-gap">
+            <h2 class="preschool-section-title font-bold text-black mb-4">
+                Why take the Early Childhood Education?
+            </h2>
+            <ul class="space-y-2 text-black content-indent">
+                <li>• Ensures gradual learning progression for young learners.</li>
+                <li>• Prepares students for the structured environment of Grade 1.</li>
+                <li>• It lays the foundation for a child's lifelong learning, social skills and overall development.</li>
+            </ul>
         </div>
 
-        <!-- Content Section -->
-        <div>
-            <div class="font-poppins grid grid-cols-1 gap-4 md:gap-6 text-base md:text-lg ml-4 md:ml-10">
-                <!-- Why Take Early Childhood Education -->
-                <div>
-                    <h2 class="text-lg md:text-xl font-bold text-black mb-4 md:mb-5">
-                        Why take the Early Childhood Education?
-                    </h2>
-                    <ul class="space-y-2 md:space-y-3 text-black ml-4 md:ml-10 leading-relaxed">
-                        <li>• Ensures gradual learning progression for young learners.</li>
-                        <li>• Prepares students for the structured environment of Grade 1.</li>
-                        <li>• It lays the foundation for a child's lifelong learning, social skills and overall development.</li>
-                    </ul>
-                </div>
+        {{-- Age Requirements --}}
+        <div class="section-gap">
+            <p class="mb-5 leading-relaxed">
+                Check out the age requirements for Nursery and Kinder enrollment at SPCC Caloocan.
+            </p>
 
-                <!-- Age Requirements -->
-                <div class="font-poppins mt-4 md:mt-5">
-                    <p class="mb-6 md:mb-10 leading-relaxed">
-                        Check out the age requirements for Nursery and Kinder enrollment at SPCC Caloocan.
-                    </p>
-                    <ul class="space-y-2 md:space-y-3 text-black ml-4 md:ml-0">
-                        <li>• <span class="font-bold">Nursery</span> - Must be 4 years old by September 30 of the school year.</li>
-                        <li>• <span class="font-bold">Kinder</span> - Must be 5 years old by September 30 of the school year.</li>
-                    </ul>
-                </div>
+            {{-- Responsive: list on small, table on medium+ --}}
+            <div class="hidden md:block">
+                <table class="age-table">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Age Requirement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">Nursery</td>
+                            <td>Must be 4 years old by September 30 of the school year.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">Kinder</td>
+                            <td>Must be 5 years old by September 30 of the school year.</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
+
+            {{-- Mobile fallback --}}
+            <ul class="space-y-2 text-black md:hidden content-indent">
+                <li>• <span class="font-bold">Nursery</span> — Must be 4 years old by September 30 of the school year.</li>
+                <li>• <span class="font-bold">Kinder</span> — Must be 5 years old by September 30 of the school year.</li>
+            </ul>
         </div>
 
-    {{-- FAQ Section - Separate Container --}}
-    <div class="faq-container px-4 sm:px-6">
-        <div class="max-w-5xl mx-auto">
+    </div>
+
+    {{-- FAQ Section --}}
+    <div class="faq-outer">
+        <div class="faq-inner">
             @php
             $enrollmentFaqs = [
                 [
@@ -83,66 +113,131 @@
             </x-faq-section>
         </div>
     </div>
-    </div>
+
+</div>
+<style>
+    /* Fluid typography using clamp for 14"–24" monitors */
+    .preschool-title {
+        font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    }
+    .preschool-section-title {
+        font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    }
+    .preschool-body {
+        font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+        line-height: 1.75;
+    }
+    .preschool-container {
+        max-width: clamp(640px, 90%, 1100px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: clamp(1rem, 3vw, 2.5rem);
+        padding-right: clamp(1rem, 3vw, 2.5rem);
+    }
+    .banner-img {
+        width: 100%;
+        height: auto;
+        max-height: clamp(220px, 30vw, 480px);
+        object-fit: contain;
+        border-radius: 0.5rem;
+        display: block;
+    }
+    /* Tablet and up: let clamp handle it naturally */
+    @media (min-width: 768px) {
+        .banner-img {
+        width: 100%;
+        height: auto;
+        max-height: clamp(220px, 30vw, 480px);
+        object-fit: contain;
+        border-radius: 0.5rem;
+        display: block;
+    }
+    }
+    .content-indent {
+        padding-left: clamp(1rem, 3vw, 2.5rem);
+    }
+    .faq-outer {
+        padding-left: clamp(0.75rem, 3vw, 2rem);
+        padding-right: clamp(0.75rem, 3vw, 2rem);
+        margin-top: clamp(1.5rem, 3vw, 3rem);
+    }
+    .faq-inner {
+        max-width: clamp(500px, 90%, 900px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+    /* FAQ item hover + spacing */
+    .faq-item {
+        background-color: white;
+        border-radius: 0.5rem;
+        margin-bottom: clamp(0.5rem, 1vw, 1rem);
+        transition: background-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+    /* Gap between sections */
+    .section-gap {
+        margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem);
+    }
+    .age-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
+    }
+    .age-table th,
+    .age-table td {
+        text-align: left;
+        padding: clamp(0.4rem, 0.8vw, 0.75rem) clamp(0.6rem, 1.2vw, 1.25rem);
+        border: 1px solid #e5e7eb;
+        font-size: clamp(0.85rem, 1vw, 1rem);
+    }
+    .age-table th {
+        background-color: #f3f4f6;
+        font-weight: 700;
+    }
+</style>
 
 <script>
-(function() {
+(function () {
     'use strict';
 
     function initFAQ() {
         const faqItems = document.querySelectorAll('.faq-item');
-
         console.log('FAQ Script loaded. Found ' + faqItems.length + ' items');
 
         faqItems.forEach((item, index) => {
-            const toggle = item.querySelector('.faq-toggle');
+            const toggle  = item.querySelector('.faq-toggle');
             const content = item.querySelector('.faq-content');
-            const icon = item.querySelector('.faq-icon');
+            const icon    = item.querySelector('.faq-icon');
 
-            // Click to toggle
-            toggle.addEventListener('click', function(e) {
+            toggle.addEventListener('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
 
                 const isOpen = content.style.display === 'block';
 
-                // Close all other FAQs
                 faqItems.forEach(otherItem => {
                     if (otherItem !== item) {
-                        const otherContent = otherItem.querySelector('.faq-content');
-                        const otherIcon = otherItem.querySelector('.faq-icon');
-                        otherContent.style.display = 'none';
-                        otherIcon.style.transform = 'rotate(0deg)';
+                        otherItem.querySelector('.faq-content').style.display = 'none';
+                        otherItem.querySelector('.faq-icon').style.transform  = 'rotate(0deg)';
                     }
                 });
 
-                // Toggle current FAQ
-                if (isOpen) {
-                    content.style.display = 'none';
-                    icon.style.transform = 'rotate(0deg)';
-                } else {
-                    content.style.display = 'block';
-                    icon.style.transform = 'rotate(45deg)';
-                }
+                content.style.display         = isOpen ? 'none'           : 'block';
+                icon.style.transform          = isOpen ? 'rotate(0deg)'   : 'rotate(45deg)';
             });
 
-            // Hover effects
-            item.addEventListener('mouseenter', function() {
+            item.addEventListener('mouseenter', function () {
                 item.style.backgroundColor = '#f9fafb';
-                item.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
-
-                faqItems.forEach((otherItem, otherIndex) => {
-                    if (otherIndex !== index) {
-                        otherItem.style.opacity = '0.5';
-                    }
+                item.style.boxShadow       = '0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06)';
+                faqItems.forEach((other, i) => {
+                    if (i !== index) other.style.opacity = '0.5';
                 });
             });
 
-            item.addEventListener('mouseleave', function() {
-                faqItems.forEach(otherItem => {
-                    otherItem.style.backgroundColor = 'white';
-                    otherItem.style.boxShadow = '';
-                    otherItem.style.opacity = '1';
+            item.addEventListener('mouseleave', function () {
+                faqItems.forEach(other => {
+                    other.style.backgroundColor = 'white';
+                    other.style.boxShadow       = '';
+                    other.style.opacity         = '1';
                 });
             });
         });

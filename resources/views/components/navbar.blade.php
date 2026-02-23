@@ -77,7 +77,7 @@
                 </button>
                 <div class="mobile-dropdown-content hidden text-sm bg-[#0D182F] w-full">
                     <a href="{{ route('abouthistory') }}" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">History</a>
-                    <a href="{{ route('aboutmvp') }}" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">Philosophy Mission Vision</a>
+                    <a href="{{ route('aboutmvp') }}" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">Mission, Vision, Core Values</a>
                     <a href="{{ route('aboutspcchymn') }}" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">SPCC Hymn</a>
                 </div>
             </div>
@@ -178,7 +178,7 @@
                 </div>
                 <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-72 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
                     <a href="{{ route('abouthistory') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('abouthistory') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }}">History</a>
-                    <a href="{{ route('aboutmvp') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('aboutmvp') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Philosophy Mission Vision</a>
+                    <a href="{{ route('aboutmvp') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('aboutmvp') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Mission, Vision, Core Values</a>
                     <a href="{{ route('aboutspcchymn') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('aboutspcchymn') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">SPCC Hymn</a>
                 </div>
             </div>
