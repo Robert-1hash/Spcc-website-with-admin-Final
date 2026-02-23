@@ -1080,6 +1080,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ══════════════════════════════════════════════════════════════════
     // ROUTE SYSTEM
+    // Key format: 'gate{id}-{facilityIndex}'
+    // facilityMapData index reference:
+    //   0  = Management Conference Room (Room 115)
+    //   1  = ITS & NCLA Office (Room 113)
+    //   2  = COMLAB 2 (Room 114)
+    //   3  = School Classroom (Room 115-120)
+    //   4  = Guidance Office (Room 122)
+    //   5  = CIT Room (Room 126)
+    //   6  = CIT Computer Laboratory (Room 127)
+    //   7  = Human Resources
+    //   8  = Accounting Office (Room 102)
+    //   9  = Registrar's Office (Room 108)
+    //   10 = CIT Room (Room 109-107)
+    //   11 = ITSA Office (Room 106)
+    //   12 = Marketing Office
+    //   13 = OSSA Office
+    //   14 = Library
+    //   15 = Multimedia & Communication Dept. Office (Room 131)
+    //   16 = BED Faculty (Room 136)
+    //   17 = Clinic Room (Room 137)
+    //   18 = Canteen
+    //   19 = Principal Office
+    //   20 = Restroom
+    //   21 = Sports & Cultural Center
+    //   22 = Gate 0  (start point, no route)
+    //   23 = Gate 6  (start point, no route)
+    //   24 = Gate 7  (start point, no route)
     // ══════════════════════════════════════════════════════════════════
 
     const GATES = [
@@ -1091,59 +1118,92 @@ document.addEventListener('DOMContentLoaded', function() {
     const GATE_INDICES = new Set([22, 23, 24]);
 
     const ROUTES = {
-        'gate0-8':  [[1160,2208],[1160,2808],[1629,2808]],
-        'gate0-1':  [[1160,2208],[1160,1334],[2591,1334],[2591,1729]],
-        'gate0-2':  [[1160,2208],[1160,1334],[3587,1334],[3587,1729]],
-        'gate0-9':  [[1160,2208],[2744,2208],[2744,3410],[2414,3410]],
+
+        // ── ITS & NCLA Office — Room 113 (index 1) ───────────────────
+        'gate0-1':  [[1160,2208],[2591,2208],[2591,1729]],
+        'gate6-1':  [[10715,6950],[10715,3250],[3400,3250],[3400,2200],[2591,2200],[2591,1729]],
+        'gate7-1':  [[10715,1334],[10715,3250],[3400,3250],[3400,2200],[2591,2200],[2591,1729]],
+
+        // ── COMLAB 2 — Room 114 (index 2) ────────────────────────────
+        'gate0-2':  [[1160,2208],[3587,2208],[3587,1729]],
+        'gate6-2':  [[10715,6950],[10715,3250],[3400,3250],[3400,2200],[3587,2200],[3587,1729]],
+        'gate7-2':  [[10715,1334],[10715,3250],[3400,3250],[3400,2200],[3587,2200],[3587,1729]],
+
+        // ── Guidance Office — Room 122 (index 4) ─────────────────────
+        'gate0-4':  [[1160,2208],[6930,2208], [6930,2858],[7236,2858]],
+        'gate6-4':  [[10715,6950],[10715,3250],[6930,3250],[6930,2858],[7236,2858]],
+        'gate7-4':  [[10715,1334],[10715,3250],[6930,3250],[6930,2858],[7236,2858]],
+
+        // ── Human Resources (index 7) ─────────────────────────────────
+        'gate0-7':  [[1160,2208],[3400,2200],[3400,2630],[3008,2630]],
+        'gate6-7':  [[10715,6950],[10715,3250],[3400,3250],[3400,2630],[3008,2630]],
+        'gate7-7':  [[10715,1334],[10715,3250],[3400,3250],[3400,2630],[3008,2630]],
+
+        // ── Accounting Office — Room 102 (index 8) ───────────────────
+        'gate0-8':  [[1160,2208],[1629,2208],[1629,2808]],
+        'gate6-8':  [[10715,6950],[10715,3250],[3400,3250],[3400,2200],[1650,2200],[1650,2700]],
+        'gate7-8':  [[10715,1334],[10715,3250],[3400,3250],[3400,2200],[1650,2200],[1650,2700]],
+
+        // ── Registrar's Office — Room 108 (index 9) ──────────────────
+        'gate0-9':  [[1160,2208],[3400,2200],[3400,3410],[2414,3410]],
+        'gate6-9':  [[10715,6950],[10715,3250],[3400,3250],[3400,3410],[2414,3410]],
+        'gate7-9':  [[10715,1334],[10715,3250],[3400,3250],[3400,3410],[2414,3410]],
+
+        // ── CIT Room — Room 109-107 (index 10) ───────────────────────
         'gate0-10': [[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4663],[2433,4663]],
-        'gate0-11': [[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,5123],[2433,5123]],
-        'gate0-12': [[1160,2208],[2744,2208],[2744,3140],[3224,3140],[3224,3722]],
-        'gate0-13': [[1160,2208],[2744,2208],[2744,3140],[3474,3140],[3474,3722]],
-        'gate0-14': [[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4726],[3277,4726]],
-        'gate0-15': [[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,5311],[4433,5311]],
-        'gate0-16': [[1160,2208],[6456,2208],[6456,3697]],
-        'gate0-17': [[1160,2208],[7433,2208],[7433,3697],[7598,3697]],
-        'gate0-18': [[1160,2208],[7433,2208],[7433,3697],[9200,3697]],
-        'gate0-19': [[1160,2208],[1160,6950],[10631,6950],[10631,6334],[10212,6334]],
-        'gate0-21': [[1160,2208],[7433,2208],[7433,1334],[9072,1334],[9072,2265]],
-        'gate0-4':  [[1160,2208],[7236,2208],[7236,2858]],
-        'gate0-7':  [[1160,2208],[3008,2208],[3008,2630]],
-
-        'gate6-8':  [[10631,6950],[1160,6950],[1160,2808],[1629,2808]],
-        'gate6-1':  [[10631,6950],[1160,6950],[1160,1334],[2591,1334],[2591,1729]],
-        'gate6-2':  [[10631,6950],[1160,6950],[1160,1334],[3587,1334],[3587,1729]],
-        'gate6-9':  [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3410],[2414,3410]],
         'gate6-10': [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4663],[2433,4663]],
-        'gate6-11': [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,5123],[2433,5123]],
-        'gate6-12': [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3140],[3224,3140],[3224,3722]],
-        'gate6-13': [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3140],[3474,3140],[3474,3722]],
-        'gate6-14': [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4726],[3277,4726]],
-        'gate6-15': [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,5311],[4433,5311]],
-        'gate6-16': [[10631,6950],[10631,2208],[6456,2208],[6456,3697]],
-        'gate6-17': [[10631,6950],[10631,2208],[7433,2208],[7433,3697],[7598,3697]],
-        'gate6-18': [[10631,6950],[10631,2208],[7433,2208],[7433,3697],[9200,3697]],
-        'gate6-19': [[10631,6950],[10631,6334],[10212,6334]],
-        'gate6-21': [[10631,6950],[10631,1334],[9072,1334],[9072,2265]],
-        'gate6-4':  [[10631,6950],[10631,2208],[7236,2208],[7236,2858]],
-        'gate6-7':  [[10631,6950],[1160,6950],[1160,2208],[3008,2208],[3008,2630]],
-
-        'gate7-8':  [[10631,1334],[1160,1334],[1160,2808],[1629,2808]],
-        'gate7-1':  [[10631,1334],[2591,1334],[2591,1729]],
-        'gate7-2':  [[10631,1334],[3587,1334],[3587,1729]],
-        'gate7-9':  [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3410],[2414,3410]],
         'gate7-10': [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4663],[2433,4663]],
-        'gate7-11': [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,5123],[2433,5123]],
-        'gate7-12': [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3140],[3224,3140],[3224,3722]],
-        'gate7-13': [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3140],[3474,3140],[3474,3722]],
-        'gate7-14': [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4726],[3277,4726]],
-        'gate7-15': [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,5311],[4433,5311]],
-        'gate7-16': [[10631,1334],[6456,1334],[6456,3697]],
-        'gate7-17': [[10631,1334],[7433,1334],[7433,3697],[7598,3697]],
-        'gate7-18': [[10631,1334],[7433,1334],[7433,3697],[9200,3697]],
-        'gate7-19': [[10631,1334],[10631,6334],[10212,6334]],
-        'gate7-21': [[10631,1334],[9072,1334],[9072,2265]],
-        'gate7-4':  [[10631,1334],[7236,1334],[7236,2208],[7236,2858]],
-        'gate7-7':  [[10631,1334],[1160,1334],[1160,2208],[3008,2208],[3008,2630]],
+
+        // ── ITSA Office — Room 106 (index 11) ────────────────────────
+        'gate0-11': [[1160,2208],[3400,2200],[3400,3410],[2854,3410],[2854,5123],[2433,5123]],
+        'gate6-11': [[10715,6950],[10715,3250],[3400,3250],[3400,3410],[2854,3410],[2854,5123],[2433,5123]],
+        'gate7-11': [[10715,1334],[10715,3250],[3400,3250],[3400,3410],[2854,3410],[2854,5123],[2433,5123]],
+
+        // ── Marketing Office (index 12) ───────────────────────────────
+        'gate0-12': [[1160,2208],[3400,2200],[3400,3410],[3224,3410],[3224,3722]],
+        'gate6-12': [[10715,6950],[10715,3250],[3400,3250],[3400,3410],[3224,3410],[3224,3722]],
+        'gate7-12': [[10715,1334],[10715,3250],[3400,3250],[3400,3410],[3224,3410],[3224,3722]],
+
+        // ── OSSA Office (index 13) ────────────────────────────────────
+        'gate0-13': [[1160,2208],[3400,2200],[3400,3410],[3474,3410],[3474,3722]],
+        'gate6-13': [[10715,6950],[10715,3250],[3474,3250],[3474,3722]],
+        'gate7-13': [[10715,1334],[10715,3250],[3474,3250],[3474,3722]],
+
+        // ── Library (index 14) ────────────────────────────────────────
+        'gate0-14': [[1160,2208],[3400,2200],[3400,3410],[3650,3410],[3650,4726],[3277,4726]],
+        'gate6-14': [[10715,6950],[10715,3250],[3650,3250],[3650,3410],[3650,4726],[3277,4726]],
+        'gate7-14': [[10715,1334],[10715,3250],[3650,3250],[3650,3410],[3650,4726],[3277,4726]],
+
+        // ── Multimedia & Communication Dept. Office — Room 131 (index 15) ──
+        'gate0-15': [[1160,2208],[3400,2200],[3400,3410],[3950,3410],[3950,5311],[4433,5311]],
+        'gate6-15': [[10715,6950],[10715,3250],[3950,3250],[3950,3410],[3950,5311],[4433,5311]],
+        'gate7-15': [[10715,1334],[10715,3250],[3950,3250],[3950,3410],[3950,5311],[4433,5311]],
+
+        // ── BED Faculty — Room 136 (index 16) ────────────────────────
+        'gate0-16': [[1160,2208],[6930,2208],[6930,3250],[6456,3250],[6456,3697]],
+        'gate6-16': [[10715,6950],[10715,3250],[6456,3250],[6456,3697]],
+        'gate7-16': [[10715,1334],[10715,3250],[6456,3250],[6456,3697]],
+
+        // ── Clinic Room — Room 137 (index 17) ────────────────────────
+        'gate0-17': [[1160,2208],[6930,2208],[6930,3250],[7598,3250],[7598,3697]],
+        'gate6-17': [[10715,6950],[10715,3250],[7598,3250],[7598,3697]],
+        'gate7-17': [[10715,1334],[10715,3250],[7598,3250],[7598,3697]],
+
+        // ── Canteen (index 18) ────────────────────────────────────────
+        'gate0-18': [[1160,2208],[6930,2208],[6930,3250],[9200,3250],[9200,3697]],
+        'gate6-18': [[10715,6950],[10715,3250],[9200,3250],[9200,3697]],
+        'gate7-18': [[10715,1334],[10715,3250],[9200,3250],[9200,3697]],
+
+        // ── Principal Office (index 19) ───────────────────────────────
+        'gate0-19': [[1160,2208],[3400,2200],[3400,3250],[10715,3250],[10715,6334],[10212,6334]],
+        'gate6-19': [[10715,6950],[10715,6334],[10212,6334]],
+        'gate7-19': [[10715,1334],[10715,6334],[10212,6334]],
+
+        // ── Sports & Cultural Center (index 21) ───────────────────────
+        'gate0-21': [[1160,2208],[6930,2208],[6930,3250],[9072,3250],[9072,2265]],
+        'gate6-21': [[10715,6950],[10715,3250],[9072,3250],[9072,2265]],
+        'gate7-21': [[10715,1334],[10715,3250],[9072,3250],[9072,2265]],
+
     };
 
     // ── Route draw/clear helpers ──────────────────────────────────────
@@ -1378,6 +1438,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // PAN & ZOOM
     // ══════════════════════════════════════════════════════════════════
     let isPanning = false;
+    let didDrag   = false; // ← tracks whether a real drag occurred
     let startPoint = { x: 0, y: 0 };
     let currentTransform = { x: 0, y: 0, scale: 1 };
     const minScale = 0.5, maxScale = 3;
@@ -1475,6 +1536,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (e.target.closest('#facilityTooltip')) return;
             if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
             isPanning = true;
+            didDrag   = false; // reset drag flag on each new mousedown
             startPoint = { x: e.clientX - currentTransform.x, y: e.clientY - currentTransform.y };
             svgContainer.classList.add('panning');
         });
@@ -1499,6 +1561,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('mousemove', (e) => {
         if (!isPanning) return;
         e.preventDefault();
+        didDrag = true; // mark that an actual drag movement happened
         currentTransform.x = e.clientX - startPoint.x;
         currentTransform.y = e.clientY - startPoint.y;
         updateTransform();
@@ -1507,10 +1570,12 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('mouseup', () => {
         isPanning = false;
         if (svgContainer) svgContainer.classList.remove('panning');
+        // Note: didDrag stays true here so the subsequent click event can check it
     });
 
     // ── Touch pan + pinch ────────────────────────────────────────────
     let lastPinchDistance = null;
+    let didTouchDrag = false; // separate flag for touch drags
 
     function getTouchDistance(touches) {
         const dx = touches[0].clientX - touches[1].clientX;
@@ -1525,6 +1590,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
             if (e.touches.length === 1) {
                 isPanning = true;
+                didTouchDrag = false;
                 startPoint = { x: e.touches[0].clientX - currentTransform.x, y: e.touches[0].clientY - currentTransform.y };
             } else if (e.touches.length === 2) {
                 isPanning = false;
@@ -1537,10 +1603,12 @@ document.addEventListener('DOMContentLoaded', function() {
             if (e.target.closest('#facilityTooltip')) return;
             e.preventDefault();
             if (e.touches.length === 1 && isPanning) {
+                didTouchDrag = true;
                 currentTransform.x = e.touches[0].clientX - startPoint.x;
                 currentTransform.y = e.touches[0].clientY - startPoint.y;
                 updateTransform();
             } else if (e.touches.length === 2 && lastPinchDistance !== null) {
+                didTouchDrag = true;
                 const newDist     = getTouchDistance(e.touches);
                 const scaleFactor = newDist / lastPinchDistance;
                 const newScale    = Math.min(maxScale, Math.max(minScale, currentTransform.scale * scaleFactor));
@@ -1559,6 +1627,8 @@ document.addEventListener('DOMContentLoaded', function() {
         svgContainer.addEventListener('touchend', (e) => {
             if (e.touches.length < 2) lastPinchDistance = null;
             if (e.touches.length === 0) isPanning = false;
+            // Reset touch drag flag after a short delay so tap events fire first
+            setTimeout(() => { didTouchDrag = false; }, 50);
         }, { passive: true });
     }
 
@@ -1602,13 +1672,13 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!fd || !tooltip) return;
 
             function populateTooltip() {
-                const tooltipTitle       = document.getElementById('tooltipTitle');
-                const tooltipImage       = document.getElementById('tooltipImage');
-                const emptyState         = document.getElementById('tooltipEmptyState');
-                const content            = document.getElementById('tooltipContent');
+                const tooltipTitle = document.getElementById('tooltipTitle');
+                const tooltipImage = document.getElementById('tooltipImage');
+                const emptyState   = document.getElementById('tooltipEmptyState');
+                const content      = document.getElementById('tooltipContent');
 
-                if (tooltipTitle)       tooltipTitle.textContent       = fd.name;
-                if (tooltipImage)       { tooltipImage.src = fd.image; tooltipImage.alt = fd.name; }
+                if (tooltipTitle) tooltipTitle.textContent = fd.name;
+                if (tooltipImage) { tooltipImage.src = fd.image; tooltipImage.alt = fd.name; }
 
                 if (emptyState) emptyState.classList.add('hidden');
                 if (content)    { content.classList.remove('hidden'); content.style.display = 'flex'; }
@@ -1654,8 +1724,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Click outside map resets pin
+    // ── Click outside map resets pin ─────────────────────────────────
+    // IMPORTANT: Guard against clicks that are really the end of a drag.
     document.addEventListener('click', (e) => {
+        // If a mouse drag just occurred, swallow this click and reset the flag
+        if (didDrag) {
+            didDrag = false;
+            return;
+        }
         if (!isPinned) return;
         if (tooltip && tooltip.contains(e.target)) return;
         if (e.target.closest('.facility-area')) return;
