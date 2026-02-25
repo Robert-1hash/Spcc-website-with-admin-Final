@@ -106,7 +106,7 @@
                     </div>
                 </div>
                 <div class="history-desc-gap">
-                    <p class="font-poppins tracking-wider text-gray-800 history-subtitle leading-relaxed text-justify mb-3 font-bold">One Roof, Endless Opportunities.</p>
+                    <p class="font-poppins tracking-wide text-gray-800 history-subtitle leading-relaxed text-justify mb-3 font-bold">One Roof, Endless Opportunities.</p>
                     <p class="tracking-wider text-gray-800 history-body leading-relaxed text-justify">
                         Systems Plus Computer College of Caloocan Inc. was established. It offered four (4) level of schooling: Pre-school, Elementary, Secondary and College.
                     </p>
@@ -188,12 +188,12 @@
                 <div class="history-desc-gap">
                     <p class="font-poppins tracking-wider text-gray-800 history-subtitle leading-relaxed text-justify mb-3 font-bold">Growing Together</p>
                     <p class="tracking-wider text-gray-800 history-body leading-relaxed text-justify">
-                        - Due to the growing population, the Basic Education Department was divided into two (2) departments: Grade School and High School, with each department having its own Principal.
+                        Due to the growing population, the Basic Education Department was divided into two (2) departments: Grade School and High School, with each department having its own Principal.
                     </p>
                 </div>
                 <div class="mb-6 sm:mb-8 w-full">
                     <p class="tracking-wider text-gray-800 history-body leading-relaxed text-justify">
-                        - With the continuous improvement of education in the Philippines and the emergence of a new curriculum, the Grade School and High School levels were merged into the Basic Education Department and the Senior High School level was added, which helped attract more enrollees.
+                        With the continuous improvement of education in the Philippines and the emergence of a new curriculum, the Grade School and High School levels were merged into the Basic Education Department and the Senior High School level was added, which helped attract more enrollees.
                     </p>
                 </div>
                 <div class="w-full mb-30">
@@ -228,7 +228,7 @@
                 <div class="history-desc-gap">
                     <p class="font-poppins tracking-wider text-gray-800 history-subtitle leading-relaxed text-justify mb-3 font-bold">Building More Than Structures</p>
                     <p class="tracking-wider text-gray-800 history-body leading-relaxed text-justify">
-                        - Marked as the "Golden Years of Infrastructure" due to the simultaneous development of buildings, such as the Lourdes Building for Senior High School students, and the SPCC New Gymnasium, which helped the school gain greater popularity in sports.
+                        Marked as the "Golden Years of Infrastructure" due to the simultaneous development of buildings, such as the Lourdes Building for Senior High School students, and the SPCC New Gymnasium, which helped the school gain greater popularity in sports.
                     </p>
                 </div>
                 <div class="w-full mb-30">
@@ -271,7 +271,7 @@
                 <div class="history-desc-gap">
                     <p class="font-poppins tracking-wider text-gray-800 history-subtitle leading-relaxed text-justify mb-3 font-bold">Three Departments, One Vision</p>
                     <p class="tracking-wider text-gray-800 history-body leading-relaxed text-justify">
-                        - The Basic Education Department was divided into three (3) departments: Grade School, Junior High School, and Senior High School, with each department having its own set of administrators.
+                        The Basic Education Department was divided into three (3) departments: Grade School, Junior High School, and Senior High School, with each department having its own set of administrators.
                     </p>
                 </div>
                 <div class="w-full mb-30">
@@ -353,11 +353,11 @@
 <style>
     .history-container {
         width: 100%;
-        max-width: clamp(640px, 90%, 1100px);
+        max-width: clamp(900px, 95%, 1400px);
         margin-left: auto;
         margin-right: auto;
-        padding-left: clamp(1rem, 3vw, 2.5rem);
-        padding-right: clamp(1rem, 3vw, 2.5rem);
+        padding-left: clamp(1rem, 2vw, 2rem);
+        padding-right: clamp(1rem, 2vw, 2rem);
     }
     .history-section {
         margin-bottom: clamp(2rem, 4vw, 4rem);

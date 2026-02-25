@@ -112,11 +112,11 @@
 <style>
     /* Fluid responsive styles */
     .enroll-proc-container {
-        max-width: clamp(640px, 90%, 1100px);
+        max-width: clamp(900px, 95%, 1400px);  /* was clamp(640px, 90%, 1100px) */
         margin-left: auto;
         margin-right: auto;
-        padding-left: clamp(1rem, 3vw, 2.5rem);
-        padding-right: clamp(1rem, 3vw, 2.5rem);
+        padding-left: clamp(1rem, 2vw, 2rem);   /* was clamp(1rem, 3vw, 2.5rem) */
+        padding-right: clamp(1rem, 2vw, 2rem);  /* was clamp(1rem, 3vw, 2.5rem) */
     }
     .enroll-proc-heading {
         font-size: clamp(1.25rem, 2vw, 1.75rem);
@@ -146,11 +146,17 @@
         animation: fadeInUp 0.6s ease-out forwards;
         opacity: 0;
     }
-    * {
+    .faq-item,
+    .step-num {
         transition-property: transform, box-shadow;
         transition-duration: 0.2s;
         transition-timing-function: ease-in-out;
     }
+    .bg-white.min-h-screen {
+    position: relative;
+    z-index: 0;
+}
+
 </style>
 
 <script>

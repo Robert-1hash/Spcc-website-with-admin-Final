@@ -73,6 +73,7 @@
                 <div class="text-center">
                     <h4 class="font-bold text-base mb-4">Admission</h4>
                     <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-white transition">Pre-School</a></li>
                         <li><a href="#" class="hover:text-white transition">Grade School</a></li>
                         <li><a href="#" class="hover:text-white transition">Junior High School</a></li>
                         <li><a href="#" class="hover:text-white transition">Senior High School</a></li>
@@ -83,10 +84,9 @@
                 <div class="text-center">
                     <h4 class="font-bold text-base mb-4">Branches</h4>
                     <ul class="space-y-2 text-sm text-gray-300">
-                        <li><a href="#" class="hover:text-white transition">SPCF Main Campus</a></li>
+                        <li><a href="https://www.spcf.edu.ph" class="hover:text-white transition">SPCF Main Campus</a></li>
                         <li><a href="#" class="hover:text-white transition">SPCF Miranda Extension</a></li>
-                        <li><a href="#" class="hover:text-white transition">SPCC San Fernando</a></li>
-                        <li><a href="#" class="hover:text-white transition">SPCC Cubao</a></li>
+                        <li><a href="https://www.systemsplus.edu.ph/spcc/home.php" class="hover:text-white transition">SPCC Cubao</a></li>
                     </ul>
                 </div>
 
@@ -128,6 +128,7 @@
             <div>
                 <h4 class="font-bold text-sm mb-3 underline">Admission</h4>
                 <ul class="space-y-2 text-xs text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Pre-School</a></li>
                     <li><a href="#" class="hover:text-white transition">Grade School</a></li>
                     <li><a href="#" class="hover:text-white transition">Junior High School</a></li>
                     <li><a href="#" class="hover:text-white transition">Senior High School</a></li>
@@ -138,10 +139,9 @@
             <div>
                 <h4 class="font-bold text-sm mb-3 underline">Branches</h4>
                 <ul class="space-y-2 text-xs text-gray-300">
-                    <li><a href="#" class="hover:text-white transition">SPCF Main Campus</a></li>
+                    <li><a href="https://www.spcf.edu.ph" class="hover:text-white transition">SPCF Main Campus</a></li>
                     <li><a href="#" class="hover:text-white transition">SPCF Miranda Extension</a></li>
-                    <li><a href="#" class="hover:text-white transition">SPCC San Fernando</a></li>
-                    <li><a href="#" class="hover:text-white transition">SPCC Cubao</a></li>
+                    <li><a href="https://www.systemsplus.edu.ph/spcc/home.php" class="hover:text-white transition">SPCC Cubao</a></li>
                 </ul>
             </div>
         </div>

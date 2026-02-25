@@ -274,64 +274,58 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ==================== DEFAULT SLIDESHOW FUNCTIONS ====================
     function startDefaultSlideshow() {
-        const allImages = getAllFacilityImages();
-        let currentImageIndex = 0;
+    const allImages = getAllFacilityImages();
+    let currentImageIndex = 0;
+    let activeBgIndex = 0;
 
-        // Stop any existing interval
-        if (slideshowInterval) {
-            clearInterval(slideshowInterval);
-        }
+    if (slideshowInterval) clearInterval(slideshowInterval);
+    stopInactivityTimer();
 
-        // Stop inactivity timer when slideshow starts
-        stopInactivityTimer();
-
-        // Hide the entire bottom content section (parent container)
-        const bottomContent = document.querySelector('.hidden.md\\:block .absolute.bottom-0');
-        if (bottomContent) {
-            bottomContent.style.display = 'none';
-        }
-
-        // Hide title, description, and carousel
-        if (facilityTitle) facilityTitle.style.display = 'none';
-        if (facilityDescription) facilityDescription.style.display = 'none';
-        if (carouselTrack && carouselTrack.parentElement) {
-            carouselTrack.parentElement.parentElement.style.display = 'none';
-        }
-
-        // Set initial image
-        if (backgrounds.length > 0) {
-            backgrounds.forEach((bg, i) => {
-                if (i === 0) {
-                    bg.style.backgroundImage = `url('${allImages[0]}')`;
-                    bg.classList.add('active');
-                    bg.classList.remove('opacity-0');
-                } else {
-                    bg.classList.add('opacity-0');
-                    bg.classList.remove('active');
-                }
-            });
-        }
-
-        // Start slideshow
-        slideshowInterval = setInterval(() => {
-            currentImageIndex = (currentImageIndex + 1) % allImages.length;
-
-            if (backgrounds.length > 0) {
-                // Find currently active background
-                const activeIndex = Array.from(backgrounds).findIndex(bg => bg.classList.contains('active'));
-                const nextIndex = (activeIndex + 1) % backgrounds.length;
-
-                // Update next background image
-                backgrounds[nextIndex].style.backgroundImage = `url('${allImages[currentImageIndex]}')`;
-
-                // Fade transition
-                backgrounds[activeIndex].classList.add('opacity-0');
-                backgrounds[activeIndex].classList.remove('active');
-                backgrounds[nextIndex].classList.remove('opacity-0');
-                backgrounds[nextIndex].classList.add('active');
-            }
-        }, 3000); // Change image every 3 seconds
+    const bottomContent = document.querySelector('.hidden.md\\:block .absolute.bottom-0');
+    if (bottomContent) bottomContent.style.display = 'none';
+    if (facilityTitle) facilityTitle.style.display = 'none';
+    if (facilityDescription) facilityDescription.style.display = 'none';
+    if (carouselTrack && carouselTrack.parentElement) {
+        carouselTrack.parentElement.parentElement.style.display = 'none';
     }
+
+    if (backgrounds.length >= 2) {
+        // Load current image into bg[0], preload next into bg[1]
+        backgrounds[0].style.backgroundImage = `url('${allImages[0]}')`;
+        backgrounds[1].style.backgroundImage = `url('${allImages[1] || allImages[0]}')`;
+
+        backgrounds[0].classList.add('active');
+        backgrounds[0].classList.remove('opacity-0');
+        backgrounds[1].classList.remove('active');
+        backgrounds[1].classList.add('opacity-0');
+    }
+
+    slideshowInterval = setInterval(() => {
+        const nextImageIndex = (currentImageIndex + 1) % allImages.length;
+        const nextBgIndex = activeBgIndex === 0 ? 1 : 0;
+        const hiddenBg = backgrounds[nextBgIndex];
+        const activeBg = backgrounds[activeBgIndex];
+
+        // Step 1: The hidden div already has the next image preloaded — crossfade now
+        activeBg.classList.add('opacity-0');
+        activeBg.classList.remove('active');
+        hiddenBg.classList.remove('opacity-0');
+        hiddenBg.classList.add('active');
+
+        // Step 2: After fade completes (1s), silently load the AFTER-next image
+        // into the now-hidden div so it's ready for the next tick
+        const afterNextImageIndex = (nextImageIndex + 1) % allImages.length;
+        setTimeout(() => {
+            // Only update if still running (not stopped by user)
+            if (slideshowInterval) {
+                activeBg.style.backgroundImage = `url('${allImages[afterNextImageIndex]}')`;
+            }
+        }, 1100); // slightly after the 1s CSS transition finishes
+
+        currentImageIndex = nextImageIndex;
+        activeBgIndex = nextBgIndex;
+    }, 3500); // slightly longer interval gives transition room to breathe
+}
 
     function stopDefaultSlideshow() {
         if (slideshowInterval) {
@@ -358,59 +352,53 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Mobile slideshow
     function startDefaultSlideshowMobile() {
-        const allImages = getAllFacilityImages();
-        let currentImageIndex = 0;
+    const allImages = getAllFacilityImages();
+    let currentImageIndex = 0;
+    let activeBgIndex = 0;
 
-        if (slideshowIntervalMobile) {
-            clearInterval(slideshowIntervalMobile);
-        }
+    if (slideshowIntervalMobile) clearInterval(slideshowIntervalMobile);
+    stopInactivityTimerMobile();
 
-        // Stop inactivity timer when slideshow starts
-        stopInactivityTimerMobile();
-
-        // Hide the entire mobile content section (parent container)
-        const mobileContent = document.querySelector('.md\\:hidden .relative.w-full.bg-black');
-        if (mobileContent) {
-            mobileContent.style.display = 'none';
-        }
-
-        // Hide title, description, and carousel
-        if (facilityTitleMobile) facilityTitleMobile.style.display = 'none';
-        if (facilityDescriptionMobile) facilityDescriptionMobile.style.display = 'none';
-        if (carouselTrackMobile && carouselTrackMobile.parentElement) {
-            carouselTrackMobile.parentElement.parentElement.style.display = 'none';
-        }
-
-        // Set initial image
-        if (backgroundsMobile.length > 0) {
-            backgroundsMobile.forEach((bg, i) => {
-                if (i === 0) {
-                    bg.style.backgroundImage = `url('${allImages[0]}')`;
-                    bg.classList.add('active');
-                    bg.classList.remove('opacity-0');
-                } else {
-                    bg.classList.add('opacity-0');
-                    bg.classList.remove('active');
-                }
-            });
-        }
-
-        slideshowIntervalMobile = setInterval(() => {
-            currentImageIndex = (currentImageIndex + 1) % allImages.length;
-
-            if (backgroundsMobile.length > 0) {
-                const activeIndex = Array.from(backgroundsMobile).findIndex(bg => bg.classList.contains('active'));
-                const nextIndex = (activeIndex + 1) % backgroundsMobile.length;
-
-                backgroundsMobile[nextIndex].style.backgroundImage = `url('${allImages[currentImageIndex]}')`;
-
-                backgroundsMobile[activeIndex].classList.add('opacity-0');
-                backgroundsMobile[activeIndex].classList.remove('active');
-                backgroundsMobile[nextIndex].classList.remove('opacity-0');
-                backgroundsMobile[nextIndex].classList.add('active');
-            }
-        }, 3000);
+    const mobileContent = document.querySelector('.md\\:hidden .relative.w-full.bg-black');
+    if (mobileContent) mobileContent.style.display = 'none';
+    if (facilityTitleMobile) facilityTitleMobile.style.display = 'none';
+    if (facilityDescriptionMobile) facilityDescriptionMobile.style.display = 'none';
+    if (carouselTrackMobile && carouselTrackMobile.parentElement) {
+        carouselTrackMobile.parentElement.parentElement.style.display = 'none';
     }
+
+    if (backgroundsMobile.length >= 2) {
+        backgroundsMobile[0].style.backgroundImage = `url('${allImages[0]}')`;
+        backgroundsMobile[1].style.backgroundImage = `url('${allImages[1] || allImages[0]}')`;
+
+        backgroundsMobile[0].classList.add('active');
+        backgroundsMobile[0].classList.remove('opacity-0');
+        backgroundsMobile[1].classList.remove('active');
+        backgroundsMobile[1].classList.add('opacity-0');
+    }
+
+    slideshowIntervalMobile = setInterval(() => {
+        const nextImageIndex = (currentImageIndex + 1) % allImages.length;
+        const nextBgIndex = activeBgIndex === 0 ? 1 : 0;
+        const hiddenBg = backgroundsMobile[nextBgIndex];
+        const activeBg = backgroundsMobile[activeBgIndex];
+
+        activeBg.classList.add('opacity-0');
+        activeBg.classList.remove('active');
+        hiddenBg.classList.remove('opacity-0');
+        hiddenBg.classList.add('active');
+
+        const afterNextImageIndex = (nextImageIndex + 1) % allImages.length;
+        setTimeout(() => {
+            if (slideshowIntervalMobile) {
+                activeBg.style.backgroundImage = `url('${allImages[afterNextImageIndex]}')`;
+            }
+        }, 1100);
+
+        currentImageIndex = nextImageIndex;
+        activeBgIndex = nextBgIndex;
+    }, 3500);
+}
 
     function stopDefaultSlideshowMobile() {
         if (slideshowIntervalMobile) {
@@ -1025,6 +1013,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Start default slideshow for both desktop and mobile
     startDefaultSlideshow();
     startDefaultSlideshowMobile();
+
+    
 });
 
 

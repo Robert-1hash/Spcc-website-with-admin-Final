@@ -197,7 +197,7 @@
         </button>
 
     </div>
-
+@include('components.facilities-modal')
     <script>
         (function () {
             'use strict';

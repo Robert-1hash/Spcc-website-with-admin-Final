@@ -40,6 +40,6 @@
         @include('components.footer')
 
     </div>
-
+@include('components.facilities-modal')
 </body>
 </html>

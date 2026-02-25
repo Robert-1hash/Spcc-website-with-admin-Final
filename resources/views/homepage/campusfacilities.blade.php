@@ -1,5 +1,5 @@
 {{-- Facilities Title Section --}}
-<div class="snap-section">
+<div class="snap-section" id="facilities">
 <div class="bg-[#1D1D1D] py-2 shadow-md">
     <h1 class="font-bebas text-center text-white text-3xl sm:text-4xl font-400 tracking-[2px] py-3 sm:py-4 border-t border-b border-white">
         FACILITIES

@@ -23,11 +23,13 @@
         </div>
     </div>
 
-    {{-- Mobile Sidebar Overlay --}}
-    <div id="mobile-overlay" class="lg:hidden fixed inset-0 bg-black/50 z-[45] opacity-0 invisible transition-all duration-300"></div>
+    {{-- Mobile Sidebar Overlay
+         FIX: Added pointer-events-none by default so it NEVER blocks clicks when hidden.
+         JS will toggle pointer-events-auto only when truly open. --}}
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/50 z-[45] opacity-0 invisible pointer-events-none transition-all duration-300"></div>
 
     {{-- Mobile Sidebar Panel --}}
-    <nav id="mobile-sidebar" class="lg:hidden fixed top-0 left-0 h-full bg-[#071E4F] z-[9999] transform -translate-x-full transition-transform duration-300 overflow-y-auto shadow-2xl" style="width: 200px; min-width: 200px; max-width: 200px;">
+    <nav id="mobile-sidebar" class="fixed top-0 left-0 h-full bg-[#071E4F] z-[9999] transform -translate-x-full transition-transform duration-300 overflow-y-auto shadow-2xl" style="width: 200px; min-width: 200px; max-width: 200px;">
 
         {{-- Top Logo --}}
         <div class="flex justify-center items-center py-6 border-b border-white/20">
@@ -105,9 +107,12 @@
                     </svg>
                 </button>
                 <div class="mobile-dropdown-content hidden text-sm bg-[#0D182F] w-full">
-                    <a href="/campus-life/facilities" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">Facilities</a>
-                    <a href="/campus-life/student-organizations" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">SPCC Stories</a>
-                    <a href="/campus-life/events-news" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">Events & News</a>
+                    <a href="#" onclick="handleFacilitiesClick(event)"
+   class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">
+   Facilities
+</a>
+                    {{-- <a href="/campus-life/student-organizations" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">SPCC Stories</a> --}}
+                    {{-- <a href="/campus-life/events-news" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">Events & News</a> --}}
                     <a href="{{ route('campusOrg') }}" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">Student Organizations</a>
                     <a href="{{ route('campusCalendar') }}" class="mobile-nav-link block text-white text-center px-4 py-3 hover:text-[#EFB402] transition-colors">Campus Calendar</a>
                 </div>
@@ -206,9 +211,12 @@
                     </svg>
                 </div>
                 <div class="desktop-dropdown-menu absolute left-0 top-full mt-1 w-68 bg-white text-black shadow-lg overflow-hidden opacity-0 invisible transition-all duration-200 z-50">
-                    <a href="/campus-life/facilities" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black transition-colors">Facilities</a>
-                    <a href="/campus-life/student-organizations" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">SPCC Stories</a>
-                    <a href="/campus-life/events-news" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">Events & News</a>
+                    <a href="#" onclick="handleFacilitiesClick(event)"
+   class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black transition-colors">
+   Facilities
+</a>
+                    {{-- <a href="/campus-life/student-organizations" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">SPCC Stories</a> --}}
+                    {{-- <a href="/campus-life/events-news" class="block px-5 py-4 text-base hover:bg-[#D5D5D5] hover:text-black border-t border-black transition-colors">Events & News</a> --}}
                     <a href="{{ route('campusOrg') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('campusOrg') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Student Organizations</a>
                     <a href="{{ route('campusCalendar') }}" class="block px-5 py-4 text-base transition-colors {{ request()->routeIs('campusCalendar') ? 'bg-[#848484]' : 'hover:text-black hover:bg-[#d5d5d5]' }} border-t border-black">Campus Calendar</a>
                 </div>
@@ -232,11 +240,9 @@
     #logo-text span:last-child { text-align: center !important; }
     #nav-menu       { margin-top: 0.3rem; }
 
-    /* Logo title & subtitle sizing — reduced */
     #logo-title    { font-size: 20px; }
     #logo-subtitle { font-size: 11px; letter-spacing: 6px; }
 
-    /* Nav bar link sizing — original */
     #nav-inner .desktop-dropdown-btn,
     #nav-inner > a {
         font-size: 14px;
@@ -247,14 +253,13 @@
     }
     #nav-inner .desktop-dropdown-btn svg { width: 12px; height: 12px; }
 
-    /* ── Medium-large desktop (1440px+, e.g. 19"–21" monitors) ── */
+    /* ── Medium-large desktop (1440px+) ── */
     @media (min-width: 1440px) {
         #logo-img       { height: 5rem !important; width: 5rem !important; }
         #logo-title     { font-size: 34px !important; }
         #logo-subtitle  { font-size: 18px !important; letter-spacing: 10px !important; }
         #logo-content   { gap: 1.1rem !important; padding: 0.6rem !important; }
         #logo-text      { max-width: 600px !important; }
-
         #nav-inner .desktop-dropdown-btn,
         #nav-inner > a {
             font-size: 16px !important;
@@ -267,14 +272,13 @@
         #nav-menu { margin-top: 0.65rem !important; }
     }
 
-    /* ── Large desktop (1920px+, i.e. 24" monitors) ── */
+    /* ── Large desktop (1920px+) ── */
     @media (min-width: 1920px) {
         #logo-img       { height: 6rem !important; width: 6rem !important; }
         #logo-title     { font-size: 36px !important; }
         #logo-subtitle  { font-size: 20px !important; letter-spacing: 12px !important; }
         #logo-content   { gap: 1.75rem !important; padding: 1rem !important; }
         #logo-text      { max-width: 700px !important; }
-
         #nav-inner .desktop-dropdown-btn,
         #nav-inner > a {
             font-size: 20px !important;
@@ -313,7 +317,6 @@
         padding-bottom: 10px !important;
     }
 
-    /* ── Desktop scrolled — 24" (1920px+) ── */
     @media (min-width: 1920px) {
         .navbar-scrolled #logo-img      { height: 72px !important; width: 72px !important; }
         .navbar-scrolled #logo-content  { padding: 0.6rem !important; gap: 1.25rem !important; }
@@ -334,7 +337,6 @@
     .mobile-dropdown-btn.is-open { color: #EFB402; }
     .mobile-dropdown-btn.is-open svg { transform: rotate(180deg); }
 
-    /* Dropdown content must be full-width and never shrink the sidebar */
     .mobile-dropdown-content {
         width: 100%;
         box-sizing: border-box;
@@ -343,7 +345,6 @@
     /* ── Mobile (<1024px) overrides ── */
     @media (max-width: 1024px) {
         #logo-container { display: none !important; }
-
         #logo-content {
             flex-direction: row !important;
             align-items: center !important;
@@ -355,36 +356,57 @@
             max-width: calc(100vw - 5rem) !important;
             text-align: left !important;
         }
-        #logo-title { font-size: 14px !important; line-height: 1.2; white-space: normal !important; }
-        #logo-subtitle  { font-size: 10px !important; letter-spacing: 2px !important; margin-top: 0.25rem; text-align: left !important; }
+        #logo-title    { font-size: 14px !important; line-height: 1.2; white-space: normal !important; }
+        #logo-subtitle { font-size: 10px !important; letter-spacing: 2px !important; margin-top: 0.25rem; text-align: left !important; }
 
         .navbar-scrolled #logo-container { margin-top: 0 !important; }
         .navbar-scrolled #logo-content   { padding: 0.5rem !important; gap: 0.5rem !important; }
         .navbar-scrolled #logo-img       { height: 1.5rem !important; width: 1.5rem !important; }
-        .navbar-scrolled #logo-title { font-size: 12px !important; }
+        .navbar-scrolled #logo-title     { font-size: 12px !important; }
         .navbar-scrolled #logo-subtitle  { font-size: 9px !important; letter-spacing: 1.5px !important; }
+    }
+
+    /* ─────────────────────────────────────────────
+       FIX: Overlay must NEVER intercept clicks
+       when the sidebar is closed.
+       pointer-events-none is the default state.
+       JS adds/removes pointer-events-auto only
+       when the sidebar is actually open.
+    ───────────────────────────────────────────── */
+    #mobile-overlay {
+        pointer-events: none !important;
+    }
+    #mobile-overlay.is-open {
+        pointer-events: auto !important;
     }
 </style>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const navbar          = document.getElementById('navbar');
+        const navbar           = document.getElementById('navbar');
         const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-        const mobileSidebar   = document.getElementById('mobile-sidebar');
-        const mobileOverlay   = document.getElementById('mobile-overlay');
-        const hamburgerIcon   = document.getElementById('hamburger-icon');
-        const closeIcon       = document.getElementById('close-icon');
-        const isLandingPage   = ['/', '/home', ''].includes(window.location.pathname);
+        const mobileSidebar    = document.getElementById('mobile-sidebar');
+        const mobileOverlay    = document.getElementById('mobile-overlay');
+        const hamburgerIcon    = document.getElementById('hamburger-icon');
+        const closeIcon        = document.getElementById('close-icon');
+        const isLandingPage    = ['/', '/home', ''].includes(window.location.pathname);
 
         // ── MOBILE MENU OPEN / CLOSE ──────────────────────────────────────
+
         function closeMobileSidebar() {
             mobileSidebar.classList.remove('translate-x-0');
             mobileSidebar.classList.add('-translate-x-full');
-            mobileOverlay.classList.remove('opacity-100', 'visible');
+
+            // FIX 1: Remove is-open so pointer-events-none kicks in immediately
+            mobileOverlay.classList.remove('opacity-100', 'visible', 'is-open');
             mobileOverlay.classList.add('opacity-0', 'invisible');
+
             hamburgerIcon.classList.remove('hidden');
             closeIcon.classList.add('hidden');
+
+            // FIX 2: Always restore scroll — never leave body locked
             document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
         }
 
         mobileMenuToggle.addEventListener('click', function () {
@@ -394,8 +416,11 @@
             } else {
                 mobileSidebar.classList.remove('-translate-x-full');
                 mobileSidebar.classList.add('translate-x-0');
+
+                // FIX 3: Add is-open class to activate pointer-events on overlay
                 mobileOverlay.classList.remove('opacity-0', 'invisible');
-                mobileOverlay.classList.add('opacity-100', 'visible');
+                mobileOverlay.classList.add('opacity-100', 'visible', 'is-open');
+
                 hamburgerIcon.classList.add('hidden');
                 closeIcon.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
@@ -410,7 +435,6 @@
                 const content = this.nextElementSibling;
                 const isOpen  = !content.classList.contains('hidden');
 
-                // Close all other open accordions first
                 document.querySelectorAll('.mobile-dropdown-content').forEach(function (el) {
                     if (el !== content) {
                         el.classList.add('hidden');
@@ -487,9 +511,41 @@
             });
         }
 
-        // ── RESIZE ────────────────────────────────────────────────────────
+        // ── RESIZE — FIX 4: always fully reset when crossing lg breakpoint ──
         window.addEventListener('resize', function () {
-            if (window.innerWidth >= 1024) closeMobileSidebar();
+            if (window.innerWidth >= 1024) {
+                // Force close everything and unlock the page
+                closeMobileSidebar();
+
+                // Belt-and-suspenders: ensure overlay can never block desktop clicks
+                mobileOverlay.style.pointerEvents = 'none';
+                mobileOverlay.style.opacity       = '0';
+                mobileOverlay.style.visibility    = 'hidden';
+            }
         });
+                    // ── Facilities click handler ──────────────────────────────────────
+        window.handleFacilitiesClick = function(e) {
+            e.preventDefault();
+            closeMobileSidebar();
+            document.querySelectorAll('.desktop-dropdown').forEach(closeDropdownImmediate);
+
+            // ✅ Check pathname instead of element — reliable way to detect homepage
+            const isHomepage = window.location.pathname === '/' || window.location.pathname === '/home';
+
+            if (isHomepage) {
+                // Homepage — scroll to section
+                const facilitiesSection = document.getElementById('facilities');
+                document.documentElement.style.scrollSnapType = 'none';
+                const top = facilitiesSection.getBoundingClientRect().top + window.pageYOffset;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+                setTimeout(function() {
+                    document.documentElement.style.scrollSnapType = '';
+                }, 800);
+            } else {
+                // Other pages — open modal directly
+                openFacilitiesModal();
+            }
+        };
     });
+    
 </script>

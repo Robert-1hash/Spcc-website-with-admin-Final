@@ -70,14 +70,14 @@
                         ×
                     </button>
                 </div>
-                <div class="bg-white border-4 border-black rounded-lg mb-1 flex-shrink-0 relative expanded-slideshow overflow-hidden h-44 md:h-60">
+                <div class="bg-white border-4 border-black rounded-lg mb-3 flex-1 relative expanded-slideshow overflow-hidden" style="min-height: 180px;">
                     <img src="/images/program-section/expanded-card/kgs-unif1.png" class="expanded-slide w-full h-full object-cover absolute inset-0 opacity-100 transition-opacity duration-1000" alt="Formal Uniform">
                     <img src="/images/program-section/expanded-card/kgs-unif2.png" class="expanded-slide w-full h-full object-cover absolute inset-0 opacity-0 transition-opacity duration-1000"
                     alt="Formal Uniform">
                 </div>
 
-                <div class="flex gap-4 flex-1">
-                    <div class="flex-1 bg-white border-4 border-black rounded-lg p-3 min-h-[140px] flex justify-between">
+                <div class="flex gap-4 flex-shrink-0">
+    <div class="flex-1 bg-white border-4 border-black rounded-lg p-3 flex justify-between">
                         <div class="flex-1">
                             <h3 class="text-base md:text-lg font-bold mb-2">Description</h3>
                             <p class="text-gray-700 text-xs md:text-sm leading-relaxed">
@@ -85,12 +85,12 @@
                             </p>
                         </div>
                         <div class="flex flex-col gap-3 justify-center ml-4">
-                            <button class="bg-yellow-400 hover:bg-yellow-500 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg transition whitespace-nowrap">
+                            <a href="https://registration.spcc.edu.ph" target="_blank" class="bg-yellow-400 hover:bg-yellow-500 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg transition whitespace-nowrap inline-block text-center">
                                 Apply now
-                            </button>
-                            <button class="bg-white hover:bg-gray-100 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg border-2 border-black transition whitespace-nowrap">
+                            </a>
+                            <a href="http://127.0.0.1:8000/academic-pre-school" class="bg-white hover:bg-gray-100 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg border-2 border-black transition whitespace-nowrap inline-block text-center">
                                 See More
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -156,7 +156,7 @@
                     </button>
                 </div>
 
-                <div class="bg-white border-4 border-black rounded-lg mb-1 flex-shrink-0 relative expanded-slideshow overflow-hidden h-44 md:h-60">
+                <div class="bg-white border-4 border-black rounded-lg mb-3 flex-1 relative expanded-slideshow overflow-hidden" style="min-height: 180px;">
                     <img src="/images/program-section/expanded-card/shs-unif1.png"
                          class="expanded-slide w-full h-full object-cover absolute inset-0 opacity-100 transition-opacity duration-1000"
                          alt="Formal Uniform">
@@ -172,8 +172,8 @@
 
                 </div>
 
-                <div class="flex gap-4 flex-1">
-                    <div class="flex-1 bg-white border-4 border-black rounded-lg p-3 min-h-[140px] flex justify-between">
+                <div class="flex gap-4 flex-shrink-0">
+    <div class="flex-1 bg-white border-4 border-black rounded-lg p-3 flex justify-between">
                         <div class="flex-1">
                             <h3 class="text-base md:text-lg font-bold mb-2">Description</h3>
                             <p class="text-gray-700 text-xs md:text-sm leading-relaxed">
@@ -182,12 +182,12 @@
                         </div>
 
                         <div class="flex flex-col gap-3 justify-center ml-4">
-                            <button class="bg-yellow-400 hover:bg-yellow-500 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg transition whitespace-nowrap">
+                            <a href="https://registration.spcc.edu.ph" target="_blank" class="bg-yellow-400 hover:bg-yellow-500 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg transition whitespace-nowrap inline-block text-center">
                                 Apply now
-                            </button>
-                            <button class="bg-white hover:bg-gray-100 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg border-2 border-black transition whitespace-nowrap">
+                            </a>
+                            <a href="http://127.0.0.1:8000/academic-highschool" class="bg-white hover:bg-gray-100 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg border-2 border-black transition whitespace-nowrap inline-block text-center">
                                 See More
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -257,7 +257,7 @@
                     </button>
                 </div>
 
-                <div class="bg-white border-4 border-black rounded-lg mb-1 flex-shrink-0 relative expanded-slideshow overflow-hidden h-44 md:h-60">
+                <div class="bg-white border-4 border-black rounded-lg mb-3 flex-1 relative expanded-slideshow overflow-hidden" style="min-height: 180px;">
                     <img src="/images/program-section/expanded-card/college-unif1.png"
                          class="expanded-slide w-full h-full object-cover absolute inset-0 opacity-100 transition-opacity duration-1000"
                          alt="Formal Uniform">
@@ -266,8 +266,8 @@
                          alt="Formal Uniform">
                 </div>
 
-                <div class="flex gap-4 flex-1">
-                    <div class="flex-1 bg-white border-4 border-black rounded-lg p-3 min-h-[140px] flex justify-between">
+                <div class="flex gap-4 flex-shrink-0">
+    <div class="flex-1 bg-white border-4 border-black rounded-lg p-3 flex justify-between">
                         <div class="flex-1">
                             <h3 class="text-base md:text-lg font-bold mb-2">Description</h3>
                             <p class="text-gray-700 text-xs md:text-sm leading-relaxed">
@@ -275,12 +275,12 @@
                             </p>
                         </div>
                         <div class="flex flex-col gap-3 justify-center ml-4">
-                            <button class="bg-yellow-400 hover:bg-yellow-500 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg transition whitespace-nowrap">
+                            <a href="https://registration.spcc.edu.ph" target="_blank" class="bg-yellow-400 hover:bg-yellow-500 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg transition whitespace-nowrap inline-block text-center">
                                 Apply now
-                            </button>
-                            <button class="bg-white hover:bg-gray-100 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg border-2 border-black transition whitespace-nowrap">
+                            </a>
+                            <a href="http://127.0.0.1:8000/academic-BSIT" class="bg-white hover:bg-gray-100 text-black text-sm md:text-base font-semibold px-6 py-2 rounded-lg border-2 border-black transition whitespace-nowrap inline-block text-center">
                                 See More
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -348,8 +348,8 @@ document.querySelectorAll('.slideshow').forEach(slideshow => {
 document.querySelectorAll('.expanded-view').forEach(view => {
     view.addEventListener('click', (e) => {
         // Prevent clicks inside expanded view from closing it
-        // unless it's the close button
-        if (!e.target.closest('button')) {
+        // unless it's the close button or a link
+        if (!e.target.closest('button') && !e.target.closest('a')) {
             e.stopPropagation();
         }
     });
@@ -593,8 +593,9 @@ html {
     cursor: default !important;
 }
 
-/* Pointer cursor ONLY for buttons in expanded view (X, Apply now, See More) */
-.program-card.expanded .expanded-view button {
+/* Pointer cursor ONLY for buttons and links in expanded view */
+.program-card.expanded .expanded-view button,
+.program-card.expanded .expanded-view a {
     cursor: pointer !important;
 }
 
