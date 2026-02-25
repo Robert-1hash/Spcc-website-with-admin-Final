@@ -228,7 +228,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Start slideshow
             startDefaultSlideshow();
-        }, 10000); // 5 seconds
+        }, 30000);
     }
 
     function resetInactivityTimer() {
@@ -1030,184 +1030,257 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // VICINITY MAP
 document.addEventListener('DOMContentLoaded', function() {
-    const firstFloorMap = document.getElementById('interactiveMap');
+    const firstFloorMap  = document.getElementById('interactiveMap');
     const secondFloorMap = document.getElementById('secondFloorMap');
-    const tooltip = document.getElementById('facilityTooltip');
-    const svgContainer = document.getElementById('svgMapContainer');
+    const tooltip        = document.getElementById('facilityTooltip');
+    const svgContainer   = document.getElementById('svgMapContainer');
 
     if (!firstFloorMap && !secondFloorMap && !svgContainer) {
         console.log('Vicinity map not found on this page');
         return;
     }
 
-    const toggleFloorBtn = document.getElementById('toggleFloor');
-    const floorIndicator = document.getElementById('floorIndicator');
-    const zoomInBtn      = document.getElementById('zoomIn');
-    const zoomOutBtn     = document.getElementById('zoomOut');
-    const resetViewBtn   = document.getElementById('resetView');
-    const facilitySearch = document.getElementById('facilitySearch');
-    const mapSearch      = document.getElementById('mapSearch');
+    const toggleFloorBtns = document.querySelectorAll('#toggleFloor');
+    const floorIndicator  = document.getElementById('floorIndicator');
+    const zoomInBtns      = document.querySelectorAll('#zoomIn');
+    const zoomOutBtns     = document.querySelectorAll('#zoomOut');
+    const resetViewBtns   = document.querySelectorAll('#resetView');
+    const facilitySearch  = document.getElementById('facilitySearch');
+    const mapSearch       = document.getElementById('mapSearch');
+
+    const imagePreviewOverlay = document.getElementById('imagePreviewOverlay');
+    const imagePreviewFull    = document.getElementById('imagePreviewFull');
+    const imagePreviewLabel   = document.getElementById('imagePreviewLabel');
+    const imagePreviewClose   = document.getElementById('imagePreviewClose');
+    const tooltipImageBtn     = document.getElementById('tooltipImageBtn');
+
+    function openLightbox(src, label) {
+        if (!imagePreviewOverlay || !imagePreviewFull) return;
+        imagePreviewFull.src = src;
+        imagePreviewFull.alt = label || '';
+        if (imagePreviewLabel) imagePreviewLabel.textContent = label || '';
+        imagePreviewOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        if (!imagePreviewOverlay) return;
+        imagePreviewOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (imagePreviewClose) {
+        imagePreviewClose.addEventListener('click', closeLightbox);
+        imagePreviewClose.addEventListener('touchend', (e) => { e.preventDefault(); closeLightbox(); }, { passive: false });
+    }
+
+    if (imagePreviewOverlay) {
+        imagePreviewOverlay.addEventListener('click', (e) => {
+            if (e.target === imagePreviewOverlay) closeLightbox();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    let currentFacilityImage = '';
+    let currentFacilityName  = '';
+
+    if (tooltipImageBtn) {
+        function triggerLightbox() {
+            if (currentFacilityImage) openLightbox(currentFacilityImage, currentFacilityName);
+        }
+        tooltipImageBtn.addEventListener('click', triggerLightbox);
+        tooltipImageBtn.addEventListener('touchend', (e) => { e.stopPropagation(); e.preventDefault(); triggerLightbox(); }, { passive: false });
+    }
 
     let currentFloor = 1;
+    const DEFAULT_SCALE = 2.2;
 
-    const facilityMapData = [
-        { name: 'Management Conference Room (Room 115)', description: 'Dedicated classroom for junior high school students, equipped with modern learning tools and comfortable seating arrangements.', location: '1st Floor, Main Building', image: '/images/facilities/room-115.jpg' },
-        { name: 'ITS & NCLA Office (Room 113)', description: 'Spacious classroom designed for interactive junior high school education with multimedia capabilities.', location: '1st Floor, Main Building', image: '/images/facilities/room-116.jpg' },
-        { name: 'COMLAB 2 (Room 114)', description: 'Well-lit classroom environment fostering collaborative learning for junior high school students.', location: '1st Floor, Main Building', image: '/images/facilities/room-117.jpg' },
-        { name: 'SCHOOL CLASSROOM (Room 115-120)', description: 'Modern classroom space with ergonomic furniture and advanced teaching aids for junior high school.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/classroom.jpeg' },
-        { name: 'Guidance Office (Room 122)', description: 'Comfortable learning environment equipped with essential educational resources for junior high students.', location: '1st Floor, Main Building', image: '/images/facilities/room-119.jpg' },
-        { name: 'CIT Room (Room 126)', description: 'Versatile classroom designed to accommodate various teaching methods and learning styles.', location: '1st Floor, Main Building', image: '/images/facilities/room-125.jpg' },
-        { name: 'CIT Computer Laboratory (Room 127)', description: 'Bright and welcoming classroom space optimized for student engagement and academic success.', location: '1st Floor, Main Building', image: '/images/facilities/room-124.jpg' },
-        { name: 'Human Resources', description: 'Well-equipped educational space promoting active learning and student participation.', location: '1st Floor, Main Building', image: '/images/facilities/room-123.jpg' },
-        { name: 'Accounting Office (Room 102)', description: 'Administrative support office providing assistance and coordination for school operations.', location: '1st Floor, Main Building', image: '/images/facilities/room-109.jpg' },
-        { name: 'Registrars Office (Room 108)', description: 'Information and Communication Technology hub managing digital infrastructure and technical support.', location: '1st Floor, Main Building', image: '/images/facilities/room-108.jpg' },
-        { name: 'CIT Room (Room 109-107)', description: 'General administrative office space for staff and faculty coordination.', location: '1st Floor, Main Building', image: '/images/facilities/room-107.jpg' },
-        { name: 'ITSA Office (Room 106)', description: 'Presidential office serving as the central administrative command center.', location: '1st Floor, Main Building', image: '/images/facilities/room-106.jpg' },
-        { name: 'Marketing Office', description: 'Multi-purpose venue suitable for events, gatherings, and special school activities.', location: '1st Floor, Main Building', image: '/images/facilities/room-101.jpg' },
-        { name: 'OSSA Office', description: 'Professional office space for administrative meetings and consultations.', location: '1st Floor, Main Building', image: '/images/facilities/room-113.jpg' },
-        { name: 'Library', description: 'Comfort room facilities maintained to high hygiene standards for student and staff use.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/library.jpeg' },
-        { name: 'Multimedia and Communication Dept. Office (Room 131)', description: 'Advanced classroom equipped for senior high school academic programs and specialized subjects.', location: '1st Floor, Main Building', image: '/images/facilities/room-120.jpg' },
-        { name: 'BED Faculty (Room 136)', description: 'Finance and accounting department managing school fiscal operations and budgeting.', location: '1st Floor, Main Building', image: '/images/facilities/room-102.jpg' },
-        { name: 'Clinic Room (Room 137)', description: 'Dedicated space for faculty meetings, collaboration, and professional development.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/clinic.png' },
-        { name: 'Canteen', description: 'Staff lounge and work area providing a comfortable environment for school personnel.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/canteen.png' },
-        { name: 'Principal Office', description: 'Additional faculty gathering space facilitating communication and teamwork.', location: '1st Floor, Main Building', image: '/images/facilities/faculty-hallway.jpg' },
-        { name: 'Restroom', description: 'Comfort facilities maintained to high hygiene standards for student and staff use.', location: '1st Floor, Main Building', image: '/images/facilities/room-127.jpg' },
-        { name: 'Sports & Cultural Center', description: 'Multi-purpose sports and cultural facility for athletics and events.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
-        { name: 'Gate 0', description: 'Main entrance gate on the west side of campus.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
-        { name: 'Gate 6', description: 'Entrance gate on the south-east side of campus.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
-        { name: 'Gate 7', description: 'Entrance gate on the north-east side of campus.', location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
+    // ══════════════════════════════════════════════════════════════════
+    // FACILITY DATA
+    // ══════════════════════════════════════════════════════════════════
+    const facilityMapData1 = [
+        /* 0  */ { name: 'Management Conference Room (Room 115)', location: '1st Floor, Main Building', image: '/images/facilities/room-115.jpg' },
+        /* 1  */ { name: 'ITS & NCLA Office (Room 113)',          location: '1st Floor, Main Building', image: '/images/facilities/room-116.jpg' },
+        /* 2  */ { name: 'COMLAB 2 (Room 114)',                   location: '1st Floor, Main Building', image: '/images/facilities/room-117.jpg' },
+        /* 3  */ { name: 'School Classroom (Room 115-120)',        location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/classroom.jpeg' },
+        /* 4  */ { name: 'Guidance Office (Room 122)',            location: '1st Floor, Main Building', image: '/images/facilities/room-119.jpg' },
+        /* 5  */ { name: 'CIT Room (Room 126)',                   location: '1st Floor, Main Building', image: '/images/facilities/room-125.jpg' },
+        /* 6  */ { name: 'CIT Computer Laboratory (Room 127)',    location: '1st Floor, Main Building', image: '/images/facilities/room-124.jpg' },
+        /* 7  */ { name: 'Human Resources',                       location: '1st Floor, Main Building', image: '/images/facilities/room-123.jpg' },
+        /* 8  */ { name: 'Accounting Office (Room 102)',          location: '1st Floor, Main Building', image: '/images/facilities/room-109.jpg' },
+        /* 9  */ { name: 'Registrars Office (Room 108)',          location: '1st Floor, Main Building', image: '/images/facilities/room-108.jpg' },
+        /* 10 */ { name: 'CIT Room (Room 109-107)',               location: '1st Floor, Main Building', image: '/images/facilities/room-107.jpg' },
+        /* 11 */ { name: 'ITSA Office (Room 106)',                location: '1st Floor, Main Building', image: '/images/facilities/room-106.jpg' },
+        /* 12 */ { name: 'Marketing Office',                      location: '1st Floor, Main Building', image: '/images/facilities/room-101.jpg' },
+        /* 13 */ { name: 'OSSA Office',                           location: '1st Floor, Main Building', image: '/images/facilities/room-113.jpg' },
+        /* 14 */ { name: 'Library',                               location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/library.jpeg' },
+        /* 15 */ { name: 'Multimedia and Communication Dept. Office (Room 131)', location: '1st Floor, Main Building', image: '/images/facilities/room-120.jpg' },
+        /* 16 */ { name: 'BED Faculty (Room 136)',                location: '1st Floor, Main Building', image: '/images/facilities/room-102.jpg' },
+        /* 17 */ { name: 'Clinic Room (Room 137)',                location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/clinic.png' },
+        /* 18 */ { name: 'Canteen',                               location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/canteen.png' },
+        /* 19 */ { name: 'Principal Office',                      location: '1st Floor, Main Building', image: '/images/facilities/faculty-hallway.jpg' },
+        /* 20 */ { name: 'Restroom',                              location: '1st Floor, Main Building', image: '/images/facilities/room-127.jpg' },
+        /* 21 */ { name: 'Sports & Cultural Center',              location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
+        /* 22 */ { name: 'Gate 0',                                location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
+        /* 23 */ { name: 'Gate 6',                                location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
+        /* 24 */ { name: 'Gate 7',                                location: '1st Floor, Main Building', image: '/images/facilities-section/vicinity-map/sports.jpg' },
     ];
 
-    // ══════════════════════════════════════════════════════════════════
-    // ROUTE SYSTEM
-    // Key format: 'gate{id}-{facilityIndex}'
-    // facilityMapData index reference:
-    //   0  = Management Conference Room (Room 115)
-    //   1  = ITS & NCLA Office (Room 113)
-    //   2  = COMLAB 2 (Room 114)
-    //   3  = School Classroom (Room 115-120)
-    //   4  = Guidance Office (Room 122)
-    //   5  = CIT Room (Room 126)
-    //   6  = CIT Computer Laboratory (Room 127)
-    //   7  = Human Resources
-    //   8  = Accounting Office (Room 102)
-    //   9  = Registrar's Office (Room 108)
-    //   10 = CIT Room (Room 109-107)
-    //   11 = ITSA Office (Room 106)
-    //   12 = Marketing Office
-    //   13 = OSSA Office
-    //   14 = Library
-    //   15 = Multimedia & Communication Dept. Office (Room 131)
-    //   16 = BED Faculty (Room 136)
-    //   17 = Clinic Room (Room 137)
-    //   18 = Canteen
-    //   19 = Principal Office
-    //   20 = Restroom
-    //   21 = Sports & Cultural Center
-    //   22 = Gate 0  (start point, no route)
-    //   23 = Gate 6  (start point, no route)
-    //   24 = Gate 7  (start point, no route)
-    // ══════════════════════════════════════════════════════════════════
+    const facilityMapData2 = [
+        /* 0  */ { name: 'Chem Lab Stockroom',                     location: '2nd Floor, Main Building', image: '/images/facilities/chem-lab-stockroom.jpg' },
+        /* 1  */ { name: 'Restroom',                               location: '2nd Floor, Main Building', image: '/images/facilities/restroom.jpg' },
+        /* 2  */ { name: 'Room 205',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-205.jpg' },
+        /* 3  */ { name: 'Room 206',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-206.jpg' },
+        /* 4  */ { name: 'CIT Faculty (Room 207)',                 location: '2nd Floor, Main Building', image: '/images/facilities/room-207.jpg' },
+        /* 5  */ { name: 'Quality Assurance Department (Room 208)',location: '2nd Floor, Main Building', image: '/images/facilities/room-208.jpg' },
+        /* 6  */ { name: 'CBHTM Office (Room 219)',                location: '2nd Floor, Main Building', image: '/images/facilities/room-219.jpg' },
+        /* 7  */ { name: 'Conference Room (Room 204)',             location: '2nd Floor, Main Building', image: '/images/facilities/room-204.jpg' },
+        /* 8  */ { name: 'CBHTM Storage (Room 203)',               location: '2nd Floor, Main Building', image: '/images/facilities/room-203.jpg' },
+        /* 9  */ { name: 'HRM Lab 2 (Room 202)',                   location: '2nd Floor, Main Building', image: '/images/facilities/room-202.jpg' },
+        /* 10 */ { name: 'HRM Lab 1 (Room 201)',                   location: '2nd Floor, Main Building', image: '/images/facilities/room-201.jpg' },
+        /* 11 */ { name: 'BBP Lab (Room 220)',                     location: '2nd Floor, Main Building', image: '/images/facilities/room-220.jpg' },
+        /* 12 */ { name: 'Doña Isabel (Room 221)',                 location: '2nd Floor, Main Building', image: '/images/facilities/room-221.jpg' },
+        /* 13 */ { name: 'CBHTM Faculty (Room 209)',               location: '2nd Floor, Main Building', image: '/images/facilities/room-209.jpg' },
+        /* 14 */ { name: 'Suite Room (Room 218)',                  location: '2nd Floor, Main Building', image: '/images/facilities/room-218.jpg' },
+        /* 15 */ { name: 'CBHTM Classroom (Room 211)',             location: '2nd Floor, Main Building', image: '/images/facilities/room-210.jpg' },
+        /* 16 */ { name: 'CBHTM Classroom (Room 210)',             location: '2nd Floor, Main Building', image: '/images/facilities/room-210.jpg' },
+        /* 17 */ { name: 'CBHTM Classroom (Room 217)',             location: '2nd Floor, Main Building', image: '/images/facilities/room-217.jpg' },
+        /* 18 */ { name: 'CBHTM Classroom (Room 216)',             location: '2nd Floor, Main Building', image: '/images/facilities/room-216.jpg' },
+        /* 19 */ { name: 'Biology Laboratory (Room 215)',          location: '2nd Floor, Main Building', image: '/images/facilities/room-215.jpg' },
+        /* 20 */ { name: 'Room 238',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-238.jpg' },
+        /* 21 */ { name: 'Academic Head Office',                   location: '2nd Floor, Main Building', image: '/images/facilities/academic-head.jpg' },
+        /* 22 */ { name: 'Room 237',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-237.jpg' },
+        /* 23 */ { name: 'Room 236',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-236.jpg' },
+        /* 24 */ { name: 'Room 235',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-235.jpg' },
+        /* 25 */ { name: 'Room 234',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-234.jpg' },
+        /* 26 */ { name: 'Room 233',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-233.jpg' },
+        /* 27 */ { name: 'Room 232',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-232.jpg' },
+        /* 28 */ { name: 'Room 231',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-231.jpg' },
+        /* 29 */ { name: 'Room 229',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-229.jpg' },
+        /* 30 */ { name: 'Room 228',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-228.jpg' },
+        /* 31 */ { name: 'Room 227',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-227.jpg' },
+        /* 32 */ { name: 'Room 226',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-226.jpg' },
+        /* 33 */ { name: 'Room 225',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-225.jpg' },
+        /* 34 */ { name: 'Room 224',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-224.jpg' },
+        /* 35 */ { name: 'Room 223',                               location: '2nd Floor, Main Building', image: '/images/facilities/room-223.jpg' },
+        /* 36 */ { name: 'Audio Visual Room (Room 230)',           location: '2nd Floor, Main Building', image: '/images/facilities/room-230.jpg' },
+        /* 37 */ { name: 'Physics Laboratory (Room 214)',          location: '2nd Floor, Main Building', image: '/images/facilities/room-214.jpg' },
+        /* 38 */ { name: 'Chemistry Laboratory (Room 213)',        location: '2nd Floor, Main Building', image: '/images/facilities/room-213.jpg' },
+        /* 39 */ { name: 'CBHTM Classroom (Room 211)',             location: '2nd Floor, Main Building', image: '/images/facilities/room-211.jpg' },
+        /* 40 */ { name: 'CBHTM Classroom (Room 212)',             location: '2nd Floor, Main Building', image: '/images/facilities/room-212.jpg' },
+        /* 41 */ { name: 'Stock Room',                             location: '2nd Floor, Main Building', image: '/images/facilities/stock-room.jpg' },
+        /* 42 */ { name: 'Restroom',                               location: '2nd Floor, Main Building', image: '/images/facilities/restroom.jpg' },
+        /* 43 */ { name: 'Staircase A',                            location: '2nd Floor, Main Building', image: '/images/facilities/staircase.jpg' },
+        /* 44 */ { name: 'Staircase B',                            location: '2nd Floor, Main Building', image: '/images/facilities/staircase.jpg' },
+    ];
 
-    const GATES = [
+    function getFacilityData(index) {
+        return currentFloor === 1 ? facilityMapData1[index] : facilityMapData2[index];
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // ROUTES — 1ST FLOOR
+    // ══════════════════════════════════════════════════════════════════
+    const GATES_F1 = [
         { id: 'gate0', label: 'Gate 0', facilityIndex: 22, cx: 1160,  cy: 2208 },
         { id: 'gate6', label: 'Gate 6', facilityIndex: 24, cx: 10631, cy: 6950 },
         { id: 'gate7', label: 'Gate 7', facilityIndex: 23, cx: 10631, cy: 1334 },
     ];
+    const GATE_INDICES_F1 = new Set([22, 23, 24]);
 
-    const GATE_INDICES = new Set([22, 23, 24]);
-
-    const ROUTES = {
-
-        // ── ITS & NCLA Office — Room 113 (index 1) ───────────────────
+    const ROUTES_F1 = {
         'gate0-1':  [[1160,2208],[2591,2208],[2591,1729]],
         'gate6-1':  [[10715,6950],[10715,3250],[3400,3250],[3400,2200],[2591,2200],[2591,1729]],
         'gate7-1':  [[10715,1334],[10715,3250],[3400,3250],[3400,2200],[2591,2200],[2591,1729]],
-
-        // ── COMLAB 2 — Room 114 (index 2) ────────────────────────────
         'gate0-2':  [[1160,2208],[3587,2208],[3587,1729]],
         'gate6-2':  [[10715,6950],[10715,3250],[3400,3250],[3400,2200],[3587,2200],[3587,1729]],
         'gate7-2':  [[10715,1334],[10715,3250],[3400,3250],[3400,2200],[3587,2200],[3587,1729]],
-
-        // ── Guidance Office — Room 122 (index 4) ─────────────────────
-        'gate0-4':  [[1160,2208],[6930,2208], [6930,2858],[7236,2858]],
+        'gate0-4':  [[1160,2208],[6930,2208],[6930,2858],[7236,2858]],
         'gate6-4':  [[10715,6950],[10715,3250],[6930,3250],[6930,2858],[7236,2858]],
         'gate7-4':  [[10715,1334],[10715,3250],[6930,3250],[6930,2858],[7236,2858]],
-
-        // ── Human Resources (index 7) ─────────────────────────────────
         'gate0-7':  [[1160,2208],[3400,2200],[3400,2630],[3008,2630]],
         'gate6-7':  [[10715,6950],[10715,3250],[3400,3250],[3400,2630],[3008,2630]],
         'gate7-7':  [[10715,1334],[10715,3250],[3400,3250],[3400,2630],[3008,2630]],
-
-        // ── Accounting Office — Room 102 (index 8) ───────────────────
         'gate0-8':  [[1160,2208],[1629,2208],[1629,2808]],
         'gate6-8':  [[10715,6950],[10715,3250],[3400,3250],[3400,2200],[1650,2200],[1650,2700]],
         'gate7-8':  [[10715,1334],[10715,3250],[3400,3250],[3400,2200],[1650,2200],[1650,2700]],
-
-        // ── Registrar's Office — Room 108 (index 9) ──────────────────
         'gate0-9':  [[1160,2208],[3400,2200],[3400,3410],[2414,3410]],
         'gate6-9':  [[10715,6950],[10715,3250],[3400,3250],[3400,3410],[2414,3410]],
         'gate7-9':  [[10715,1334],[10715,3250],[3400,3250],[3400,3410],[2414,3410]],
-
-        // ── CIT Room — Room 109-107 (index 10) ───────────────────────
         'gate0-10': [[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4663],[2433,4663]],
         'gate6-10': [[10631,6950],[1160,6950],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4663],[2433,4663]],
         'gate7-10': [[10631,1334],[1160,1334],[1160,2208],[2744,2208],[2744,3140],[3700,3140],[3700,4663],[2433,4663]],
-
-        // ── ITSA Office — Room 106 (index 11) ────────────────────────
         'gate0-11': [[1160,2208],[3400,2200],[3400,3410],[2854,3410],[2854,5123],[2433,5123]],
         'gate6-11': [[10715,6950],[10715,3250],[3400,3250],[3400,3410],[2854,3410],[2854,5123],[2433,5123]],
         'gate7-11': [[10715,1334],[10715,3250],[3400,3250],[3400,3410],[2854,3410],[2854,5123],[2433,5123]],
-
-        // ── Marketing Office (index 12) ───────────────────────────────
         'gate0-12': [[1160,2208],[3400,2200],[3400,3410],[3224,3410],[3224,3722]],
         'gate6-12': [[10715,6950],[10715,3250],[3400,3250],[3400,3410],[3224,3410],[3224,3722]],
         'gate7-12': [[10715,1334],[10715,3250],[3400,3250],[3400,3410],[3224,3410],[3224,3722]],
-
-        // ── OSSA Office (index 13) ────────────────────────────────────
         'gate0-13': [[1160,2208],[3400,2200],[3400,3410],[3474,3410],[3474,3722]],
         'gate6-13': [[10715,6950],[10715,3250],[3474,3250],[3474,3722]],
         'gate7-13': [[10715,1334],[10715,3250],[3474,3250],[3474,3722]],
-
-        // ── Library (index 14) ────────────────────────────────────────
         'gate0-14': [[1160,2208],[3400,2200],[3400,3410],[3650,3410],[3650,4726],[3277,4726]],
         'gate6-14': [[10715,6950],[10715,3250],[3650,3250],[3650,3410],[3650,4726],[3277,4726]],
         'gate7-14': [[10715,1334],[10715,3250],[3650,3250],[3650,3410],[3650,4726],[3277,4726]],
-
-        // ── Multimedia & Communication Dept. Office — Room 131 (index 15) ──
         'gate0-15': [[1160,2208],[3400,2200],[3400,3410],[3950,3410],[3950,5311],[4433,5311]],
         'gate6-15': [[10715,6950],[10715,3250],[3950,3250],[3950,3410],[3950,5311],[4433,5311]],
         'gate7-15': [[10715,1334],[10715,3250],[3950,3250],[3950,3410],[3950,5311],[4433,5311]],
-
-        // ── BED Faculty — Room 136 (index 16) ────────────────────────
         'gate0-16': [[1160,2208],[6930,2208],[6930,3250],[6456,3250],[6456,3697]],
         'gate6-16': [[10715,6950],[10715,3250],[6456,3250],[6456,3697]],
         'gate7-16': [[10715,1334],[10715,3250],[6456,3250],[6456,3697]],
-
-        // ── Clinic Room — Room 137 (index 17) ────────────────────────
         'gate0-17': [[1160,2208],[6930,2208],[6930,3250],[7598,3250],[7598,3697]],
         'gate6-17': [[10715,6950],[10715,3250],[7598,3250],[7598,3697]],
         'gate7-17': [[10715,1334],[10715,3250],[7598,3250],[7598,3697]],
-
-        // ── Canteen (index 18) ────────────────────────────────────────
         'gate0-18': [[1160,2208],[6930,2208],[6930,3250],[9200,3250],[9200,3697]],
         'gate6-18': [[10715,6950],[10715,3250],[9200,3250],[9200,3697]],
         'gate7-18': [[10715,1334],[10715,3250],[9200,3250],[9200,3697]],
-
-        // ── Principal Office (index 19) ───────────────────────────────
         'gate0-19': [[1160,2208],[3400,2200],[3400,3250],[10715,3250],[10715,6334],[10212,6334]],
         'gate6-19': [[10715,6950],[10715,6334],[10212,6334]],
         'gate7-19': [[10715,1334],[10715,6334],[10212,6334]],
-
-        // ── Sports & Cultural Center (index 21) ───────────────────────
         'gate0-21': [[1160,2208],[6930,2208],[6930,3250],[9072,3250],[9072,2265]],
         'gate6-21': [[10715,6950],[10715,3250],[9072,3250],[9072,2265]],
         'gate7-21': [[10715,1334],[10715,3250],[9072,3250],[9072,2265]],
-
     };
 
-    // ── Route draw/clear helpers ──────────────────────────────────────
+    // ══════════════════════════════════════════════════════════════════
+    // ROUTES — 2ND FLOOR
+    // ══════════════════════════════════════════════════════════════════
+    const GATES_F2 = [
+        { id: 'stairA', label: 'Staircase A', facilityIndex: 43, cx: 2050, cy: 1220 },
+        { id: 'stairB', label: 'Staircase B', facilityIndex: 44, cx: 2112, cy: 3608 },
+    ];
+    const GATE_INDICES_F2 = new Set([43, 44]);
 
+    const ROUTES_F2 = {
+        'stairA-4':  [[2050,1220],[2350,1220],[2350,800],[1584,800],[1584,355]],
+        'stairB-4':  [[2112,3608],[2112,2600],[2350,2600],[2350,800],[1584,800],[1584,355]],
+        'stairA-5':  [[2050,1220],[2350,1220],[2350,800],[2184,800],[2184,355]],
+        'stairB-5':  [[2112,3608],[2112,2600],[2350,2600],[2350,800],[2184,800],[2184,355]],
+        'stairA-6':  [[2050,1220],[2350,1220],[2350,2884],[2768,2884]],
+        'stairB-6':  [[2112,3608],[2112,2884],[2768,2884]],
+        'stairA-7':  [[2050,1220],[2350,1220],[2350,1929],[2042,1929]],
+        'stairB-7':  [[2112,3608],[2112,2600],[2350,2600],[2350,1929],[2042,1929]],
+        'stairA-12': [[2050,1220],[2350,1220],[2350,3760],[2150,3760],[2150,4583],[2679,4583]],
+        'stairB-12': [[2112,3608],[2112,3300],[2350,3300],[2350,3760],[2150,3760],[2150,4583],[2679,4583]],
+        'stairA-13': [[2050,1220],[2939,1220],[2939,448]],
+        'stairB-13': [[2112,3608],[2112,2600],[2350,2600],[2350,1220],[2939,1220],[2939,448]],
+        'stairA-14': [[2050,1220],[2050,1901],[2922,1901]],
+        'stairB-14': [[2112,3608],[2112,2390],[2050,2390],[2050,1901],[2922,1901]],
+        'stairA-21': [[2050,1220],[2050,2390],[6840,2390],[6840,2929]],
+        'stairB-21': [[2112,3608],[2112,2390],[6840,2390],[6840,2929]],
+        'stairA-36': [[2050,1220],[2050,2390],[11608,2390],[11608,6399],[11192,6399]],
+        'stairB-36': [[2112,3608],[2112,2390],[11608,2390],[11608,6399],[11192,6399]],
+    };
+
+    function getGates()       { return currentFloor === 1 ? GATES_F1        : GATES_F2; }
+    function getGateIndices() { return currentFloor === 1 ? GATE_INDICES_F1 : GATE_INDICES_F2; }
+    function getRoutes()      { return currentFloor === 1 ? ROUTES_F1       : ROUTES_F2; }
+    function getSvgEl()       { return currentFloor === 1 ? firstFloorMap   : secondFloorMap; }
+
+    // ══════════════════════════════════════════════════════════════════
+    // ROUTE DRAW / CLEAR
+    // ══════════════════════════════════════════════════════════════════
     function getOrCreateRouteLayer(svgEl) {
         let layer = svgEl.getElementById('routeLayer');
         if (!layer) {
@@ -1219,23 +1292,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function clearRoute() {
-        const svgEl = document.getElementById('interactiveMap');
-        if (!svgEl) return;
-        const layer = svgEl.getElementById('routeLayer');
-        if (layer) layer.innerHTML = '';
+        [firstFloorMap, secondFloorMap].forEach(svgEl => {
+            if (!svgEl) return;
+            const layer = svgEl.getElementById('routeLayer');
+            if (layer) layer.innerHTML = '';
+        });
     }
 
     function drawRoute(waypoints, gateLabel, destLabel) {
         if (!waypoints || waypoints.length < 2) return;
-        const svgEl = document.getElementById('interactiveMap');
+        const svgEl = getSvgEl();
         if (!svgEl) return;
-
         const layer = getOrCreateRouteLayer(svgEl);
         layer.innerHTML = '';
-
         const ns = 'http://www.w3.org/2000/svg';
         const d  = waypoints.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt[0]},${pt[1]}`).join(' ');
-
         const defs = document.createElementNS(ns, 'defs');
         defs.innerHTML = `
             <marker id="routeArrow" markerWidth="120" markerHeight="84"
@@ -1250,182 +1321,121 @@ document.addEventListener('DOMContentLoaded', function() {
                 <feDropShadow dx="0" dy="0" stdDeviation="30" flood-color="#000" flood-opacity="0.85"/>
             </filter>`;
         layer.appendChild(defs);
-
         const shadow = document.createElementNS(ns, 'path');
-        shadow.setAttribute('d', d);
-        shadow.setAttribute('fill', 'none');
-        shadow.setAttribute('stroke', '#001E5B');
-        shadow.setAttribute('stroke-width', '90');
-        shadow.setAttribute('stroke-linecap', 'round');
-        shadow.setAttribute('stroke-linejoin', 'round');
+        shadow.setAttribute('d', d); shadow.setAttribute('fill', 'none');
+        shadow.setAttribute('stroke', '#001E5B'); shadow.setAttribute('stroke-width', '90');
+        shadow.setAttribute('stroke-linecap', 'round'); shadow.setAttribute('stroke-linejoin', 'round');
         shadow.setAttribute('opacity', '0.35');
         layer.appendChild(shadow);
-
         const path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', d);
-        path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', '#00C2FF');
-        path.setAttribute('stroke-width', '30');
-        path.setAttribute('stroke-linecap', 'round');
-        path.setAttribute('stroke-linejoin', 'round');
+        path.setAttribute('d', d); path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#00C2FF'); path.setAttribute('stroke-width', '30');
+        path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round');
         path.setAttribute('stroke-dasharray', '100 55');
         path.setAttribute('marker-end', 'url(#routeArrow)');
         path.setAttribute('filter', 'url(#routeGlow)');
         const anim = document.createElementNS(ns, 'animate');
         anim.setAttribute('attributeName', 'stroke-dashoffset');
-        anim.setAttribute('from', '0');
-        anim.setAttribute('to', '-310');
-        anim.setAttribute('dur', '1.3s');
-        anim.setAttribute('repeatCount', 'indefinite');
+        anim.setAttribute('from', '0'); anim.setAttribute('to', '-310');
+        anim.setAttribute('dur', '1.3s'); anim.setAttribute('repeatCount', 'indefinite');
         path.appendChild(anim);
         layer.appendChild(path);
-
         function addPin(cx, cy, color, label) {
             const ring = document.createElementNS(ns, 'circle');
             ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
-            ring.setAttribute('r', '60');
-            ring.setAttribute('fill', 'none');
-            ring.setAttribute('stroke', color);
-            ring.setAttribute('stroke-width', '22');
+            ring.setAttribute('r', '60'); ring.setAttribute('fill', 'none');
+            ring.setAttribute('stroke', color); ring.setAttribute('stroke-width', '22');
             ring.setAttribute('opacity', '0.7');
             ring.innerHTML = `
                 <animate attributeName="r"       values="60;160;60"  dur="1.8s" repeatCount="indefinite"/>
                 <animate attributeName="opacity" values="0.7;0;0.7"  dur="1.8s" repeatCount="indefinite"/>`;
             layer.appendChild(ring);
-
             const dot = document.createElementNS(ns, 'circle');
             dot.setAttribute('cx', cx); dot.setAttribute('cy', cy);
-            dot.setAttribute('r', '58');
-            dot.setAttribute('fill', color);
-            dot.setAttribute('stroke', 'white');
-            dot.setAttribute('stroke-width', '20');
+            dot.setAttribute('r', '58'); dot.setAttribute('fill', color);
+            dot.setAttribute('stroke', 'white'); dot.setAttribute('stroke-width', '20');
             layer.appendChild(dot);
-
             const txt = document.createElementNS(ns, 'text');
-            txt.setAttribute('x', cx);
-            txt.setAttribute('y', String(cy - 100));
-            txt.setAttribute('text-anchor', 'middle');
-            txt.setAttribute('font-size', '68');
-            txt.setAttribute('font-weight', '800');
-            txt.setAttribute('fill', color);
+            txt.setAttribute('x', cx); txt.setAttribute('y', String(cy - 100));
+            txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('font-size', '68');
+            txt.setAttribute('font-weight', '800'); txt.setAttribute('fill', color);
             txt.setAttribute('filter', 'url(#lblShadow)');
             txt.textContent = label;
             layer.appendChild(txt);
         }
-
-        const start = waypoints[0];
-        const end   = waypoints[waypoints.length - 1];
+        const start = waypoints[0], end = waypoints[waypoints.length - 1];
         addPin(start[0], start[1], '#58FF1B', '📍 ' + gateLabel);
         addPin(end[0],   end[1],   '#FF3B3B', '🏁 ' + destLabel);
     }
 
-    // ── Inject route button into tooltip panel ────────────────────────
-
+    // ══════════════════════════════════════════════════════════════════
+    // ROUTE BUTTON INJECTION
+    // ══════════════════════════════════════════════════════════════════
     function injectRouteButton(facilityIndex) {
         if (!tooltip) return;
         const old = tooltip.querySelector('.route-ui');
         if (old) old.remove();
-
-        if (GATE_INDICES.has(facilityIndex)) return;
-
-        const available = GATES.filter(g => ROUTES[`${g.id}-${facilityIndex}`]);
-
+        if (getGateIndices().has(facilityIndex)) return;
+        const gates     = getGates();
+        const routes    = getRoutes();
+        const available = gates.filter(g => routes[`${g.id}-${facilityIndex}`]);
         const ui = document.createElement('div');
         ui.className = 'route-ui';
-        ui.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);';
-
+        ui.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);';
+        const btnLabel = currentFloor === 1 ? 'Get Route From Gate' : 'Get Route From Staircase';
         if (available.length === 0) {
-            ui.innerHTML = `<div style="color:rgba(255,255,255,0.35);font-size:11px;
-                text-align:center;padding:4px 0;letter-spacing:0.04em;">
-                🗺️ Route guidance coming soon</div>`;
+            ui.innerHTML = `<div style="color:rgba(255,255,255,0.35);font-size:11px;text-align:center;padding:4px 0;letter-spacing:0.04em;">🗺️ Route guidance coming soon</div>`;
             tooltip.appendChild(ui);
             return;
         }
-
         ui.innerHTML = `
-            <div style="font-size:10px;color:rgba(255,255,255,0.5);font-weight:700;
-                        letter-spacing:0.09em;text-transform:uppercase;margin-bottom:8px;">
-                🧭 Get Route From Gate
-            </div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);font-weight:700;letter-spacing:0.09em;text-transform:uppercase;margin-bottom:6px;">🧭 ${btnLabel}</div>
             <div class="route-gate-btns" style="display:flex;gap:5px;flex-wrap:wrap;">
-                ${available.map(g => `
-                    <button class="route-gate-btn" data-gate="${g.id}"
-                        style="flex:1;min-width:62px;padding:7px 10px;border-radius:8px;
-                               background:rgba(88,255,27,0.1);color:#58FF1B;
-                               border:1.5px solid rgba(88,255,27,0.35);
-                               font-size:12px;font-weight:700;cursor:pointer;
-                               transition:background .15s,box-shadow .15s;white-space:nowrap;">
-                        ${g.label}
-                    </button>`).join('')}
-                <button class="route-clear-btn"
-                    style="padding:7px 11px;border-radius:8px;
-                           background:rgba(255,59,59,0.1);color:#FF6B6B;
-                           border:1.5px solid rgba(255,59,59,0.3);
-                           font-size:13px;font-weight:700;cursor:pointer;
-                           transition:background .15s;">✕</button>
+                ${available.map(g => `<button class="route-gate-btn" data-gate="${g.id}"
+                    style="flex:1;min-width:62px;padding:6px 10px;border-radius:8px;background:rgba(88,255,27,0.1);color:#58FF1B;border:1.5px solid rgba(88,255,27,0.35);font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,box-shadow .15s;white-space:nowrap;">${g.label}</button>`).join('')}
+                <button class="route-clear-btn" style="padding:6px 11px;border-radius:8px;background:rgba(255,59,59,0.1);color:#FF6B6B;border:1.5px solid rgba(255,59,59,0.3);font-size:13px;font-weight:700;cursor:pointer;transition:background .15s;">✕</button>
             </div>
-            <div class="route-status" style="display:none;margin-top:8px;padding:5px 9px;
-                border-radius:7px;background:rgba(0,194,255,0.1);
-                border:1px solid rgba(0,194,255,0.3);
-                color:#00C2FF;font-size:11px;font-weight:600;line-height:1.4;"></div>`;
-
-        // Append into the tooltipContent div, not the outer tooltip wrapper
+            <div class="route-status" style="display:none;margin-top:6px;padding:5px 9px;border-radius:7px;background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.3);color:#00C2FF;font-size:11px;font-weight:600;line-height:1.4;"></div>`;
         const content = document.getElementById('tooltipContent');
         if (content) content.appendChild(ui);
         else tooltip.appendChild(ui);
-
         ui.querySelectorAll('.route-gate-btn').forEach(btn => {
-            btn.addEventListener('mouseenter', () => {
-                if (!btn.classList.contains('route-active'))
-                    btn.style.background = 'rgba(88,255,27,0.22)';
-            });
-            btn.addEventListener('mouseleave', () => {
-                if (!btn.classList.contains('route-active'))
-                    btn.style.background = 'rgba(88,255,27,0.1)';
-            });
-
+            btn.addEventListener('mouseenter', () => { if (!btn.classList.contains('route-active')) btn.style.background = 'rgba(88,255,27,0.22)'; });
+            btn.addEventListener('mouseleave', () => { if (!btn.classList.contains('route-active')) btn.style.background = 'rgba(88,255,27,0.1)'; });
             function activate() {
                 const gateId   = btn.dataset.gate;
                 const key      = `${gateId}-${facilityIndex}`;
-                const gate     = GATES.find(g => g.id === gateId);
-                const fd       = facilityMapData[facilityIndex];
+                const gate     = getGates().find(g => g.id === gateId);
+                const fd       = getFacilityData(facilityIndex);
                 const destName = fd ? fd.name.replace(/\s*\(.*?\)/, '') : 'Destination';
-
                 ui.querySelectorAll('.route-gate-btn').forEach(b => {
                     b.classList.remove('route-active');
-                    b.style.background  = 'rgba(88,255,27,0.1)';
-                    b.style.boxShadow   = '';
-                    b.style.borderColor = 'rgba(88,255,27,0.35)';
+                    b.style.background = 'rgba(88,255,27,0.1)';
+                    b.style.boxShadow = ''; b.style.borderColor = 'rgba(88,255,27,0.35)';
                 });
                 btn.classList.add('route-active');
                 btn.style.background  = 'rgba(88,255,27,0.3)';
                 btn.style.boxShadow   = '0 0 18px rgba(88,255,27,0.55)';
                 btn.style.borderColor = '#58FF1B';
-
                 clearRoute();
-                const wp = ROUTES[key];
+                const wp = getRoutes()[key];
                 if (wp) drawRoute(wp, gate.label, destName);
-
                 const status = ui.querySelector('.route-status');
                 status.style.display = 'block';
                 status.textContent   = `Showing route from ${gate.label} to ${destName}`;
             }
-
             btn.addEventListener('click',    (e) => { e.stopPropagation(); activate(); });
             btn.addEventListener('touchend', (e) => { e.stopPropagation(); e.preventDefault(); activate(); }, { passive: false });
         });
-
         const clearBtn = ui.querySelector('.route-clear-btn');
         clearBtn.addEventListener('mouseenter', () => clearBtn.style.background = 'rgba(255,59,59,0.22)');
         clearBtn.addEventListener('mouseleave', () => clearBtn.style.background = 'rgba(255,59,59,0.1)');
-
         function doClear() {
             clearRoute();
             ui.querySelectorAll('.route-gate-btn').forEach(b => {
                 b.classList.remove('route-active');
-                b.style.background  = 'rgba(88,255,27,0.1)';
-                b.style.boxShadow   = '';
-                b.style.borderColor = 'rgba(88,255,27,0.35)';
+                b.style.background = 'rgba(88,255,27,0.1)';
+                b.style.boxShadow = ''; b.style.borderColor = 'rgba(88,255,27,0.35)';
             });
             const status = ui.querySelector('.route-status');
             if (status) status.style.display = 'none';
@@ -1437,38 +1447,33 @@ document.addEventListener('DOMContentLoaded', function() {
     // ══════════════════════════════════════════════════════════════════
     // PAN & ZOOM
     // ══════════════════════════════════════════════════════════════════
-    let isPanning = false;
-    let didDrag   = false; // ← tracks whether a real drag occurred
-    let startPoint = { x: 0, y: 0 };
-    let currentTransform = { x: 0, y: 0, scale: 1 };
-    const minScale = 0.5, maxScale = 3;
+    let isPanning        = false;
+    let didDrag          = false;
+    let startPoint       = { x: 0, y: 0 };
+    let currentTransform = { x: 0, y: 0, scale: DEFAULT_SCALE };
+    const minScale = 0.3, maxScale = 6, zoomStep = 1.15;
 
     function updateTransform() {
         const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
         if (!activeMap) return;
-        if (currentTransform.scale !== 1 || currentTransform.x !== 0 || currentTransform.y !== 0) {
-            activeMap.style.transform = `translate(calc(-50% + ${currentTransform.x}px), calc(-50% + ${currentTransform.y}px)) scale(${currentTransform.scale})`;
-            activeMap.style.transformOrigin = 'center center';
-        } else {
-            activeMap.style.transform = '';
-        }
+        activeMap.style.transform       = `translate(calc(-50% + ${currentTransform.x}px), calc(-50% + ${currentTransform.y}px)) scale(${currentTransform.scale})`;
+        activeMap.style.transformOrigin = 'center center';
     }
+    updateTransform();
 
     // ══════════════════════════════════════════════════════════════════
-    // TOOLTIP — now a static side panel, no floating/positioning
+    // TOOLTIP STATE
     // ══════════════════════════════════════════════════════════════════
     let isPinned = false;
 
-    function cancelHide() {
-        // No-op — static panel never auto-hides
-    }
-
-    function scheduleHide() {
-        // No-op — static panel never auto-hides
-    }
-
-    function ensureCloseButton() {
-        // No-op — no floating tooltip, no close button needed
+    // Clear all search highlight classes and reset every search input value
+    function clearSearch() {
+        document.querySelectorAll('.facility-area').forEach(a => a.classList.remove('facility-matched', 'facility-dimmed'));
+        [
+            document.getElementById('facilitySearch'),
+            document.getElementById('mapSearch'),
+            document.getElementById('facilitySearchMobile'),
+        ].forEach(el => { if (el) el.value = ''; });
     }
 
     function unpinTooltip() {
@@ -1494,60 +1499,52 @@ document.addEventListener('DOMContentLoaded', function() {
             if (firstFloorMap)  { firstFloorMap.style.opacity = '0'; setTimeout(() => firstFloorMap.classList.add('hidden'), 300); }
             if (floorIndicator) floorIndicator.textContent = '2nd Floor';
         }
-        currentTransform = { x: 0, y: 0, scale: 1 };
+        currentTransform = { x: 0, y: 0, scale: DEFAULT_SCALE };
         if (firstFloorMap)  firstFloorMap.style.transform  = '';
         if (secondFloorMap) secondFloorMap.style.transform = '';
         if (svgContainer)   { svgContainer.scrollTop = 0; svgContainer.scrollLeft = 0; }
+        updateTransform();
         clearRoute();
+        clearSearch();
         unpinTooltip();
         initializeFacilityAreas();
     }
 
-    function addMapControlListener(el, action) {
-        if (!el) return;
-        el.addEventListener('click',    (e) => { e.stopPropagation(); action(); });
-        el.addEventListener('touchend', (e) => { e.stopPropagation(); e.preventDefault(); action(); }, { passive: false });
+    // ══════════════════════════════════════════════════════════════════
+    // MAP CONTROL LISTENERS
+    // ══════════════════════════════════════════════════════════════════
+    function addMapControlListenerAll(nodeList, action) {
+        nodeList.forEach(el => {
+            if (!el) return;
+            el.addEventListener('click',    (e) => { e.stopPropagation(); action(); });
+            el.addEventListener('touchend', (e) => { e.stopPropagation(); e.preventDefault(); action(); }, { passive: false });
+        });
     }
 
-    addMapControlListener(toggleFloorBtn, () => switchFloor(currentFloor === 1 ? 2 : 1));
-    addMapControlListener(zoomInBtn,  () => {
-        if (currentTransform.scale < maxScale) {
-            currentTransform.scale = Math.min(currentTransform.scale * 1.2, maxScale);
-            updateTransform();
-        }
-    });
-    addMapControlListener(zoomOutBtn, () => {
-        if (currentTransform.scale > minScale) {
-            currentTransform.scale = Math.max(currentTransform.scale / 1.2, minScale);
-            updateTransform();
-        }
-    });
-    addMapControlListener(resetViewBtn, () => {
-        currentTransform = { x: 0, y: 0, scale: 1 };
-        const activeMap = currentFloor === 1 ? firstFloorMap : secondFloorMap;
-        if (activeMap) activeMap.style.transform = '';
-        if (svgContainer) { svgContainer.scrollTop = 0; svgContainer.scrollLeft = 0; }
-    });
+    addMapControlListenerAll(toggleFloorBtns, () => switchFloor(currentFloor === 1 ? 2 : 1));
+    addMapControlListenerAll(zoomInBtns,  () => { if (currentTransform.scale < maxScale) { currentTransform.scale = Math.min(currentTransform.scale * zoomStep, maxScale); updateTransform(); } });
+    addMapControlListenerAll(zoomOutBtns, () => { if (currentTransform.scale > minScale) { currentTransform.scale = Math.max(currentTransform.scale / zoomStep, minScale); updateTransform(); } });
+    addMapControlListenerAll(resetViewBtns, () => { currentTransform = { x: 0, y: 0, scale: DEFAULT_SCALE }; updateTransform(); if (svgContainer) { svgContainer.scrollTop = 0; svgContainer.scrollLeft = 0; } });
 
-    // ── Mouse pan ────────────────────────────────────────────────────
+    // ── Mouse pan ─────────────────────────────────────────────────────
     if (svgContainer) {
         svgContainer.addEventListener('mousedown', (e) => {
             if (e.target.closest('.facility-area')) return;
             if (e.target.closest('#facilityTooltip')) return;
             if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
-            isPanning = true;
-            didDrag   = false; // reset drag flag on each new mousedown
+            if (e.target.closest('#mapSearch, #facilitySearch, #facilitySearchMobile')) return;
+            isPanning  = true; didDrag = false;
             startPoint = { x: e.clientX - currentTransform.x, y: e.clientY - currentTransform.y };
             svgContainer.classList.add('panning');
         });
 
         svgContainer.addEventListener('wheel', (e) => {
             e.preventDefault();
-            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            const delta    = e.deltaY > 0 ? (1 / zoomStep) : zoomStep;
             const newScale = currentTransform.scale * delta;
             if (newScale >= minScale && newScale <= maxScale) {
-                const rect = svgContainer.getBoundingClientRect();
-                const cx = rect.width / 2, cy = rect.height / 2;
+                const rect    = svgContainer.getBoundingClientRect();
+                const cx      = rect.width / 2, cy = rect.height / 2;
                 const offsetX = (e.clientX - rect.left) - cx - currentTransform.x;
                 const offsetY = (e.clientY - rect.top)  - cy - currentTransform.y;
                 currentTransform.x -= offsetX * (delta - 1);
@@ -1560,8 +1557,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.addEventListener('mousemove', (e) => {
         if (!isPanning) return;
-        e.preventDefault();
-        didDrag = true; // mark that an actual drag movement happened
+        e.preventDefault(); didDrag = true;
         currentTransform.x = e.clientX - startPoint.x;
         currentTransform.y = e.clientY - startPoint.y;
         updateTransform();
@@ -1570,12 +1566,14 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('mouseup', () => {
         isPanning = false;
         if (svgContainer) svgContainer.classList.remove('panning');
-        // Note: didDrag stays true here so the subsequent click event can check it
     });
 
-    // ── Touch pan + pinch ────────────────────────────────────────────
+    // ── Touch pan + pinch ─────────────────────────────────────────────
     let lastPinchDistance = null;
-    let didTouchDrag = false; // separate flag for touch drags
+    let didTouchDrag      = false;
+    let touchStartX       = 0;
+    let touchStartY       = 0;
+    const DRAG_THRESHOLD  = 8;
 
     function getTouchDistance(touches) {
         const dx = touches[0].clientX - touches[1].clientX;
@@ -1583,27 +1581,42 @@ document.addEventListener('DOMContentLoaded', function() {
         return Math.sqrt(dx * dx + dy * dy);
     }
 
+    function blurAllSearchInputs() {
+        ['facilitySearch', 'mapSearch', 'facilitySearchMobile'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.blur();
+        });
+    }
+
     if (svgContainer) {
         svgContainer.addEventListener('touchstart', (e) => {
             if (e.target.closest('.facility-area')) return;
             if (e.target.closest('#facilityTooltip')) return;
             if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
+            if (e.target.closest('#mapSearch, #facilitySearch, #facilitySearchMobile')) return;
+            blurAllSearchInputs(); // dismiss keyboard when touching the map
+            e.preventDefault();
             if (e.touches.length === 1) {
-                isPanning = true;
+                isPanning    = true;
                 didTouchDrag = false;
-                startPoint = { x: e.touches[0].clientX - currentTransform.x, y: e.touches[0].clientY - currentTransform.y };
+                touchStartX  = e.touches[0].clientX;
+                touchStartY  = e.touches[0].clientY;
+                startPoint   = { x: e.touches[0].clientX - currentTransform.x, y: e.touches[0].clientY - currentTransform.y };
             } else if (e.touches.length === 2) {
-                isPanning = false;
+                isPanning         = false;
                 lastPinchDistance = getTouchDistance(e.touches);
             }
-        }, { passive: true });
+        }, { passive: false });
 
         svgContainer.addEventListener('touchmove', (e) => {
             if (e.target.closest('#toggleFloor, #zoomIn, #zoomOut, #resetView')) return;
             if (e.target.closest('#facilityTooltip')) return;
+            if (!isPanning && e.touches.length === 1) return;
             e.preventDefault();
             if (e.touches.length === 1 && isPanning) {
-                didTouchDrag = true;
+                const dx = e.touches[0].clientX - touchStartX;
+                const dy = e.touches[0].clientY - touchStartY;
+                if (Math.sqrt(dx * dx + dy * dy) > DRAG_THRESHOLD) didTouchDrag = true;
                 currentTransform.x = e.touches[0].clientX - startPoint.x;
                 currentTransform.y = e.touches[0].clientY - startPoint.y;
                 updateTransform();
@@ -1627,8 +1640,6 @@ document.addEventListener('DOMContentLoaded', function() {
         svgContainer.addEventListener('touchend', (e) => {
             if (e.touches.length < 2) lastPinchDistance = null;
             if (e.touches.length === 0) isPanning = false;
-            // Reset touch drag flag after a short delay so tap events fire first
-            setTimeout(() => { didTouchDrag = false; }, 50);
         }, { passive: true });
     }
 
@@ -1638,23 +1649,49 @@ document.addEventListener('DOMContentLoaded', function() {
     function handleSearch(searchTerm) {
         searchTerm = searchTerm.toLowerCase().trim();
         const areas = document.querySelectorAll(`.facility-area[data-floor="${currentFloor}"]`);
-        if (searchTerm === '') {
-            areas.forEach(a => a.classList.remove('facility-matched', 'facility-dimmed'));
-            return;
-        }
+        if (searchTerm === '') { areas.forEach(a => a.classList.remove('facility-matched', 'facility-dimmed')); return; }
         areas.forEach((area) => {
             const idx = parseInt(area.getAttribute('data-facility'));
-            const fd  = facilityMapData[idx];
+            const fd  = getFacilityData(idx);
             area.classList.remove('facility-matched', 'facility-dimmed');
             if (!fd) { area.classList.add('facility-dimmed'); return; }
-            `${fd.name} ${fd.description} ${fd.location}`.toLowerCase().includes(searchTerm)
+            `${fd.name} ${fd.location}`.toLowerCase().includes(searchTerm)
                 ? area.classList.add('facility-matched')
                 : area.classList.add('facility-dimmed');
         });
     }
 
-    if (facilitySearch) facilitySearch.addEventListener('input', (e) => handleSearch(e.target.value));
-    if (mapSearch)      mapSearch.addEventListener('input',      (e) => handleSearch(e.target.value));
+    // ── Search listeners (desktop + map modal + mobile) ───────────────
+    if (facilitySearch)  facilitySearch.addEventListener('input',  (e) => handleSearch(e.target.value));
+
+    // FIX: mapSearch — stop all pointer/touch events from bubbling up
+    // so the svgContainer's touch-action:none doesn't swallow the input
+    if (mapSearch) {
+        mapSearch.addEventListener('input',      (e) => handleSearch(e.target.value));
+        mapSearch.addEventListener('click',      (e) => e.stopPropagation());
+        mapSearch.addEventListener('mousedown',  (e) => e.stopPropagation());
+        mapSearch.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+        mapSearch.addEventListener('touchend',   (e) => { e.stopPropagation(); }, { passive: true });
+    }
+
+    // Also protect the entire search wrapper row in the modal from being
+    // intercepted by the svgContainer pan/zoom listeners
+    const mapSearchWrapper = document.getElementById('mapSearch')?.closest('.relative');
+    if (mapSearchWrapper) {
+        mapSearchWrapper.addEventListener('mousedown',  (e) => e.stopPropagation());
+        mapSearchWrapper.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+        mapSearchWrapper.addEventListener('touchend',   (e) => e.stopPropagation(),   { passive: true });
+    }
+
+    // FIX 1: Wire up the mobile search input
+    const facilitySearchMobile = document.getElementById('facilitySearchMobile');
+    if (facilitySearchMobile) {
+        facilitySearchMobile.addEventListener('input',      (e) => handleSearch(e.target.value));
+        facilitySearchMobile.addEventListener('click',      (e) => e.stopPropagation());
+        facilitySearchMobile.addEventListener('mousedown',  (e) => e.stopPropagation());
+        facilitySearchMobile.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+        facilitySearchMobile.addEventListener('touchend',   (e) => { e.stopPropagation(); }, { passive: true });
+    }
 
     // ══════════════════════════════════════════════════════════════════
     // FACILITY AREAS
@@ -1668,51 +1705,52 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.querySelectorAll(`.facility-area[data-floor="${currentFloor}"]`).forEach((area) => {
             const facilityIndex = parseInt(area.getAttribute('data-facility'));
-            const fd = facilityMapData[facilityIndex];
+            const fd = getFacilityData(facilityIndex);
             if (!fd || !tooltip) return;
 
             function populateTooltip() {
-                const tooltipTitle = document.getElementById('tooltipTitle');
-                const tooltipImage = document.getElementById('tooltipImage');
-                const emptyState   = document.getElementById('tooltipEmptyState');
-                const content      = document.getElementById('tooltipContent');
-
-                if (tooltipTitle) tooltipTitle.textContent = fd.name;
-                if (tooltipImage) { tooltipImage.src = fd.image; tooltipImage.alt = fd.name; }
-
+                const tooltipTitle    = document.getElementById('tooltipTitle');
+                const tooltipImage    = document.getElementById('tooltipImage');
+                const tooltipLocation = document.getElementById('tooltipLocation');
+                const emptyState      = document.getElementById('tooltipEmptyState');
+                const content         = document.getElementById('tooltipContent');
+                if (tooltipTitle)    tooltipTitle.textContent    = fd.name;
+                if (tooltipLocation) tooltipLocation.textContent = fd.location;
+                if (tooltipImage)    { tooltipImage.src = fd.image; tooltipImage.alt = fd.name; }
+                currentFacilityImage = fd.image;
+                currentFacilityName  = fd.name;
                 if (emptyState) emptyState.classList.add('hidden');
                 if (content)    { content.classList.remove('hidden'); content.style.display = 'flex'; }
-
                 injectRouteButton(facilityIndex);
             }
 
-            // Hover — populate panel but don't lock
-            area.addEventListener('mouseenter', (e) => {
-                if (isPinned) return;
-                populateTooltip();
-            });
-
-            // Mouse leave — if not pinned, restore empty state
-            area.addEventListener('mouseleave', () => {
-                if (isPinned) return;
-                unpinTooltip();
-            });
-
-            // Click — lock/pin the panel
+            area.addEventListener('mouseenter', () => { if (!isPinned) populateTooltip(); });
+            area.addEventListener('mouseleave', () => { if (!isPinned) unpinTooltip(); });
             area.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (isPinned && tooltip.dataset.pinnedIndex === String(facilityIndex)) {
-                    unpinTooltip();
-                    return;
-                }
+                if (isPinned && tooltip.dataset.pinnedIndex === String(facilityIndex)) { unpinTooltip(); return; }
                 populateTooltip();
                 tooltip.dataset.pinnedIndex = String(facilityIndex);
                 isPinned = true;
             });
 
-            // Touch — same as click
+            let touchStartedOnThisArea = false;
+
+            area.addEventListener('touchstart', (e) => {
+                touchStartedOnThisArea = true;
+                touchStartX  = e.touches[0].clientX;
+                touchStartY  = e.touches[0].clientY;
+                didTouchDrag = false;
+                isPanning    = false;
+                blurAllSearchInputs(); // dismiss keyboard when tapping a room
+            }, { passive: true });
+
             area.addEventListener('touchend', (e) => {
+                if (!touchStartedOnThisArea) return;
+                touchStartedOnThisArea = false;
+                if (didTouchDrag) return;
                 e.stopPropagation();
+                e.preventDefault();
                 if (isPinned && tooltip.dataset.pinnedIndex === String(facilityIndex)) {
                     unpinTooltip();
                     return;
@@ -1720,24 +1758,31 @@ document.addEventListener('DOMContentLoaded', function() {
                 populateTooltip();
                 tooltip.dataset.pinnedIndex = String(facilityIndex);
                 isPinned = true;
-            }, { passive: true });
+            }, { passive: false });
         });
     }
 
-    // ── Click outside map resets pin ─────────────────────────────────
-    // IMPORTANT: Guard against clicks that are really the end of a drag.
+    // ── Desktop: click on empty map area to unpin ─────────────────────
     document.addEventListener('click', (e) => {
-        // If a mouse drag just occurred, swallow this click and reset the flag
-        if (didDrag) {
-            didDrag = false;
-            return;
-        }
+        if (didDrag) { didDrag = false; return; }
         if (!isPinned) return;
         if (tooltip && tooltip.contains(e.target)) return;
         if (e.target.closest('.facility-area')) return;
         unpinTooltip();
     });
 
+    // FIX 2: Mobile — tap on empty map area (non-facility) to unpin
+    if (svgContainer) {
+        svgContainer.addEventListener('touchend', (e) => {
+            if (didTouchDrag) return;
+            if (!isPinned) return;
+            if (e.target.closest('.facility-area')) return;
+            if (tooltip && tooltip.contains(e.target)) return;
+            unpinTooltip();
+        }, { passive: true });
+    }
+
     initializeFacilityAreas();
 });
 //END VICINITY MAP
+

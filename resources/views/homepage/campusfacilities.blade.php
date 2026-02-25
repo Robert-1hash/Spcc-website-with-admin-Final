@@ -404,50 +404,57 @@
 <div id="mapModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
     <div id="mapModalContent" class="relative w-full h-full max-w-7xl mx-auto px-3 sm:px-4 md:px-8 py-3 sm:py-4 md:py-6 flex flex-col transform scale-95 opacity-0 transition-all duration-500">
         {{-- Modal Header --}}
-        <div class="flex flex-col md:grid md:grid-cols-3 items-center gap-2 sm:gap-3 md:gap-6 mb-3 sm:mb-4 md:mb-6">
-            {{-- Facilities Title --}}
-            <div class="w-full md:w-auto md:justify-self-start border-2 border-white/10 bg-[#1a1a1a]/80 bg-white/2 px-3 sm:px-4 md:px-6 h-[36px] sm:h-[40px] md:h-[50px] rounded-xl flex items-center justify-center">
-                <h1 class="text-white text-xs sm:text-sm md:text-xl font-medium tracking-widest">FACILITIES MAP</h1>
-            </div>
+<div class="flex flex-col gap-2 sm:gap-3 md:grid md:grid-cols-3 md:items-center md:gap-6 mb-3 sm:mb-4 md:mb-6">
 
-            {{-- Location & Close Buttons --}}
-            <div class="md:justify-self-center flex gap-2 border-white/10 border-2 bg-white/2 rounded-xl bg-[#1a1a1a]/80">
-                <button class="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[50px] md:h-[50px] rounded-xl transition flex items-center justify-center">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                </button>
-                <button id="closeMapBtn" class="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[50px] md:h-[50px] rounded-xl flex items-center justify-center">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-white rounded-[10px] bg-white/15 backdrop-blur-sm hover:bg-red-500/20 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
+    {{-- Row 1 on mobile: Title + Buttons side by side --}}
+    <div class="flex items-center gap-2 md:contents">
 
-            {{-- Search Section --}}
-            <div class="w-full md:w-auto md:justify-self-end relative flex items-center">
-                <div class="flex items-center h-[36px] sm:h-[40px] md:h-[50px] p-1.5 sm:p-2 border-2 border-white/10 backdrop-blur-sm bg-white/2 rounded-xl gap-1.5 sm:gap-2 w-full md:w-auto">
-                    <div class="bg-transparent backdrop-blur-sm border-gray-400 border-2 rounded-[7px] h-[24px] sm:h-[26px] md:h-[30px] flex items-center flex-1 md:w-[280px] px-2 sm:px-3 md:px-4">
-                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-gray-400 mr-1.5 sm:mr-2 md:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        <input type="text" id="mapSearch" placeholder="Search on Map"
-                            class="bg-transparent text-white placeholder-gray-400 outline-none flex-1 text-[10px] sm:text-xs md:text-sm"
-                            autocomplete="off">
-                    </div>
-                    <button id="mapSearchToggle" class="bg-white/15 backdrop-blur-sm w-[24px] h-[24px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px] border-white hover:bg-[#2a2a2a]/80 transition flex items-center justify-center rounded-[7px]">
-                        <svg class="w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+        {{-- Facilities Title --}}
+        <div class="flex-1 md:flex-none md:w-auto md:justify-self-start border-2 border-white/10 bg-[#1a1a1a]/80 bg-white/2 px-3 sm:px-4 md:px-6 h-[36px] sm:h-[40px] md:h-[50px] rounded-xl flex items-center justify-center">
+            <h1 class="text-white text-xs sm:text-sm md:text-xl font-medium tracking-widest">FACILITIES MAP</h1>
         </div>
+
+        {{-- Location & Close Buttons --}}
+        <div class="md:justify-self-center flex gap-2 border-white/10 border-2 bg-white/2 rounded-xl bg-[#1a1a1a]/80 flex-shrink-0">
+            <button class="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[50px] md:h-[50px] rounded-xl transition flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </button>
+            <button id="closeMapBtn" class="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] md:w-[50px] md:h-[50px] rounded-xl flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-white rounded-[10px] bg-white/15 backdrop-blur-sm hover:bg-red-500/20 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+
+    {{-- Search Section --}}
+    <div class="w-full md:w-auto md:justify-self-end relative flex items-center">
+        <div class="flex items-center h-[36px] sm:h-[40px] md:h-[50px] p-1.5 sm:p-2 border-2 border-white/10 backdrop-blur-sm bg-white/2 rounded-xl gap-1.5 sm:gap-2 w-full md:w-auto">
+            <div class="bg-transparent backdrop-blur-sm border-gray-400 border-2 rounded-[7px] h-[24px] sm:h-[26px] md:h-[30px] flex items-center flex-1 md:w-[280px] px-2 sm:px-3 md:px-4">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-gray-400 mr-1.5 sm:mr-2 md:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="mapSearch" placeholder="Search on Map"
+                    class="bg-transparent text-white placeholder-gray-400 outline-none flex-1 text-[10px] sm:text-xs md:text-sm"
+                    autocomplete="off">
+            </div>
+            <button id="mapSearchToggle" class="bg-white/15 backdrop-blur-sm w-[24px] h-[24px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px] border-white hover:bg-[#2a2a2a]/80 transition flex items-center justify-center rounded-[7px]">
+                <svg class="w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+</div>
 
         {{-- Interactive SVG Map Container --}}
         <div class="flex-1 border-2 border-white/10 backdrop-blur-sm bg-white/5 rounded-xl overflow-hidden">
